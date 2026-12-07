@@ -1,7 +1,9 @@
 """Generate the figures and verification summary for the Hard-subset appendix.
 
-Reads the build artifacts in output/hard-direct-v2, the rule comparison in ablations/hard and the
-recorded predictions of the selection panel. Any inconsistency between them raises ValueError.
+Reads the build artifacts in output/hard-direct-v2, the rule comparison in ablations/hard, the
+recorded predictions of the selection panel and the cached 0/5-shot scores of all models, from which
+the model scores are reported as macro accuracy, as in the paper body. Any inconsistency between them
+raises ValueError.
 No inference is run. Run with .venv/bin/python from the repo root.
 """
 
@@ -17,11 +19,15 @@ import pyarrow.parquet as pq
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
-from mmlu_pt.hard import DEFAULT_RESULTS, LEVELS, PANEL, SHOTS, file_hash
+from mmlu_pt.hard import DEFAULT_RESULTS, DEFAULT_SOURCE, LEVELS, PANEL, SHOTS, file_hash, load_sources
+from mmlu_pt.hard_reporting import BOOTSTRAP_SAMPLES, BOOTSTRAP_SEED
+from mmlu_pt.scoring import macro_group, macro_mean
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ABLATION_DIR = Path(__file__).resolve().parent
 HARD_DIR = REPO_ROOT / "output" / "hard-direct-v2"
+# Recorded 0/5-shot scores of the 21 models, cached by analyze_5shot.py in the order of the audit.
+SCORE_CACHE = REPO_ROOT / "output" / "easy-filter-analysis-v1"
 # The filtered experiment keeps only details; the run configurations are in the pre-correction snapshot.
 RUN_CONFIG_DIR = Path("/raid/aluno_paulosantana/repositories/light-benchmark/backups/"
                       "dataset-correction-20261010-170232/snapshot/output/exp-mmlu-pt-direct/results")
@@ -187,6 +193,50 @@ def load_panel_errors(audit: pd.DataFrame) -> pd.DataFrame:
     return errors
 
 
+def macro_mean_interval(values: np.ndarray, groups: np.ndarray) -> tuple[float, float]:
+    """Paired item bootstrap of the 0/5-shot mean, stratified by macro group."""
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    draws = []
+    for group in np.unique(groups):
+        # Each item mean is 0, 0.5 or 1; resample the counts of the three values within the group.
+        counts = np.bincount(values[groups == group].sum(axis=1).astype(int), minlength=3)
+        sample = rng.multinomial(counts.sum(), counts / counts.sum(), size=BOOTSTRAP_SAMPLES)
+        draws.append((sample[:, 1] + 2 * sample[:, 2]) / (2 * counts.sum()))
+    low, high = np.quantile(np.mean(draws, axis=0), [0.025, 0.975])
+    return float(low), float(high)
+
+
+def load_macro_scores(audit: pd.DataFrame, rule_scores: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Macro accuracy, as in the paper body, of every model on the original test set and on Hard."""
+    identity = pd.read_csv(SCORE_CACHE / "selection.csv", usecols=["id", "academic_level", "config"])
+    if not identity.equals(audit[["id", "academic_level", "config"]]):
+        raise ValueError("The cached scores are not in the order of the audit.")
+    _, rows, _ = load_sources(REPO_ROOT / DEFAULT_SOURCE)
+    if [row["id"] for row in rows] != list(audit.id):
+        raise ValueError("The published test set is not in the order of the audit.")
+    models = read_json(SCORE_CACHE / "manifest.json")["models"]
+    with np.load(SCORE_CACHE / "recorded_scores.npz") as data:
+        scores = {model: data[model] for model in models}
+    groups = np.array([macro_group(level, config) for level, config in zip(audit.academic_level, audit.config)])
+    guess = np.array([1 / len(row["choices"]) for row in rows])
+    micro = rule_scores.set_index(["variant", "model", "level"]).accuracy_mean
+    records, chance = [], {}
+    for variant, subset in (("original", np.ones(len(audit), dtype=bool)), ("reference3", audit.selected.to_numpy())):
+        for level in LEVELS:
+            mask = subset & (audit.academic_level == level).to_numpy()
+            chance[variant, level] = macro_mean(guess[mask], groups[mask])
+            for model in models:
+                values = scores[model][mask]
+                if not np.isclose(values.mean(), micro.loc[(variant, model, level)], rtol=0, atol=1e-12):
+                    raise ValueError(f"Cached scores differ from scores.csv: {variant}/{model}/{level}")
+                low, high = macro_mean_interval(values, groups[mask])
+                accuracy = [macro_mean(values[:, column], groups[mask]) for column in range(len(SHOTS))]
+                records.append({"variant": variant, "model": model, "level": level,
+                                "accuracy_0shot": accuracy[0], "accuracy_5shot": accuracy[1],
+                                "accuracy_mean": float(np.mean(accuracy)), "ci_low": low, "ci_high": high})
+    return pd.DataFrame(records), chance
+
+
 def check_run_configs(models: list[str]) -> dict:
     """Generation settings recorded for every evaluated model."""
     settings = {}
@@ -289,10 +339,10 @@ def print_composition(distributions: pd.DataFrame) -> None:
     print_frame(pd.concat([large.head(5), large.tail(5)])[["level", "value", "original_n", "hard_n", "kept_pct"]])
 
 
-def print_scores(rule_scores: pd.DataFrame, counts: pd.DataFrame) -> None:
-    print("== Mean 0/5-shot accuracy, original vs Hard (%)")
-    original = rule_scores[rule_scores.variant == "original"].set_index(["level", "model"])
-    hard = rule_scores[rule_scores.variant == "reference3"].set_index(["level", "model"])
+def print_scores(macro_scores: pd.DataFrame, chance: dict, rule_scores: pd.DataFrame) -> None:
+    print("== Mean 0/5-shot macro accuracy (Miscellaneous pooled), original vs Hard (%)")
+    original = macro_scores[macro_scores.variant == "original"].set_index(["level", "model"])
+    hard = macro_scores[macro_scores.variant == "reference3"].set_index(["level", "model"])
     table = pd.DataFrame({"original": 100 * original.accuracy_mean, "hard": 100 * hard.accuracy_mean,
                           "hard_0shot": 100 * hard.accuracy_0shot, "hard_5shot": 100 * hard.accuracy_5shot,
                           "ci_low": 100 * hard.ci_low, "ci_high": 100 * hard.ci_high}).round(2)
@@ -303,20 +353,20 @@ def print_scores(rule_scores: pd.DataFrame, counts: pd.DataFrame) -> None:
     print("largest 95% CI half-width of the Hard means (pp):", half_width.round(2).to_dict(), end="\n\n")
     strongest = rule_scores[rule_scores.model == "gemini-2.5-flash"].pivot(index="variant", columns="level",
                                                                          values="accuracy_mean")
-    print("gemini-2.5-flash mean accuracy per rule (%):")
+    print("gemini-2.5-flash mean micro accuracy per rule (%):")
     print((100 * strongest).round(2).to_string(), end="\n\n")
-    chance = counts[counts.variant.isin(["original", "reference3"])].set_index(["variant", "level"])
     for level in LEVELS:
         rows = table.loc[level]
-        base = 100 * chance.loc[("reference3", level), "uniform_random_accuracy"]
+        base = 100 * chance["reference3", level]
         outside = rows[~rows.panel]
         near = outside[outside.hard - base < 5]
-        print(f"{level}: chance original={100 * chance.loc[('original', level), 'uniform_random_accuracy']:.2f} "
+        print(f"{level}: chance original={100 * chance['original', level]:.2f} "
               f"hard={base:.2f}; non-panel models within 5 pp of chance on Hard: {len(near)}/{len(outside)}; "
               f"non-panel Hard range {outside.hard.min():.2f}-{outside.hard.max():.2f}; "
               f"original range {outside.original.min():.2f}-{outside.original.max():.2f}")
         spearman = outside.original.rank().corr(outside.hard.rank())
         print(f"  Spearman rank correlation original vs Hard, {len(outside)} non-panel models: {spearman:.3f}")
+        print(f"  within 5 pp of chance on Hard: {[short_name(model) for model in near.index]}")
         rank_original = outside.original.rank(ascending=False, method="min")
         rank_hard = outside.hard.rank(ascending=False, method="min")
         moved = (rank_original - rank_hard).sort_values()
@@ -412,9 +462,9 @@ def plot_composition(distributions: pd.DataFrame, level: str) -> Figure:
     return figure
 
 
-def plot_accuracy_shift(rule_scores: pd.DataFrame, counts: pd.DataFrame, level: str) -> Figure:
-    """Mean 0/5-shot accuracy of every model on one level's original test and Hard subset."""
-    rows = rule_scores[rule_scores.level == level].pivot(index="model", columns="variant", values="accuracy_mean")
+def plot_accuracy_shift(macro_scores: pd.DataFrame, chance: dict, level: str) -> Figure:
+    """Mean 0/5-shot macro accuracy of every model on one level's original test and Hard subset."""
+    rows = macro_scores[macro_scores.level == level].pivot(index="model", columns="variant", values="accuracy_mean")
     rows = rows.sort_values("original")
     figure, ax = plt.subplots(figsize=(COLUMN_WIDTH, 3.1), layout="constrained")
     positions = np.arange(len(rows))
@@ -423,14 +473,14 @@ def plot_accuracy_shift(rule_scores: pd.DataFrame, counts: pd.DataFrame, level: 
     ax.scatter(100 * rows.original, positions, s=12, facecolor="white", edgecolor=MUTED, linewidth=0.8, zorder=3)
     ax.scatter(100 * rows.reference3[~panel], positions[~panel], s=12, color=BLUE, zorder=3)
     ax.scatter(100 * rows.reference3[panel], positions[panel], s=16, marker="D", color=ORANGE, zorder=3)
-    chance = 100 * counts[(counts.variant == "reference3") & (counts.level == level)].uniform_random_accuracy.item()
-    ax.axvline(chance, color=MUTED, linewidth=0.6, linestyle=(0, (3, 2)))
-    ax.text(chance + 0.8, len(rows) - 0.4, "chance", fontsize=5.5, color=MUTED, va="top")
+    guess = 100 * chance["reference3", level]
+    ax.axvline(guess, color=MUTED, linewidth=0.6, linestyle=(0, (3, 2)))
+    ax.text(guess + 0.8, len(rows) - 0.4, "chance", fontsize=5.5, color=MUTED, va="top")
     ax.set_yticks(positions, [short_name(model) for model in rows.index])
     for label, is_panel in zip(ax.get_yticklabels(), panel):
         label.set_fontweight("bold" if is_panel else "normal")
     ax.set_title(LEVEL_LABELS[level], fontsize=7)
-    ax.set_xlabel("Mean of 0-shot and 5-shot accuracy (%)")
+    ax.set_xlabel("Mean of 0-shot and 5-shot macro accuracy (%)")
     ax.set_xlim(15, 100)
     style_row_axis(ax)
     handles = [Line2D([], [], marker="o", linestyle="", markersize=4, markerfacecolor="white",
@@ -461,6 +511,7 @@ def main() -> None:
     rule_scores = pd.read_csv(ABLATION_DIR / "scores.csv")
     audit = load_audit()
     check_artifacts(audit, manifest, distributions, counts, rule_scores, mean_scores, provenance, publication)
+    macro_scores, chance = load_macro_scores(audit, rule_scores)
     errors = load_panel_errors(audit)
     settings = check_run_configs(manifest["models"])
 
@@ -469,7 +520,7 @@ def main() -> None:
     print_drivers(audit)
     print_non_answers(audit, errors)
     print_composition(distributions)
-    print_scores(rule_scores, counts)
+    print_scores(macro_scores, chance, rule_scores)
     print_sensitivity(sensitivity, mean_scores)
     print_build(manifest, publication, settings)
 
@@ -478,7 +529,7 @@ def main() -> None:
     save_figure(plot_rule_sizes(counts), args.output_dir / "rule_sizes.pdf")
     for level in LEVELS:
         save_figure(plot_composition(distributions, level), args.output_dir / f"composition_shift_{level}.pdf")
-        save_figure(plot_accuracy_shift(rule_scores, counts, level), args.output_dir / f"accuracy_shift_{level}.pdf")
+        save_figure(plot_accuracy_shift(macro_scores, chance, level), args.output_dir / f"accuracy_shift_{level}.pdf")
     print("Verified: audit, manifest, distributions, rule tables, provenance hashes, panel details and publication.")
 
 

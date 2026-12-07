@@ -840,10 +840,12 @@ def plot_macro_area_by_exam(final: pd.DataFrame, exams: pd.DataFrame, taxonomy: 
 
 
 def subject_rows(table: pd.DataFrame, areas: list[str]) -> list[tuple[str, str | None]]:
+    """Macro areas in the given order, each followed by its subjects from largest to smallest."""
     rows = []
     for area in areas:
         rows.append((area, None))
-        rows.extend((subject, subject) for subject in table.loc[table["macro_area"] == area, "subject"])
+        subjects = table[table["macro_area"] == area].sort_values("total", ascending=False, kind="stable")
+        rows.extend((subject, subject) for subject in subjects["subject"])
     return rows
 
 

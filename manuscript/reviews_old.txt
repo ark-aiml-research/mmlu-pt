@@ -1,0 +1,167 @@
+Meta Review of Submission15562 by Area Chair Djry
+Meta Reviewby Area Chair Djry26 Jul 2026, 17:37 (modified: 31 Jul 2026, 13:03)Senior Area Chairs, Area Chairs, Authors, Reviewers Submitted, Program Chairs, Area Chair DjryRevisions
+Metareview:
+This paper introduces Portuguese-MMLU (P-MMLU), a native Portuguese multi-task understanding benchmark constructed from authentic Brazilian exam sources. The dataset consists of 26,580 multiple-choice questions spanning high-school and undergraduate levels, covering various domains such as STEM, law, medicine, business, humanities, and others. The data extraction process uses an automated pipeline combining OCR with regular expression segmentation for documents judged simple and Gemini-2.5-Flash for complex documents. Knowledge area labels are provided by a single large model, while difficulty labels come from the agreement of 17 reference models evaluated at zero, three, and five shots. The evaluation covers 17 open-weight models plus the proprietary Gemini-3-Flash at zero, three, and five shots using exact match on the full and hard sets. The results show that Gemini-3-Flash is strongest at roughly 0.886 exact match, while STEM and law are the hardest areas. The dataset's scale and coverage are substantial, spanning two academic levels and many disciplines.
+
+Reviewers acknowledge the strengths of P-MMLU, including its cultural authenticity, detailed descriptions of dataset construction, and comprehensive evaluations across different difficulty levels and few-shot settings, while they also detect limitations. A reviewer points at the need for human evaluation, improved model diversity, and more challenging questions to ensure the benchmark's long-term usefulness. A second reviewer expresses concerns about data diversity, lack of human quality validation, and limitations in providing a dataset download link, license, or release statement. A third reviewer is concerned with the reliability risk due to extraction errors and model-generated annotations. They also note issues with difficulty design bias, contamination, and the absence of ethics, licensing, and release statements. Additionally, they suggest clarifying definitions, aligning domain lists, and surveying existing Portuguese and Brazilian benchmarks to strengthen the paper. Reviewers share concern about human quality validation, difficulty design, contamination the reliability of the dataset as a benchmark.
+
+The authors reacted to the reviewers comments, but the reviewers maintained their concerns.
+
+Summary Of Reasons To Publish:
+P-MMLU is a large, native Portuguese benchmark for multilingual reasoning that makes extensive use of authentic professional certification exams.
+
+The dataset is useful for evaluating multilingual LLM reasoning. It is constructed from authentic Brazilian exam sources rather than translated alternatives, making it a more culturally authentic benchmark.
+
+The paper provides detailed descriptions of the dataset construction and balancing process.
+
+The paper presents comprehensive evaluations across different difficulty levels and few-shot settings.
+
+The evaluation is fairly systematic: it includes two education levels, 0/3/5-shot settings, domain-level breakdowns, and ablations over difficulty compositions, including natural, equal, easy50, hard50, and unbalanced.
+
+The native-vs-translated comparison is meaningful, as it reveals that translated evaluations may systematically favour certain model families, such as Qwen, Nemotron, and Llama, which benefit more on the translated version.
+
+Summary Of Suggested Revisions:
+Human quality validation. Implement human quality validation for dataset construction, extraction, and annotation to ensure accuracy and reliability.
+
+Extraction errors. Improve extraction accuracy using techniques such as human-annotated datasets or machine learning-based error detection.
+
+Deduplication. The paper should clarify whether any deduplication step was performed.
+
+LLM diversity. The models evaluated in the paper are mostly small, open-source models. Include more powerful models for a more comprehensive comparison.
+
+Difficulty. Address difficulty design bias by using more difficult questions or increasing the number of answer choices for the current questions to improve the difficulty. The difficulty annotations and model evaluation use the same set of models, a cleaner approach would be to define difficulty using one set of models, and then use fully independent held-out models that were not involved in defining the difficulty labels to verify that the hard set remains difficult and still distinguishes stronger models from weaker ones.
+
+Data diversity. Enhance data diversity by exploring different sources, editions, and domains to reduce contamination risks. The paper mostly provides descriptive statistics and does not offer any quantitative characterisation of diversity.
+
+Dataset statement. Provide a dataset statement to ensure transparency and trustworthiness. The paper lacks an ethics, licensing, and release statement, and its novelty claim is likely too strong. The dataset is crawled from the web with no discussion of the copyright or licensing of the exam content, no release terms, and no data card.
+
+Contamination. Contamination is acknowledged but never measured or mitigated.
+
+Statistical tests. The statistical reporting is thin and a few definitions are unclear. Results are single run exact match with no intervals or significance tests.
+
+Define exact match, state which of the two correctness rules forms the difficulty terciles, and clarify the phrase about consolidating evaluations, since with seventeen models at three shot settings each item should have fifty one evaluations rather than three.
+
+Improve SOTA discussion Survey the existing Portuguese and Brazilian benchmarks, including the exam based resource the paper draws on, and soften the claim to be first, and add a rank correlation or a significance test for the stability claim together with a check for option order bias.
+
+Overall Assessment: 2.5 = Borderline Findings
+Reported Issues: No
+Publication Ethics Policy Compliance: I used a privacy-preserving tool exclusively for the use case(s) approved by PEC policy, such as language edits
+
+Official Review of Submission15562 by Reviewer 7zYE
+Official Reviewby Reviewer 7zYE04 Jul 2026, 19:11 (modified: 12 Jul 2026, 12:46)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers Submitted, Authors, Reviewer 7zYERevisions
+Paper Summary:
+This paper introduces Portuguese-MMLU, the first native Portuguese benchmark for multitask language understanding, constructed from authentic Brazilian exam sources. The authors also provide a comprehensive evaluation of state-of-the-art models. Compared with translated alternatives, this native-language benchmark offers a more culturally authentic resource for evaluating multilingual reasoning in Portuguese.
+
+Summary Of Strengths:
+I think there are three major strengths of this paper:
+
+The dataset is useful for evaluating multilingual LLM reasoning. It is constructed from authentic Brazilian exam sources rather than translated alternatives, making it a more culturally authentic benchmark.
+The paper provides detailed descriptions of the dataset construction and balancing process.
+The paper presents comprehensive evaluations across different difficulty levels and few-shot settings.
+Summary Of Weaknesses:
+I think there are three major concerns about this paper:
+
+Human evaluation is missing. The entire dataset construction process is automatic, so it would be beneficial to include human annotators to assess the quality of the dataset.
+The models evaluated in the paper are mostly small, open-source models. The strongest model evaluated is Gemini-3-Flash, but the paper should also include more powerful models for a more comprehensive comparison.
+The dataset does not seem very challenging, as Gemini-3-Flash already achieves 85% exact match in the zero-shot setting. Therefore, the dataset may be easily saturated in the future, which could limit its long-term usefulness. I suggest including more difficult questions or increasing the number of answer choices for the current questions to improve the difficulty.
+Comments Suggestions And Typos:
+N/A
+
+Confidence: 4 = Quite sure. I tried to check the important points carefully. It's unlikely, though conceivable, that I missed something that should affect my ratings.
+Soundness: 2.5
+Excitement: 2 = Potentially Interesting: this paper does not resonate with me, but it might with others in the *ACL community.
+Overall Assessment: 2.5 = Borderline Findings
+Ethical Concerns:
+There are no concerns with this submission
+
+Reproducibility: 4 = They could mostly reproduce the results, but there may be some variation because of sample variance or minor variations in their interpretation of the protocol or method.
+Datasets: 3 = Potentially useful: Someone might find the new datasets useful for their work.
+Software: 3 = Potentially useful: Someone might find the new software useful for their work.
+Knowledge Of Or Educated Guess At Author Identity: No
+Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Knowledge Of Paper Source: N/A, I do not know anything about the paper from outside sources
+Impact Of Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Reviewer Certification: I certify that the review I entered accurately reflects my assessment of the work. If you used any type of automated tool to help you craft your review, I hereby certify that its use was restricted to improving grammar and style, and the substance of the review is either my own work or the work of an acknowledged secondary reviewer.
+Publication Ethics Policy Compliance: I did not use any generative AI tools for this review
+
+Official Review of Submission15562 by Reviewer ieYT
+Official Reviewby Reviewer ieYT02 Jul 2026, 10:00 (modified: 12 Jul 2026, 12:46)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers Submitted, Authors, Reviewer ieYTRevisions
+Paper Summary:
+This paper introduces Portuguese-MMLU, a native Portuguese multi-task understanding benchmark built from real high-stakes Brazilian examinations, including university entrance exams, professional certification exams, and civil-service recruitment exams. It contains 26,580 multiple-choice questions spanning high-school and undergraduate levels, and covering STEM, law, medicine, business, humanities, and other domains. The data were extracted using OCR with Mistral and a multimodal LLM, Gemini-2.5-Flash. The benchmark also includes knowledge-domain annotations and difficulty labels based on agreement among 17 reference models. It provides two evaluation settings: natural and difficulty-balanced, or hard50.
+
+Summary Of Strengths:
+The paper fills a real evaluation gap for Portuguese/Brazilian contexts, and makes extensive use of authentic professional certification exams, such as the OAB law exam, REVALIDA medical exam, and BACEN central-bank exams.
+The evaluation is fairly systematic: it includes two education levels, 0/3/5-shot settings, domain-level breakdowns, and ablations over difficulty compositions, including natural, equal, easy50, hard50, and unbalanced.
+The native-vs-translated comparison is meaningful, as it reveals that translated evaluations may systematically favor certain model families, such as Qwen, Nemotron, and Llama, which benefit more on the translated version.
+Summary Of Weaknesses:
+The paper does not provide a dataset download link, license, or a clear statement about whether the benchmark will be released.
+The difficulty annotations and model evaluation use the same set of models, which makes the claim that “this benchmark is difficult/discriminative” less convincing. A cleaner approach would be to define difficulty using one set of models, and then use fully independent held-out models that were not involved in defining the difficulty labels to verify that the hard set remains difficult and still distinguishes stronger models from weaker ones.
+Data diversity is discussed only from the perspective of source coverage, but this kind of “diversity” may be quite imbalanced. The paper mostly provides descriptive statistics and does not offer any quantitative characterization of diversity. The sources are relatively concentrated: OAB alone accounts for 38.88%, and together with BNDES, which accounts for 15.35%, the two sources make up more than half of the dataset. The subject distribution is also skewed: the undergraduate split is dominated by law, at 58.29%, while the high-school split is dominated by mathematics, at 47.59%.
+The paper should clarify whether any deduplication step was performed. It seems not describe exact duplicate detection or near-duplicate detection.
+Lack of human quality validation: The extraction and knowledge-domain annotation are LLM-based, without a reported human verification.
+Most evaluated models, including Qwen3.5, Gemma-4, Gemini-3, Nemotron-3, and Tucano2, lack citations and version information. The authors could better add human or official pass-rate baselines, and include several example questions and an error analysis in the main text so that readers can assess the question quality and extraction quality.
+Comments Suggestions And Typos:
+See Weakness
+
+Confidence: 4 = Quite sure. I tried to check the important points carefully. It's unlikely, though conceivable, that I missed something that should affect my ratings.
+Soundness: 3 = Acceptable: This study provides sufficient support for its main claims. Some minor points may need extra support or details.
+Excitement: 3 = Interesting: I might mention some points of this paper to others and/or attend its presentation in a conference if there's time.
+Overall Assessment: 3 = Findings: I think this paper could be accepted to the Findings of the ACL.
+Ethical Concerns:
+There are no concerns with this submission
+
+Needs Ethics Review: No
+Reproducibility: 4 = They could mostly reproduce the results, but there may be some variation because of sample variance or minor variations in their interpretation of the protocol or method.
+Datasets: 4 = Useful: I would recommend the new datasets to other researchers or developers for their ongoing work.
+Software: 4 = Useful: I would recommend the new software to other researchers or developers for their ongoing work.
+Knowledge Of Or Educated Guess At Author Identity: No
+Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Knowledge Of Paper Source: N/A, I do not know anything about the paper from outside sources
+Impact Of Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Reviewer Certification: I certify that the review I entered accurately reflects my assessment of the work. If you used any type of automated tool to help you craft your review, I hereby certify that its use was restricted to improving grammar and style, and the substance of the review is either my own work or the work of an acknowledged secondary reviewer.
+Publication Ethics Policy Compliance: I used a privacy-preserving tool exclusively for the use case(s) approved by PEC policy, such as language edits
+
+Official Review of Submission15562 by Reviewer B5gD
+Official Reviewby Reviewer B5gD30 Jun 2026, 20:43 (modified: 12 Jul 2026, 12:46)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers Submitted, Authors, Reviewer B5gDRevisions
+Paper Summary:
+This is a resource paper that presents a large Brazilian Portuguese multiple choice benchmark of 26,580 items drawn from twelve authentic high stakes examination sources, split into a high school level with 7,233 items and an undergraduate level with 19,347, and annotated by knowledge area and difficulty. Construction uses an automated pipeline: Mistral OCR with regular expression segmentation for documents judged simple, and Gemini-2.5-Flash for documents judged complex and for extracting the answer keys, followed by programmatic alignment, validation, and filtering of image dependent or cancelled questions. Knowledge area labels come from a single large model, and difficulty comes from the agreement of a panel of seventeen reference models evaluated at zero, three, and five shots, binned into terciles and used to build a difficulty balanced split with twenty, thirty, and fifty percent easy, medium, and hard, totaling 13,254 items. The evaluation covers seventeen open weight models plus the proprietary gemini-3-flash at zero, three, and five shots using exact match on the full and hard sets, with per domain heatmaps and a comparison between the native benchmark and a translated version of MMLU. The reported results are that gemini-3-flash is strongest at roughly 0.886 exact match, that Gemma-4-31B-it is the strongest open model at about 0.82, that STEM and law are the hardest areas, that the hard set lowers scores while keeping rankings broadly stable, and that most models score higher on the translated benchmark with family dependent gaps. There is a limitations section but no ethics, licensing, or release statement.
+
+Summary Of Strengths:
+The work addresses a real and well motivated gap with a large, genuinely native benchmark grounded in authentic, culturally and institutionally specific Brazilian exam content, such as the bar examination, the national high school exam, and several professional and public sector exams, rather than in translations.
+The scale and coverage are substantial, spanning two academic levels and many disciplines, and the paper is transparent about its composition through detailed per subject and per source statistics.
+The difficulty balanced design is empirically motivated rather than assumed: easier mixtures saturate the strongest models, while the harder mixture preserves discriminative power, and this is backed by an ablation across difficulty compositions.
+The comparison between the native benchmark and a translated version of MMLU is a useful empirical contribution. It gives concrete evidence that translation based evaluation shifts both scores and rankings and favors particular model families, for example a gain of 0.157 exact match and three rank positions for one Qwen model while two Gemma variants each drop three positions. This comparison covers the seventeen open weight models only.
+Summary Of Weaknesses:
+My most serious concern is that the gold questions and answer keys are produced by OCR and large model extraction with no reported human verification and no measured error rate, and that every annotation is likewise model generated, with the knowledge area assigned by a single model and a single label per item and the difficulty assigned by the panel, again with no agreement statistics or spot check. For a benchmark whose entire value depends on correct gold labels, this is the central reliability risk, because an extraction error flows straight into the gold answer and therefore into every model's score. A human verified sample with measured error rates for both questions and answer keys would do the most to strengthen the reliability claim.
+
+The difficulty design is partly circular and is biased by the panel. Difficulty, and therefore the hard split, is defined by the agreement of the same seventeen panel models that are then evaluated, so the finding that rankings stay stable for those models is partly built in. The top ranked gemini-3-flash is not in the panel yet tops the tables, which creates an asymmetry between the panel and the evaluation set that the paper does not discuss. On top of this, several Tucano2 models score exactly zero at zero shot, which looks like a format following failure rather than true incapacity, and because they are in the panel their systematic zeros lower agreement and can make items look harder than they are.
+
+Contamination is acknowledged but never measured or mitigated. The sources are public exams that span old editions and are plausibly present in pretraining corpora, yet there is no contamination probe, no analysis restricted to the most recent editions, and no per edition breakdown of performance, even though the paper cites a contamination aware variant of MMLU.
+
+The paper lacks an ethics, licensing, and release statement, and its novelty claim is likely too strong. The dataset is crawled from the web with no discussion of the copyright or licensing of the exam content, no release terms, and no data card. The claim to be the first native Portuguese benchmark is doubtful, since the paper uses an existing Brazilian Portuguese exam based resource as one of its sources and the related work does not survey existing Portuguese or Brazilian benchmarks. The benchmark is also exclusively Brazilian Portuguese while being named and framed simply as Portuguese.
+
+The statistical reporting is thin and a few definitions are unclear. Results are single run exact match with no intervals or significance tests, the central claim that rankings stay stable is asserted from a figure rather than from a rank correlation or a test, and there is no analysis of option order or letter bias despite visible format sensitivity. The difficulty score is also given two different correctness rules without stating which one forms the terciles, and the benchmark name appears in two different orders across the paper.
+
+Comments Suggestions And Typos:
+Add a data statement with licensing and release information, and an extraction validation appendix that reports a human verified sample with measured error rates for both questions and answer keys, since this most directly strengthens the reliability of the resource.
+Define exact match, state which of the two correctness rules forms the difficulty terciles, and clarify the phrase about consolidating evaluations, since with seventeen models at three shot settings each item should have fifty one evaluations rather than three.
+Align the domain lists, which differ between the abstract, the introduction, and the table taxonomy, and use the benchmark name consistently throughout.
+Survey the existing Portuguese and Brazilian benchmarks, including the exam based resource the paper draws on, and soften the claim to be first, and add a rank correlation or a significance test for the stability claim together with a check for option order bias.
+Fix the typos: the provider name that reads Polygl0t should be Polyglot, the appendix header that reads Aditional should be Additional, and a subject verb agreement should read contain rather than contains. Please also verify that the very large character length standard deviations, for example a mean of about 812 with a deviation above 3,500 for one source, are not extraction artifacts.
+Confidence: 3 =  Pretty sure, but there's a chance I missed something. Although I have a good feel for this area in general, I did not carefully check the paper's details, e.g., the math or experimental design.
+Soundness: 3 = Acceptable: This study provides sufficient support for its main claims. Some minor points may need extra support or details.
+Excitement: 2.5
+Overall Assessment: 2.5 = Borderline Findings
+Ethical Concerns:
+There are no concerns with this submission
+
+Needs Ethics Review: No
+Reproducibility: 3 = They could reproduce the results with some difficulty. The settings of parameters are underspecified or subjectively determined, and/or the training/evaluation data are not widely available.
+Datasets: 3 = Potentially useful: Someone might find the new datasets useful for their work.
+Software: 3 = Potentially useful: Someone might find the new software useful for their work.
+Knowledge Of Or Educated Guess At Author Identity: No
+Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Knowledge Of Paper Source: N/A, I do not know anything about the paper from outside sources
+Impact Of Knowledge Of Paper: N/A, I do not know anything about the paper from outside sources
+Reviewer Certification: I certify that the review I entered accurately reflects my assessment of the work. If you used any type of automated tool to help you craft your review, I hereby certify that its use was restricted to improving grammar and style, and the substance of the review is either my own work or the work of an acknowledged secondary reviewer.
+Publication Ethics Policy Compliance: I did not use any generative AI tools for this review

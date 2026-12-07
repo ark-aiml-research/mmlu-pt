@@ -27,7 +27,7 @@ knowledge-area annotation, whose annotator may abstain, and completed by a
 string-pattern sweep. Nothing was removed for difficulty, for an unexpected
 label or because the annotation passes disagreed.
 
-\paragraph{Summary.} (1)~Five defect families, 19 questions from six exams
+\paragraph{Summary.} (1)~Five defect families, 19 questions from six exam sources
 (Table~\ref{tab:rev-short-removed}). (2)~Ten were abstentions of the
 annotation run with taxonomy~1.2, seven were found by a sweep for the same
 patterns, two were abstentions of the final run. (3)~Look-alike groups were
@@ -110,11 +110,11 @@ and AFA 2019 item~45 and COMVEST 2015 item~38, where the competence assessed
 is recognizable despite the missing support.
 
 \paragraph{Procedure and effect.} Each question is identified by the SHA-256
-of the canonical JSON of its exam, edition, item number, statement and
+of the canonical JSON of its exam source, edition, item number, statement and
 choices, the identifier the annotation uses, so one list serves every stage
 and subset. The revision tool reads a dataset saved to disk, refuses an
 existing output directory, never modifies its input, writes the revised
-dataset with a removal log (input row index, identifier, exam, edition, item,
+dataset with a removal log (input row index, identifier, exam source, edition, item,
 category, reason) and a manifest (hashes of input, output and list, removed
 and absent identifiers), aborts if the metadata of a row differs from its
 list entry, and reloads the output to verify that the kept rows are identical
@@ -166,18 +166,18 @@ providing the demonstrations for the latter.
 \toprule
 Level & Test & Dev & Revision \\
 \midrule
-High school & 8,704 & 30 & \texttt{39387109}\ldots \\
-Undergraduate & 29,094 & 45 & \texttt{026191be}\ldots \\
+High school & 8,704 & 30 & \textcolor{red}{\texttt{39387109}}\ldots \\
+Undergraduate & 29,094 & 45 & \textcolor{red}{\texttt{026191be}}\ldots \\
 \midrule
 Total & 37,798 & 75 & -- \\
 \bottomrule
 \end{tabular}
-\caption{Published splits of \texttt{bench-temp-2/mmlu-pt-high-school} and
+\caption{Published splits of \textcolor{red}{\texttt{bench-temp-2/mmlu-pt-high-school} and
 \texttt{bench-temp-2/mmlu-pt-undergraduate}, respectively. Dev supplies
 few-shot demonstrations; test contains the evaluation questions.
 The full revisions are
 \texttt{3938710959f204ae54ed}\allowbreak\texttt{257fcfe4ffed7c459046} and
-\texttt{026191bef1e9690c0dc1}\allowbreak\texttt{18c81ef6ab427d285bf6}.}
+\texttt{026191bef1e9690c0dc1}\allowbreak\texttt{18c81ef6ab427d285bf6}.}}
 \label{tab:rev-short-splits}
 \end{table}
 

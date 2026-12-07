@@ -1,0 +1,838 @@
+% =============================================================================
+% Portuguese-MMLU -- esqueleto do corpo do paper (NAACL 2027)
+%
+% Uso: no acl_latex.tex do Overleaf, substituir tudo de \begin{abstract} até
+% \end{document} por este arquivo. Títulos em inglês; descrições em
+% comentários em português. Remover os comentários antes de publicar o
+% código-fonte (por exemplo, no arXiv).
+%
+% Números: calculados em 2026-10-11 a partir das predições por questão em
+% light-benchmark/output/exp-mmlu-pt-*/details. Métrica principal: acurácia
+% macro por nível (definição na seção Inference and Scoring). Substituir pela
+% saída de um script de resultados que imprima cada número citado.
+%
+% Convenções:
+% - \cite só com chaves de custom.bib; referências novas ficam em comentário,
+%   marcadas "(verificar)": revisadas por pares, de preferência 2024--2026.
+% - Model cards, ferramentas e datasets sem artigo vão em \footnote{\url{...}}.
+% - Trechos a anonimizar (URLs do código e dos datasets, nomes de
+%   repositórios e revisões do Hub) ficam em vermelho, como nos apêndices de
+%   revisão e de anotação: nomes com \textcolor{red}{\texttt{...}} e URLs com
+%   \anonurl{...}. Para anonimizar, trocar as URLs e os nomes; na versão
+%   final, redefinir \anonurl como \url e tirar o vermelho.
+% - Mistral OCR e Gemini 2.5 Flash descritos só em agregado, nunca por exame.
+% - Residência médica: USP, 2024.
+% - Orçamento (8 páginas): Introduction 1; Related Work 0,75; Portuguese-MMLU
+%   2; Experimental Setup 0,6; Results 1,9; Analysis 1,4; Conclusion 0,3.
+%   Limitations e Ethics Statement não contam. Se faltar espaço: mover a
+%   Figura 2 (pipeline) para o apêndice e enxugar o Related Work.
+% =============================================================================
+
+% URL a anonimizar, em vermelho. \textcolor{red}{\url{...}} não funciona: com
+% colorlinks, o hyperref pinta o link de azul por cima do vermelho.
+\newcommand{\anonurl}[1]{\href{#1}{\textcolor{red}{\nolinkurl{#1}}}}
+
+\begin{abstract}
+% Um parágrafo, ~180 palavras:
+% (1) Problema: LLMs em português são avaliados com o MMLU traduzido ou com
+%     poucas provas (ENEM, BLUEX, OAB).
+% (2) Recurso: Portuguese-MMLU, 37.798 questões de teste de 17 exames
+%     oficiais brasileiros, em dois níveis (8.704 de ensino médio e 29.094 de
+%     graduação), com 78 assuntos em 9 macroáreas; curadoria em etapas; 5
+%     demonstrações com racional por configuração; subconjunto Hard com
+%     15.268 questões.
+% (3) Avaliação: 21 modelos instruct (19 abertos, de 0,5B a 35B, e 2
+%     proprietários), resposta direta e chain of thought, 0 e 5-shot, e
+%     raciocínio nativo em 4 modelos.
+% (4) Achados: acurácia de ~30% (Llama 3.2 1B) a 93% (Gemini 3.8 Flash); o
+%     raciocínio melhora sobretudo matemática e quase não muda direito; o
+%     direito brasileiro separa famílias de mesmo porte; o Hard reduz as
+%     notas em 6,5 a 34,5 pontos e preserva o ranking.
+% (5) Disponibilização: benchmark, datasets intermediários e código do
+%     pipeline (links na footnote da Introdução, em vermelho).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+% ~1 página. A Figura~\ref{fig:composition} é citada aqui e flutua para o
+% topo da página 2.
+%
+% P1 -- Contexto. Benchmarks de conhecimento no formato do MMLU
+%   \citep{hendrycks2021mmlu} são a principal medida de conhecimento de LLMs.
+%   Para o português, a prática é traduzir: MMMLU (footnote, já usada no
+%   Related Work), Global-MMLU \citep{singh2025globalmmlu} e MMLU-ProX
+%   \citep{xuan2025mmluprox}.
+%
+% P2 -- Lacuna. A tradução importa erros e um currículo estrangeiro; os
+%   benchmarks nativos mostram que o conhecimento local pesa
+%   \citep{li2024cmmlu,son2025kmmlu}. Em português, os recursos nativos são
+%   pequenos ou giram em torno de ENEM, BLUEX e OAB, e áreas de graduação e
+%   profissionais (direito, saúde, negócios, engenharia) ficam de fora. Não
+%   repetir o Related Work: uma frase por ideia.
+%
+% P3 -- Proposta (citar a Figura~\ref{fig:composition}). Portuguese-MMLU: 17
+%   exames oficiais (vestibulares, olimpíada, certificação profissional,
+%   concursos, exames médicos), dois níveis acadêmicos, 37.798 questões de
+%   teste, 78 assuntos em 9 macroáreas, curadoria em etapas, demonstrações
+%   com racional e um subconjunto Hard.
+%
+% P4 -- Avaliação e achados (números da Tabela~\ref{tab:main}):
+%   - de ~30% (Llama 3.2 1B) a 93% (Gemini 3.8 Flash);
+%   - o raciocínio, por CoT ou nativo, concentra os ganhos em matemática;
+%     direito quase não muda (Seção~\ref{sec:reasoning-areas});
+%   - direito separa famílias de mesmo porte: Gemma 4 31B 82,8 vs. Qwen3.5
+%     27B 71,6, com diferença de no máximo 4,4 pontos nas demais áreas de
+%     graduação, exceto ciências sociais aplicadas
+%     (Seção~\ref{sec:local-knowledge});
+%   - em resposta direta, o ensino médio é mais difícil que a graduação para
+%     os modelos fortes, e a diferença desaparece com raciocínio
+%     (Seção~\ref{sec:levels});
+%   - o Hard reduz as notas e preserva o ranking (Seção~\ref{sec:hard-results}).
+%
+% P5 -- Contribuições (lista com 3 itens):
+%   (1) o benchmark, seus datasets intermediários e o pipeline de construção
+%       documentado (Seção~\ref{sec:benchmark}, Apêndices A--G);
+%   (2) a avaliação de 21 modelos em quatro protocolos e com raciocínio
+%       nativo (Seções~\ref{sec:setup} e~\ref{sec:results});
+%   (3) a análise por área e nível e o subconjunto Hard
+%       (Seções~\ref{sec:hard-results} e~\ref{sec:analysis}).
+%
+% P6 -- Disponibilização. Frase provisória, só para ancorar a footnote com os
+%   links; os trechos a anonimizar estão em vermelho.
+We release the benchmark, the intermediate datasets of its construction and
+the code of the processing pipeline.\footnote{Code:
+\anonurl{https://github.com/gap-ufg/mmlu-pt}. Datasets:
+\anonurl{https://huggingface.co/bench-temp-2} (Appendix~\ref{app:release}).}
+
+% A Figura 1 fica aqui no código para ser numerada antes da Figura 2.
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\centering\footnotesize
+Placeholder: test questions per macro area, stacked by academic level.}}
+% Barras horizontais, uma por macroárea, ordenadas pelo total e empilhadas por
+% nível; à direita de cada barra, o número de assuntos da macroárea (78 no
+% total). Questões de teste por nível (assuntos entre parênteses):
+%   Law: graduação 10.475 (14 assuntos)
+%   Health Sciences: graduação 3.995; ensino médio 17 (15 assuntos)
+%   Mathematics, Statistics, and Logic: ensino médio 2.811; graduação 1.181 (3)
+%   Languages, Literature, Arts, and Communication: ensino médio 2.320;
+%     graduação 1.691 (7)
+%   Computing, Engineering, Architecture, and Design: graduação 3.286;
+%     ensino médio 79 (12)
+%   Natural, Earth, Agricultural and Veterinary Sciences: ensino médio 2.013;
+%     graduação 1.368 (7)
+%   Economics, Business, and Accounting: graduação 3.340 (4)
+%   Humanities: ensino médio 1.464; graduação 1.534 (7)
+%   Social and Applied Social Sciences: graduação 2.224 (9)
+% Fonte: ablations/knowledge_area/aggregates/test_level_area.csv.
+\caption{Test questions per macro area and academic level. The number next
+to each bar is the number of subjects in the macro area.}
+\label{fig:composition}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+MMLU \citep{hendrycks2021mmlu} established the format that most knowledge
+benchmarks follow today: multiple-choice questions over 57 academic and
+professional subjects, collected from exams and study materials and scored by
+accuracy in zero- and few-shot settings. Its limitations have driven two lines
+of follow-up work. The first revises the English benchmark itself: MMLU-Pro
+raises the number of options from four to ten and removes trivial and noisy
+items, lowering the accuracy of frontier models by 16 to 33 points
+\citep{wang2024mmlupro}, and MMLU-Redux re-annotates 5,700 questions by hand,
+estimates that 6.5\% of MMLU items are erroneous, and shows that correcting
+them changes model rankings \citep{gema2025mmluredux}. The second builds
+benchmarks directly from official human examinations, whose items are written
+and calibrated by experts for a population of real candidates: AGIEval, for
+instance, gathers college-entrance exams, law-school admission tests, bar
+exams, and mathematics competitions in English and Chinese, and finds that
+models remain weak on questions that demand domain knowledge or multi-step
+reasoning \citep{zhong2024agieval}. Portuguese-MMLU belongs to this second
+line, since all its questions come from official Brazilian exams, and the two
+revision efforts above motivate the quality controls applied before release.
+
+The usual way to evaluate a language other than English is to translate an
+English benchmark. Global-MMLU translates MMLU into 42 languages, Portuguese
+among them, with professional and community translators and annotators, and
+labels 28\% of its questions as culturally sensitive; model rankings change
+when only that subset is used, which the authors attribute to the
+Western-centric content of the source \citep{singh2025globalmmlu}. MMLU-ProX
+extends MMLU-Pro to 29 languages, including Portuguese, through model
+translation followed by expert review, and reports gaps of up to 24 points
+between high- and low-resource languages \citep{xuan2025mmluprox}; OpenAI's
+MMMLU offers a professionally translated Brazilian Portuguese version of
+MMLU.\footnote{\url{https://huggingface.co/datasets/openai/MMMLU}} Native
+benchmarks take the opposite route and argue that translation imports errors
+and a foreign curriculum. CMMLU \citep{li2024cmmlu}, ArabicMMLU
+\citep{koto2024arabicmmlu}, TurkishMMLU \citep{yuksel2024turkishmmlu} and
+KMMLU \citep{son2025kmmlu} are built from exams and teaching materials written
+in the target language; KMMLU, with 35,030 questions from Korean examinations,
+finds that models score below the pass mark of the source exams and that one
+fifth of its questions require knowledge of Korean culture. Portuguese appears
+in multi-country exam collections only as a small slice: M3Exam includes about
+1,400 Brazilian questions, among them ENEM items, in a nine-language benchmark
+\citep{zhang2023m3exam}; INCLUDE has 581 Portuguese questions among 197,243
+across 44 languages \citep{romanou2025include}; and Kaleidoscope, a
+multimodal collection in 18 languages, contributes 2,000 Portuguese items,
+half of which require an image \citep{salazar2026kaleidoscope}. A native,
+multi-domain benchmark of the scale of CMMLU or KMMLU does not exist for
+Portuguese.
+
+Brazilian exams were proposed as a test for artificial intelligence before
+large language models: the ENEM Challenge turned the national high-school
+exam into a machine-readable question set and reported retrieval and
+word-embedding solvers between 26\% and 29\% accuracy on its text-only
+questions \citep{silveira2018enem}. With generative models, the exams became
+the core of Portuguese evaluation suites. BLUEX collects the entrance exams of
+USP and UNICAMP \citep{almeida2023bluex}; the Poeta suite, with 14 Portuguese
+datasets, was used to show that continued pretraining in Portuguese improves
+the Sabi\'a models over multilingual baselines \citep{pires2023sabia}; and the
+Tucano models were evaluated with a harness that combines ENEM, BLUEX, and the
+OAB bar exam with inference, similarity, and classification tasks and four
+benchmarks machine-translated from English \citep{correa2025tucano}.
+Recent resources widen the formats and the variants covered: EduBench
+contains 3,149 discursive questions from entrance exams with expert reference
+answers \citep{paiola2026edubench}; a benchmark built from the 2025 ENAMED
+medical-licensing exam scores 22 models with the exam's official
+item-response model and finds that many open-weight models fall below the
+passing threshold \citep{correia2026enamed}; and CLARIN-PT-LDB is a
+leaderboard for European Portuguese \citep{silva2026clarinptldb}. These
+resources are either single-exam, with tens to a few thousand questions, or
+built around the same three sources, ENEM, BLUEX, and OAB, so that subjects
+such as health, business, engineering, and the social sciences at the
+undergraduate level remain largely untested in Portuguese.
+
+Portuguese-MMLU differs from this prior work in scope and construction. It
+gathers native questions from 17 Brazilian examinations, spanning university
+entrance exams, an informatics olympiad, professional certification,
+public-sector recruitment, and medical licensing and residency exams, at two
+academic levels. Every question is assigned a subject and a macro area,
+duplicates are removed at the exact and the semantic level, and items whose
+statement cannot be recovered are revised out before release, so that results
+can be compared per area across the many disciplines the exams cover.
+
+\section{Portuguese-MMLU}
+\label{sec:benchmark}
+% Abertura (2--3 frases): o benchmark reúne questões de múltipla escolha de
+% exames oficiais brasileiros em dois níveis. Esta seção descreve as fontes
+% (\ref{sec:sources}), a coleta (\ref{sec:extraction}), a curadoria
+% (\ref{sec:curation}), a anotação de área (\ref{sec:annotation}), os splits e
+% o Hard (\ref{sec:splits}) e a composição final (\ref{sec:composition}).
+
+\subsection{Source Exams}
+\label{sec:sources}
+% - Critério de inclusão: exames oficiais, públicos, com gabarito oficial,
+%   múltipla escolha com 4 ou 5 alternativas, em português do Brasil.
+% - Grupos (lista completa na Tabela~\ref{tab:exams}):
+%   acesso ao ensino superior: ENEM, FUVEST (USP), COMVEST (UNICAMP), BLUEX
+%   (USP e UNICAMP), IME e AFA (instituições militares);
+%   olimpíada: OBI (informática);
+%   certificação e avaliação profissional: OAB (exame da ordem), ENAM
+%   (magistratura), CFCES (Exame de Qualificação Técnica do CFC,
+%   contabilidade), ENADE (avaliação dos concluintes de graduação), POSCOMP
+%   (pós-graduação em computação);
+%   concursos públicos: BNDES, BACEN, CNU;
+%   medicina: REVALIDA e residência médica da USP (2024).
+% - Nível acadêmico: high school = provas feitas ao fim do ensino médio
+%   (acesso ao ensino superior e olimpíada); undergraduate = provas que
+%   pressupõem formação superior, concluída ou em curso. Justificar o nível
+%   como eixo de análise.
+% - Dados reaproveitados (citar): BLUEX \citep{almeida2023bluex}; ENEM
+%   2009--2017 do ENEM Challenge \citep{silveira2018enem}; ENEM 2022--2023 do
+%   dataset maritaca-ai/enem (footnote:
+%   https://huggingface.co/datasets/maritaca-ai/enem).
+
+\subsection{Collection and Extraction}
+\label{sec:extraction}
+% - Coleta: provas e gabaritos oficiais publicamente disponíveis, obtidos por
+%   crawling, em HTML ou PDF. Cada exame recebeu um tratamento próprio.
+% - HTML: extração direta da estrutura da página (uma frase).
+% - PDF de layout simples: Mistral OCR (footnote com URL; verificar
+%   https://mistral.ai/news/mistral-ocr).
+% - PDF de layout complexo: Gemini 2.5 Flash (footnote com URL do model card;
+%   verificar), instruído sobre a estrutura esperada. Exemplo: questões que
+%   compartilham o mesmo texto-base; o modelo copia o texto-base para cada
+%   questão, de modo que cada item fique autocontido.
+% - Descrever as ferramentas só em agregado, sem dizer qual exame usou qual.
+% - Alinhamento com o gabarito oficial e esquema único: enunciado,
+%   alternativas, resposta, exame, edição, número da questão, URL.
+% - Depois dessa etapa, removem-se as questões que precisam de imagem para
+%   ser resolvidas. TODO (autor): dizer como foram identificadas.
+
+\subsection{Curation}
+\label{sec:curation}
+% Texto curto; detalhes e ablações nos apêndices. Contagens da
+% Figura~\ref{fig:pipeline}:
+% - Validação estrutural (4 ou 5 alternativas, gabarito válido, sem imagem
+%   embutida): 42.237 -> 41.987.
+% - Filtros de comprimento em palavras (enunciado de 4 a 1.000; alternativas
+%   somadas até 300; enunciado e alternativas até 1.000): -> 41.653 (99,2%
+%   mantidos; IME é o mais afetado, com 86,9%, por causa dos textos longos;
+%   Apêndice~\ref{app:lensimple}).
+% - Deduplicação exata do enunciado normalizado (NFKC, casefold, espaços):
+%   -> 39.042 (-2.611).
+% - Deduplicação semântica com Octen-Embedding-8B sobre enunciado e
+%   alternativas rotuladas, cosseno >= 0,9737; um item só é removido contra um
+%   representante mantido, sem cadeias transitivas: -> 37.887 (-1.155).
+%   Precisão 0,960 e revocação 0,986 em validação cruzada sobre 466 pares
+%   anotados (Apêndice~\ref{app:dedup-short}). Motivação em uma frase: o
+%   mesmo item aparece em vários cadernos e edições (formação geral do
+%   ENADE, níveis da OBI), enquanto itens distintos compartilham texto-base.
+% - Revisão: 19 questões cujo enunciado não pode ser recuperado (5 famílias de
+%   defeito, 6 exames) saem do dataset: -> 37.873
+%   (Apêndice~\ref{app:rev-short}).
+% - Uma frase: cada estágio intermediário está publicado
+%   (Apêndice~\ref{app:release}), para que filtros, deduplicação e anotação
+%   possam ser auditados ou refeitos.
+
+\begin{figure*}[t]
+\centering
+\fbox{\parbox{0.95\textwidth}{\centering\footnotesize
+Placeholder: construction pipeline with the number of questions left after each stage.}}
+% Funil da esquerda para a direita:
+% coleta (17 exames, 19 fontes: HTML, PDF e 3 datasets públicos) -> extração
+% (Mistral OCR; Gemini 2.5 Flash) -> remoção das questões com imagem ->
+% validação estrutural 41.987 (de 42.237) -> comprimento 41.653 -> dedup
+% exata 39.042 -> dedup semântica 37.887 -> revisão 37.873 -> anotação de
+% área -> splits: dev 75 e test 37.798 -> Hard 15.268.
+% Marcar os estágios publicados no Hub (filtered, revised,
+% knowledge-annotated, deduplicated, splits finais e Hard;
+% Tabela~\ref{tab:release}). Sem nomes de repositório na figura.
+% Refazer a figura (matplotlib). Versão de uma coluna, se faltar espaço.
+\caption{Construction of Portuguese-MMLU. Numbers are the questions left
+after each stage.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Knowledge-Area Annotation}
+\label{sec:annotation}
+% - Taxonomia de 78 assuntos agrupados em 9 macroáreas (listar as 9); cada
+%   exame tem uma lista de assuntos candidatos.
+% - Anotador: Qwen3.5-122B-A10B em FP8, local; duas passagens independentes
+%   e adjudicação quando discordam; o gabarito nunca entra no prompt.
+% - Resultado no test: 92,2% aceitos por concordância, 7,8% adjudicados, 6
+%   resolvidos à mão. A concordância mede autoconsistência, não acurácia
+%   (Apêndice~\ref{app:ka-short}).
+% - A macroárea define as configurações de avaliação (\ref{sec:splits}) e a
+%   análise (Seção~\ref{sec:analysis}).
+
+\subsection{Evaluation Splits and the Hard Subset}
+\label{sec:splits}
+% - Uma configuração por par (nível, macroárea) presente: 6 no ensino médio e
+%   9 na graduação, 15 no total.
+% - dev: 5 demonstrações por configuração (75), ordenadas de forma
+%   determinística (semente 42), com checagens automáticas (gabarito válido,
+%   sem texto-base duplicado ou compartilhado, racional terminando na letra
+%   correta) e um racional gerado pelo gpt-5.6-sol com acesso ao gabarito,
+%   usado no CoT few-shot (Apêndice~\ref{app:fewshot}).
+% - test: 37.798 questões (8.704 e 29.094), sem as 2 quase-cópias de
+%   demonstrações. Conferir a conta 37.873 -> 75 + 37.798 com o manifesto
+%   do fewshot antes de citá-la.
+% - Hard (um parágrafo): remove as questões que os três modelos do painel
+%   (Gemini 3.8 Flash, Gemma 4 31B, Qwen3.5 27B) acertam em 0 e em 5-shot no
+%   protocolo direto (\ref{sec:protocols}): seis acertos em seis. Restam
+%   15.268 (4.584 e 10.684), com o dev original. As notas do painel ficam
+%   condicionadas à construção. Filtragem adversarial e por modelos:
+%   \citep{zellers2018swag,lebras2020aflite,wang2024mmlupro};
+%   Apêndice~\ref{app:hard-short}.
+
+\subsection{Composition}
+\label{sec:composition}
+% Tabela~\ref{tab:exams} e Figura~\ref{fig:composition}. Um parágrafo curto
+% por tópico:
+% - Tamanho e níveis: 37.798 questões de teste; a graduação tem 77%.
+% - Macroáreas: o ensino médio concentra matemática (32,3%), linguagens
+%   (26,7%), ciências da natureza (23,1%) e humanidades (16,8%); computação
+%   (79 questões de programação, todas da OBI) e saúde (17 de educação
+%   física, 16 do ENEM e 1 da FUVEST) somam 96 questões e formam o grupo
+%   Miscellaneous da avaliação (\ref{sec:scoring}). A graduação cobre as 9
+%   macroáreas: direito 36,0%, saúde 13,7%, economia e negócios 11,5%,
+%   computação 11,3%. Os 78 assuntos aparecem no test (lista no
+%   Apêndice~\ref{app:ka-short}).
+% - Exames: alguns são quase monotemáticos (CFCES 88,6% contabilidade, OBI
+%   80,6% lógica, residência 45,2% clínica médica); o ENADE cobre 77 assuntos
+%   nas 9 macroáreas.
+% - Formato: 5 alternativas em 78,4% do ensino médio e em 57,3% da
+%   graduação; acerto ao acaso de 20,9% e 21,1% na macro.
+% - Comprimento e anos das edições: calcular por script. Valores
+%   indicativos (mediana de palavras do enunciado): ENEM 104, FUVEST 76, OBI
+%   135, AFA 132, IME 80, BLUEX 106, COMVEST 54, OAB 25, ENADE 145, BNDES 51,
+%   residência 26, POSCOMP 46, REVALIDA 100, BACEN 51, CFCES 44, CNU 68, ENAM
+%   104. Anos lidos das edições (conferir): ENEM 2009--2023, AFA 2008--2024,
+%   IME 2007--2024, ENADE 2004--2023, residência 2024, CNU 2024, ENAM
+%   2024--2025.
+% - Opcional, se couber: tabela comparando com MMMLU, Global-MMLU, BLUEX, ENEM
+%   Challenge, INCLUDE, M3Exam, CMMLU e KMMLU (tamanho, nativo ou traduzido,
+%   níveis, número de assuntos).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Exam & Type & Years & Questions & Options & Words & Areas & Top subject (\%) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{High school}} \\
+ENEM & National admission exam & -- & 2,669 & 5 & -- & 5 & Mathematics (23.8) \\
+FUVEST & University admission (USP) & -- & 1,654 & 5 & -- & 5 & History (12.8) \\
+OBI & Informatics olympiad & -- & 1,317 & 5 & -- & 2 & Logic (80.6) \\
+AFA & Air Force Academy admission & -- & 1,082 & 4 & -- & 3 & Portuguese Language (26.5) \\
+IME & Military engineering admission & -- & 878 & 5 & -- & 3 & English Language (32.2) \\
+BLUEX & University admission (USP, UNICAMP) & -- & 654 & 4/5 & -- & 4 & Mathematics (17.9) \\
+COMVEST & University admission (UNICAMP) & -- & 450 & 4 & -- & 4 & Mathematics (19.8) \\
+\emph{Subtotal} & & & 8,704 & & & 6 & \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Undergraduate}} \\
+OAB & Bar exam & -- & 9,501 & 4 & -- & 3 & Civil Law and Civil Procedure (20.7) \\
+ENADE & Undergraduate assessment & -- & 9,214 & 5 & -- & 9 & Business Administration (9.7) \\
+BNDES & Public service (development bank) & -- & 4,003 & 5 & -- & 8 & Information Science (10.6) \\
+USP Residency & Medical residency & -- & 1,488 & 4 & -- & 5 & Internal Medicine (45.2) \\
+POSCOMP & Computing graduate admission & -- & 1,294 & 5 & -- & 2 & Programming, Algorithms and Data Structures (23.1) \\
+REVALIDA & Medical licensing & -- & 1,194 & 4/5 & -- & 2 & Internal Medicine (29.0) \\
+BACEN & Public service (central bank) & -- & 1,016 & 5 & -- & 7 & Portuguese Language (9.9) \\
+CFCES & Accounting qualification & -- & 694 & 4/5 & -- & 4 & Accounting (88.6) \\
+CNU & Public service (federal) & -- & 376 & 5 & -- & 9 & Public Policy and Public Administration (14.1) \\
+ENAM & Judiciary admission & -- & 314 & 5 & -- & 3 & Civil Law and Civil Procedure (36.6) \\
+\emph{Subtotal} & & & 29,094 & & & 9 & \\
+\midrule
+Total & & & 37,798 & & & 9 & \\
+\bottomrule
+\end{tabular}
+% Fontes: ablations/knowledge_area/aggregates/test_exams.csv (questões,
+% macroáreas, assunto mais frequente) e o snapshot do test (alternativas).
+% Years e Words: preencher pelo script (valores indicativos no comentário
+% de \ref{sec:composition}).
+\caption{Exams in Portuguese-MMLU, grouped by academic level and sorted by
+number of test questions. Options: number of choices (4/5 when both occur in
+at least 1\% of the questions). Words: median length of the question in
+words. Areas: macro areas present. Top subject: most frequent subject and its
+share of the exam's questions.}
+\label{tab:exams}
+\end{table*}
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Models}
+\label{sec:models}
+% - 21 modelos instruct: Qwen3.5 (0.8B, 2B, 4B, 9B, 27B, 35B-A3B); Gemma 4
+%   (E2B, E4B, 12B, 26B-A4B, 31B); Llama 3.2 (1B, 3B) e 3.1 (8B); Nemotron 3
+%   Nano (4B, 30B-A3B); Tucano2 (0.5B, 1.5B, 3.7B), família adaptada ao
+%   português (model card em footnote; \citet{correa2025tucano} para a
+%   família Tucano); Gemini 2.5 Flash e Gemini 3.8 Flash via API.
+% - Por quê: famílias abertas recentes com vários tamanhos permitem estudar
+%   escala; o Tucano2 representa a adaptação ao português; os dois Gemini
+%   servem de referência proprietária.
+% - Model cards em footnote (https://huggingface.co/<id>). Tabela com IDs,
+%   parâmetros totais e ativos, contexto e modo de raciocínio no
+%   Apêndice~\ref{app:eval}; modelos base no Apêndice~\ref{app:base}.
+
+\subsection{Prompting Protocols}
+\label{sec:protocols}
+% - Formato da questão: "Questão:" + enunciado + "Alternativas:" + "(A) ...",
+%   com instrução em português (texto literal e tradução no
+%   Apêndice~\ref{app:eval}).
+% - Direct: "Responda à questão. Forneça somente a alternativa correta no
+%   formato "Resposta: X"."; até 64 tokens; a demonstração mostra só a
+%   resposta.
+% - CoT: "Responda à questão. Explique brevemente a resolução e termine com
+%   uma única linha no formato "Resposta: X"."; até 1.024 tokens; a
+%   demonstração mostra o racional do dev. Citar CoT: Wei et al., 2022
+%   (NeurIPS; verificar).
+% - 0-shot e 5-shot: as 5 demonstrações do dev da mesma configuração, na
+%   ordem publicada, como turnos de chat.
+% - Raciocínio nativo: o melhor modelo instruct de cada família com modo de
+%   raciocínio (Gemma 4 31B, Qwen3.5 27B, Nemotron 3 Nano 30B-A3B), com o
+%   prompt Direct, orçamento de 2.048 tokens de pensamento e até 8.192 tokens
+%   no total; Gemini 3.8 Flash com esforço "medium". Llama 3 e Tucano2 não
+%   têm modo de raciocínio.
+% - Nos demais protocolos o raciocínio fica desligado. Footnote: o Gemini 3.8
+%   Flash não permite desligá-lo e usa esforço "low", com até 8.192 tokens,
+%   em Direct e CoT; o Gemini 2.5 Flash roda sem raciocínio ("none").
+
+\subsection{Inference and Scoring}
+\label{sec:scoring}
+% - Inferência: vLLM \citep{kwon2023efficient} e LightEval (footnote:
+%   https://github.com/huggingface/lighteval); decodificação gulosa
+%   (conferir os parâmetros enviados às APIs); templates de chat oficiais. O
+%   Tucano2 tem contexto de 4.096 tokens.
+% - Pontuação: a letra é extraída da resposta pela métrica extractive match
+%   do LightEval para português; resposta sem letra conta como erro.
+% - Métrica principal: acurácia macro por nível, a média simples das
+%   acurácias das macroáreas. No ensino médio, as duas áreas com menos de 100
+%   questões, computação (79, programação da OBI) e saúde (17, educação
+%   física), formam o grupo Miscellaneous (96 questões): a média do ensino
+%   médio tem 5 grupos e a da graduação, 9 áreas.
+% - Justificativa (2--3 frases): com a média por questão (micro), direito
+%   pesaria 36% da nota de graduação e favoreceria as famílias fortes em
+%   direito (Gemma 4 31B e Qwen3.5 27B trocam de posição no Direct 0-shot);
+%   sem o agrupamento, 17 questões de educação física valeriam 1/6 da nota do
+%   ensino médio.
+% - Na graduação, a macro coincide com a média por configuração do
+%   LightEval; no ensino médio, não, por causa do Miscellaneous. Dizer isso
+%   para quem for reproduzir.
+% - IC de 95%: até +-2,2 pontos no ensino médio (alargado pelo
+%   Miscellaneous) e +-0,7 na graduação. Acaso: 20,9 e 21,1. Micro e
+%   acurácia por área no Apêndice~\ref{app:full}.
+
+\section{Results}
+\label{sec:results}
+% Abertura (1--2 frases): a Tabela~\ref{tab:main} traz todos os modelos e
+% protocolos; as subseções tratam da nota geral (\ref{sec:main-results}),
+% escala (\ref{sec:scale}), CoT e demonstrações (\ref{sec:prompting}),
+% raciocínio nativo (\ref{sec:reasoning}) e Hard (\ref{sec:hard-results}).
+
+% Negrito no melhor modelo aberto de cada coluna: o Gemini 3.8 Flash lidera
+% todas. Valores: macro (ver \ref{sec:scoring}), em 2026-10-11.
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{High school} & \multicolumn{5}{c}{Undergraduate} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+& \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Model & 0 & 5 & 0 & 5 & Hard & 0 & 5 & 0 & 5 & Hard \\
+\midrule
+Random & 20.9 & 20.9 & 20.9 & 20.9 & 21.0 & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Proprietary}} \\
+Gemini 3.8 Flash$^\dagger$ & 93.2 & 89.9 & 93.1 & 91.2 & 81.2 & 91.7 & 91.1 & 91.6 & 91.0 & 74.5 \\
+Gemini 2.5 Flash & 66.1 & 72.3 & 70.7 & 75.4 & 48.5 & 76.3 & 81.4 & 79.0 & 82.0 & 49.9 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Gemma 4}} \\
+\quad 31B$^\dagger$ & 56.7 & 69.4 & \textbf{85.5} & \textbf{84.7} & 33.0 & 75.0 & \textbf{79.9} & \textbf{84.8} & \textbf{84.5} & 40.6 \\
+\quad 26B-A4B & 55.4 & 66.3 & 81.6 & 80.6 & 32.9 & 73.1 & 76.3 & 81.6 & 81.1 & \textbf{41.5} \\
+\quad 12B & 50.7 & 62.2 & 78.5 & 78.1 & 28.7 & 66.0 & 71.3 & 77.9 & 77.3 & 34.2 \\
+\quad E4B & 52.1 & 55.4 & 66.6 & 67.8 & 30.1 & 61.3 & 62.8 & 69.2 & 68.0 & 31.2 \\
+\quad E2B & 42.6 & 48.6 & 57.7 & 56.9 & 26.3 & 50.8 & 52.3 & 59.0 & 57.2 & 28.1 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Qwen3.5}} \\
+\quad 35B-A3B & 66.0 & 65.9 & 76.9 & 77.1 & 42.9 & 73.9 & 73.7 & 78.0 & 78.2 & 40.3 \\
+\quad 27B$^\dagger$ & \textbf{70.3} & \textbf{71.0} & 77.8 & 78.8 & \textbf{44.8} & \textbf{77.0} & 77.3 & 79.8 & 80.2 & 37.9 \\
+\quad 9B & 62.5 & 59.1 & 70.8 & 71.6 & 37.4 & 67.6 & 66.3 & 70.8 & 70.9 & 34.5 \\
+\quad 4B & 56.9 & 57.2 & 63.8 & 66.7 & 34.4 & 62.6 & 62.9 & 65.1 & 65.2 & 32.9 \\
+\quad 2B & 44.5 & 46.5 & 46.7 & 48.6 & 28.5 & 47.9 & 47.6 & 49.4 & 48.0 & 28.2 \\
+\quad 0.8B & 35.8 & 37.6 & 33.4 & 37.7 & 25.6 & 38.0 & 38.1 & 36.0 & 36.6 & 26.7 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Nemotron 3 Nano}} \\
+\quad 30B-A3B & 54.1 & 53.6 & 55.8 & 56.9 & 34.3 & 56.9 & 58.3 & 58.9 & 59.0 & 32.1 \\
+\quad 4B & 48.4 & 47.2 & 47.2 & 46.9 & 29.3 & 49.7 & 48.5 & 49.3 & 47.3 & 28.7 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Llama 3}} \\
+\quad 3.1 8B & 48.9 & 50.0 & 50.0 & 50.2 & 29.6 & 52.1 & 53.1 & 53.1 & 51.0 & 30.1 \\
+\quad 3.2 3B & 44.0 & 43.7 & 39.1 & 39.9 & 28.6 & 43.2 & 42.9 & 40.9 & 40.6 & 27.7 \\
+\quad 3.2 1B & 31.6 & 32.2 & 30.6 & 30.5 & 24.5 & 31.8 & 30.6 & 30.2 & 28.3 & 24.7 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Tucano2}} \\
+\quad 3.7B & 43.9 & 53.9 & 45.9 & 45.2 & 28.9 & 48.5 & 54.0 & 44.2 & 47.8 & 29.3 \\
+\quad 1.5B & 37.9 & 43.1 & 33.8 & 39.7 & 26.1 & 37.8 & 39.2 & 33.2 & 36.9 & 25.5 \\
+\quad 0.5B & 32.4 & 38.7 & 35.5 & 34.9 & 24.5 & 34.3 & 31.5 & 34.8 & 32.7 & 23.5 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Native reasoning (direct prompt)}} \\
+Gemini 3.8 Flash & 93.1 & 93.3 & -- & -- & 83.8 & 91.8 & 91.8 & -- & -- & 76.1 \\
+Gemma 4 31B & 87.4 & 88.3 & -- & -- & 72.1 & 86.8 & 86.7 & -- & -- & 62.7 \\
+Qwen3.5 27B & 86.0 & 86.2 & -- & -- & 68.1 & 83.6 & 83.5 & -- & -- & 55.8 \\
+Nemotron 3 Nano 30B-A3B & 73.0 & 75.1 & -- & -- & 56.1 & 70.0 & 72.3 & -- & -- & 45.0 \\
+\bottomrule
+\end{tabular}
+\caption{Macro accuracy (\%) by academic level. Direct and CoT:
+answer-only and chain-of-thought prompts with 0 or 5 demonstrations. Hard:
+mean of zero- and five-shot accuracy on the Hard subset
+(\S\ref{sec:splits}), with direct answering or, in the last block, native
+reasoning. High-school averages pool computing and health into a
+Miscellaneous group (\S\ref{sec:scoring}). Bold: best open-weight model per
+column. $^\dagger$Model of the Hard panel; its Hard score is conditioned on
+its own answers. 95\% confidence intervals are at most $\pm$2.2 (high
+school) and $\pm$0.7 (undergraduate) points.}
+\label{tab:main}
+\end{table*}
+
+\subsection{Main Results}
+\label{sec:main-results}
+% - O Gemini 3.8 Flash fica entre 89,9 e 93,3 em todos os protocolos, perto
+%   do teto; isso motiva o Hard.
+% - Entre os abertos: o Qwen3.5 27B lidera o Direct no ensino médio (71,0 em
+%   5-shot); o Gemma 4 31B lidera o CoT nos dois níveis (85,5 e 84,8 em
+%   0-shot) e chega a 88,3 e 86,7 com raciocínio nativo.
+% - Na base, o Llama 3.2 1B fica em ~31% no Direct, cerca de 10 pontos acima
+%   do acaso: o benchmark separa os modelos em toda a faixa.
+
+\subsection{Scale and Model Families}
+\label{sec:scale}
+% Figura~\ref{fig:scaling}.
+% - A acurácia cresce com o tamanho dentro de cada família.
+% - Qwen3.5 e Gemma 4 lideram em todas as faixas de tamanho; Nemotron 3 e
+%   Llama 3 ficam abaixo no mesmo porte.
+% - Adaptação ao português: Tucano2 3.7B (53,9 e 54,0 no Direct 5-shot) fica
+%   acima do Llama 3.2 3B (43,7 e 42,9) e abaixo do Qwen3.5 4B (57,2 e
+%   62,9). Formular com cuidado: só há uma família adaptada, e só até 3,7B.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\centering\footnotesize
+Placeholder: macro accuracy against model size, one panel per level.}}
+% Dois painéis empilhados (ensino médio, graduação). Eixo x: parâmetros em
+% escala log (MoE pelo total, com marcador distinto; Gemma E2B e E4B pelo
+% tamanho efetivo, indicado na legenda). Eixo y: macro. Uma cor por família;
+% Direct 5-shot com marcador cheio e CoT 5-shot vazado. Gemini como linhas
+% horizontais tracejadas; acaso pontilhado. Rotular as séries diretamente.
+\caption{Macro accuracy against model size for the open-weight families,
+with direct answering (filled) and chain of thought (hollow), five-shot.
+Dashed lines: proprietary models; dotted line: random guessing.}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Chain of Thought and Demonstrations}
+\label{sec:prompting}
+% - CoT - Direct (5-shot): de +7,8 a +15,9 no ensino médio e de +2,3 a +6,0
+%   na graduação para o Gemma 4 (todos os tamanhos) e o Qwen3.5 a partir de
+%   4B; nos demais modelos, de -8,7 (Tucano2 3.7B) a +3,1 no ensino médio. O
+%   CoT ajuda os modelos capazes e atrapalha os pequenos.
+% - Demonstrações: de 0 para 5-shot, o Direct muda pouco nos modelos que já
+%   seguem o formato (Qwen3.5: no máximo 3,3 pontos), mas o Gemma 4 de 12B a
+%   31B ganha de 10,9 a 12,7 pontos no ensino médio. Em 0-shot, até 11,1% das
+%   respostas de ensino médio não trazem letra extraível, porque o modelo
+%   explica antes de responder e passa dos 64 tokens. As demonstrações
+%   ensinam o formato, e o CoT praticamente elimina o problema. Citar
+%   \citet{tam2024letme} (restrição de formato) e Sclar et al., 2024 (ICLR;
+%   sensibilidade ao formato; verificar).
+% - Recomendação para quem usar o benchmark: reportar Direct 5-shot e CoT.
+% - Taxa de respostas sem letra por modelo e protocolo:
+%   Apêndice~\ref{app:full}.
+
+\subsection{Native Reasoning}
+\label{sec:reasoning}
+% Bloco inferior da Tabela~\ref{tab:main}.
+% - Contra o Direct 5-shot: +15,3 (Qwen3.5 27B), +18,9 (Gemma 4 31B) e
+%   +21,6 (Nemotron 3 Nano 30B-A3B) no ensino médio; +6,2, +6,8 e +14,1 na
+%   graduação. Gemini 3.8 Flash: +3,4 e +0,8, pois já raciocina com esforço
+%   "low" no Direct.
+% - O raciocínio nativo supera o CoT nos 4 modelos (ex.: Gemma 4 31B 88,3 vs.
+%   84,7 no ensino médio).
+% - Os ganhos são maiores no ensino médio; a Seção~\ref{sec:analysis} mostra
+%   por quê.
+
+\subsection{The Hard Subset}
+\label{sec:hard-results}
+% Colunas Hard da Tabela~\ref{tab:main}.
+% - Os 18 modelos fora do painel perdem de 7,4 a 27,9 pontos no ensino médio
+%   e de 6,5 a 34,5 na graduação; o ranking se mantém (Spearman 0,942 e
+%   0,979). Três modelos ficam a até 5 pontos do acaso em cada nível: o Hard
+%   serve para comparar modelos fortes.
+% - O Hard foi definido por erros de resposta direta, e o do ensino médio é
+%   57% matemática; com CoT, boa parte volta (ensino médio: Gemma 4 31B 33,0
+%   -> 67,6; Qwen3.5 27B 44,8 -> 57,5).
+% - Filtrar pode mudar rankings \citep{phang2022adversarially}; as notas do
+%   painel (marcadas com a adaga) são condicionadas.
+% - ATENÇÃO: o Apêndice~\ref{app:hard-short} usa micro (perdas de 6,31 a
+%   33,59; Spearman 0,889 e 0,990; nove modelos perto do acaso no ensino
+%   médio). Alinhar o apêndice à macro ou dizer que ele usa micro.
+
+\section{Analysis: Knowledge or Reasoning?}
+\label{sec:analysis}
+% Abertura: a nota geral mistura dois tipos de dificuldade, raciocínio
+% (matemática, ciências) e conhecimento local (direito brasileiro); a
+% Figura~\ref{fig:areas} separa os dois.
+
+\begin{figure*}[t]
+\centering
+\fbox{\parbox{0.95\textwidth}{\centering\footnotesize
+Placeholder: accuracy per macro area under direct answering, chain of thought and native reasoning.}}
+% Heatmap com 14 linhas (ensino médio: linguagens, matemática, ciências da
+% natureza, humanidades, Miscellaneous; graduação: as 9 macroáreas) e 12
+% colunas ({Direct, CoT, raciocínio} x {Gemini 3.8 Flash, Gemma 4 31B,
+% Qwen3.5 27B, Nemotron 3 Nano 30B-A3B}, 5-shot). Valor em cada célula;
+% escala sequencial única; Miscellaneous marcado como grupo pequeno (96
+% questões). Acurácia por área de todos os modelos no
+% Apêndice~\ref{app:full}.
+\caption{Accuracy (\%) per macro area for the four models evaluated with
+native reasoning, under direct answering, chain of thought and native
+reasoning (five-shot). Miscellaneous pools 96 high-school questions on
+programming and physical education.}
+\label{fig:areas}
+\end{figure*}
+
+\subsection{Reasoning Gains Concentrate in Mathematics}
+\label{sec:reasoning-areas}
+% - Matemática do ensino médio é a área mais difícil em resposta direta e a
+%   que mais ganha: Qwen3.5 27B 44,6 -> 66,2 (CoT) -> 74,9 (raciocínio);
+%   Nemotron 3 Nano 30B-A3B 29,4 -> 41,1 -> 66,3.
+% - Com CoT, matemática da graduação ganha de 20 a 36 pontos no Gemma 4 e no
+%   Qwen3.5 de 9B a 35B (ex.: Qwen3.5 9B 40,4 -> 76,6).
+% - Direito quase não muda: Qwen3.5 27B 71,6 -> 70,6 -> 73,9; Gemma 4 31B
+%   82,8 -> 83,5 -> 86,8; com CoT, entre -4,2 e +2,3 pontos nos modelos
+%   verificados (conferir os 21 no script).
+% - Leitura: raciocinar mais não supre o conhecimento que falta. Citar
+%   Sprague et al., 2025, "To CoT or not to CoT?" (ICLR; verificar).
+
+\subsection{Brazilian Law Separates Model Families}
+\label{sec:local-knowledge}
+% - Gemma 4 31B vs. Qwen3.5 27B (Direct 5-shot): direito 82,8 vs. 71,6 e
+%   ciências sociais aplicadas (que incluem ética profissional) 80,4 vs.
+%   74,6; nas outras 7 áreas da graduação, diferença de no máximo 4,4 pontos.
+% - O mesmo entre Gemma 4 26B-A4B e Qwen3.5 35B-A3B: direito 77,9 vs. 68,5;
+%   nas demais áreas, no máximo 4,9.
+% - Nos exames: OAB 83,4 vs. 71,6; ENAM 75,2 vs. 62,7.
+% - O raciocínio não fecha a diferença (direito com raciocínio: 86,8 vs.
+%   73,9).
+% - Leitura: conhecimento local, que um benchmark traduzido não mede;
+%   relacionar com \citet{son2025kmmlu} e \citet{singh2025globalmmlu}.
+
+\subsection{High-School Questions Are Harder Without Reasoning}
+\label{sec:levels}
+% - Em Direct 5-shot, o Gemma 4 (de E4B em diante), o Qwen3.5 (de 4B em
+%   diante) e o Gemini 2.5 Flash ficam de 5,7 a 10,5 pontos abaixo no ensino
+%   médio, puxados pela matemática, a área de menor acurácia em resposta
+%   direta.
+% - Com raciocínio nativo a diferença desaparece: os 4 modelos ficam de 1,5 a
+%   2,8 pontos acima no ensino médio, diferenças da ordem do IC do ensino
+%   médio (+-2,2).
+% - Leitura: nível acadêmico não equivale a dificuldade para os modelos; o
+%   ensino médio exige mais raciocínio, a graduação mais conhecimento
+%   especializado.
+% - Por exame (uma frase; tabela no Apêndice~\ref{app:full}): entre os
+%   modelos abertos, a OBI tem a menor acurácia sem raciocínio e o maior
+%   ganho com ele (Qwen3.5 27B 43,1 -> 75,9).
+
+\section{Conclusion}
+\label{sec:conclusion}
+% - Resumo do recurso em 2 frases.
+% - Três achados: o raciocínio ajuda matemática, não direito; o direito
+%   brasileiro separa famílias; o Hard dá margem para modelos fortes.
+% - Recomendações de uso: reportar a macro por nível e a acurácia por área;
+%   usar Direct 5-shot e CoT; usar o Hard para modelos fortes.
+% - Trabalho futuro: questões com imagem, outras variedades do português,
+%   respostas abertas.
+
+\section{Limitations}
+\label{sec:limitations}
+% Não conta no limite de páginas. Um parágrafo curto por item:
+% - Só texto: as questões que dependem de imagem foram removidas, o que muda
+%   a composição (sobretudo exatas e ciências da natureza).
+% - Desequilíbrio: a graduação tem 77% das questões e direito, 36% da
+%   graduação; no ensino médio, computação e saúde só aparecem dentro do
+%   Miscellaneous, com IC mais largo.
+% - Extração automática (OCR e LLM) pode deixar erros de transcrição.
+% - Os rótulos de área vêm de um único modelo anotador; a concordância mede
+%   autoconsistência.
+% - Protocolo: um prompt por regime, decodificação gulosa, extração da letra;
+%   raciocínio nativo só em 4 modelos; o Gemini 3.8 Flash sempre raciocina;
+%   modelos via API podem mudar.
+% - Os racionais do dev foram gerados por um LLM com acesso ao gabarito e
+%   verificados só automaticamente.
+% - O Hard é relativo ao painel; as notas do painel são condicionadas.
+% - Só português do Brasil.
+
+\section*{Ethics Statement}
+% Opcional; não conta no limite de páginas.
+% - Provas oficiais publicamente disponíveis; sem dados pessoais.
+% - Respeitar licenças e termos das fontes; definir a licença de
+%   distribuição do dataset (os cards do Hub ainda não declaram licença).
+% - Disponibilização: links na footnote da Introdução e no
+%   Apêndice~\ref{app:release}, em vermelho.
+% - LLMs usados na construção: Mistral OCR e Gemini 2.5 Flash (extração),
+%   Qwen3.5-122B-A10B (anotação de área), gpt-5.6-sol (rótulos dos pares na
+%   ablação de deduplicação e racionais do dev).
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
+
+% Custom bibliography entries only
+\bibliography{custom}
+
+\appendix
+% Apêndices existentes (A--E) e novos (F--J). Os apêndices de deduplicação e
+% Hard usam micro; o corpo usa macro.
+\input{appendices/filtering/appendix_length_filters_simplified}
+\input{appendices/deduplication/appendix_deduplication_short}
+\input{appendices/knowledge_area/appendix_knowledge_area_short}
+\input{appendices/revision/appendix_dataset_revision_short}
+\input{appendices/hard/appendix_hard_short}
+
+\section{Released Datasets and Code}
+\label{app:release}
+% - Abertura (1--2 frases): além do benchmark, publicamos cada estágio
+%   intermediário do pipeline, para que filtros, deduplicação e anotação
+%   possam ser auditados ou refeitos; o código do pipeline também é público.
+% - Revisões: commits do Hub usados neste paper; conferem com as revisões
+%   fixadas na avaliação e no apêndice de revisão (consulta ao Hub em
+%   2026-10-11). Ficam em vermelho porque identificam o repositório.
+% - Frase provisória abaixo, só para o link do código.
+The processing code is available at
+\anonurl{https://github.com/gap-ufg/mmlu-pt}.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{4.5cm}rrl@{}}
+\toprule
+Dataset & Content & Configs & Rows & Revision \\
+\midrule
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-filtered}} & After structural validation and length filters & 1 & 41,653 & \textcolor{red}{\texttt{bef2dcfb}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-revised}} & Filtered corpus without the 19 unrecoverable questions & 1 & 41,634 & \textcolor{red}{\texttt{e0f638e0}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-knowledge-annotated}} & Revised corpus with subject and macro-area labels & 1 & 41,634 & \textcolor{red}{\texttt{fb9d509a}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-deduplicated}} & Exact and semantic deduplication of the filtered corpus, revised & 1 & 37,873 & \textcolor{red}{\texttt{54ba11ff}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-high-school}} & Benchmark: dev (30) and test (8,704) & 6 & 8,734 & \textcolor{red}{\texttt{39387109}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-undergraduate}} & Benchmark: dev (45) and test (29,094) & 9 & 29,139 & \textcolor{red}{\texttt{026191be}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-high-school-hard}} & Hard subset: dev (30) and test (4,584) & 6 & 4,614 & \textcolor{red}{\texttt{510cba3b}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-undergraduate-hard}} & Hard subset: dev (45) and test (10,684) & 9 & 10,729 & \textcolor{red}{\texttt{7572aceb}} \\
+\bottomrule
+\end{tabular}
+\caption{Datasets released with Portuguese-MMLU, in pipeline order. Rows:
+all configurations and splits. Revision: Hub commit used in this paper
+(first eight characters).}
+\label{tab:release}
+\end{table*}
+
+\section{Few-Shot Demonstrations}
+\label{app:fewshot}
+% - Seleção: 5 por configuração, ordenadas pelo hash do id com semente 42;
+%   candidatos rejeitados são trocados pelo próximo do ranking.
+% - Checagens automáticas: gabarito válido; sem texto-base duplicado ou
+%   compartilhado; racional terminando na letra correta.
+% - Racionais: gpt-5.6-sol via Responses API, com o gabarito no prompt.
+% - Exemplo de uma demonstração com racional (português e tradução).
+% Fonte: output/fewshot-work/main (audit.md, manifest.json).
+
+\section{Evaluation Details}
+\label{app:eval}
+% - Tabela de modelos: ID, parâmetros totais e ativos, contexto, modo de
+%   raciocínio e configuração (orçamento de pensamento, esforço na API).
+% - Prompts literais (Direct e CoT) com tradução; formato das demonstrações.
+% - Geração: 64 tokens (Direct), 1.024 (CoT), 8.192 com raciocínio e no
+%   Gemini 3.8 Flash. Contexto do Tucano2: 4.096 tokens; demonstrações
+%   cortadas em 110 dos 37.798 prompts CoT 5-shot.
+% - Pontuação: extractive match do LightEval; definição da macro e do
+%   Miscellaneous; cálculo do IC.
+
+\section{Full Results}
+\label{app:full}
+% - Macro e micro por nível e protocolo para os 21 modelos.
+% - Acurácia por macroárea, com computação e saúde do ensino médio em
+%   separado.
+% - Acurácia por exame (17 exames), em Direct e CoT 5-shot.
+% - Taxa de respostas sem letra extraível por modelo e protocolo.
+
+\section{Base Models}
+\label{app:base}
+% - Gemma 4 31B, Nemotron 3 Nano 30B-A3B Base, Llama 3.1 8B e Tucano2 3.7B
+%   Base no protocolo Direct, 0 e 5-shot, com a acurácia registrada ao lado
+%   da versão instruct. Macro (ensino médio 0/5 | graduação 0/5):
+%   Gemma 4 31B 3,7/21,0 | 4,7/22,0 (instruct 56,7/69,4 | 75,0/79,9);
+%   Nemotron 30B-A3B 9,5/25,9 | 14,1/22,2 (instruct 54,1/53,6 | 56,9/58,3);
+%   Llama 3.1 8B 0,5/21,6 | 0,3/20,4 (instruct 48,9/50,0 | 52,1/53,1);
+%   Tucano2 3.7B 1,7/52,8 | 1,1/43,0 (instruct 43,9/53,9 | 48,5/54,0).
+% - Texto: sem ajuste de instrução, os modelos não seguem o formato pedido.
+%   Em 0-shot, de 60% a 99% das respostas não trazem alternativa (respostas
+%   vazias ou continuação da lista de alternativas). Em 5-shot, três dos
+%   quatro reproduzem a linha "Resposta: X" e continuam gerando novas
+%   questões em vez de parar; o Tucano2 3.7B Base para após a resposta.
+% - Atribuir as notas ao protocolo; não as ler como falta de conhecimento.
+
+\end{document}

@@ -1,0 +1,18 @@
+exam,level,period,with_year,questions,options,words,areas,top_subject,top_share
+ENEM,high_school,2009--2023,2669,2669,5,104.0,5,Mathematics,0.23791682278006743
+FUVEST,high_school,2001--2017,1654,1654,5,76.0,5,History,0.12817412333736397
+OBI,high_school,2006--2024,1317,1317,5,135.0,2,Logic,0.806378132118451
+AFA,high_school,2008--2024,1082,1082,4,132.5,3,Portuguese Language,0.26524953789279115
+IME,high_school,2007--2024,878,878,5,80.0,3,English Language,0.3223234624145786
+BLUEX,high_school,2018--2024,654,654,4/5,105.5,4,Mathematics,0.17889908256880735
+COMVEST,high_school,2011--2017,450,450,4,53.5,4,Mathematics,0.19777777777777777
+OAB,undergraduate,2001--2024,9437,9501,4,25.0,3,Civil Law and Civil Procedure,0.20734659509525313
+ENADE,undergraduate,2004--2023,9214,9214,5,145.0,9,Business Administration,0.09713479487736054
+BNDES,undergraduate,2001--2024,3968,4003,5,51.0,8,Information Science,0.10567074693979515
+RESIDENCIA_USP_UNICAMP,undergraduate,2024,1488,1488,4,26.0,5,Internal Medicine,0.4522849462365591
+POSCOMP,undergraduate,2002--2024,1294,1294,5,46.0,2,"Programming, Algorithms and Data Structures",0.23106646058732613
+REVALIDA,undergraduate,2011--2024,1194,1194,4/5,100.0,2,Internal Medicine,0.2897822445561139
+BACEN,undergraduate,2001--2009,851,1016,5,51.0,7,Portuguese Language,0.09940944881889764
+CFCES,undergraduate,Ed.\ 1--26,0,694,4/5,44.0,4,Accounting,0.8861671469740634
+CNU,undergraduate,2024,376,376,5,68.0,9,Public Policy and Public Administration,0.14095744680851063
+ENAM,undergraduate,2024--2025,314,314,5,104.5,3,Civil Law and Civil Procedure,0.3662420382165605

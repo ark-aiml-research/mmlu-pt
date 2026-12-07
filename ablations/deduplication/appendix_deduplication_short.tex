@@ -63,7 +63,7 @@ covers every duplicate it finds.
 \label{app:dedup-short-setup}
 
 \paragraph{Data.} Exact deduplication keeps one record per normalized question (Unicode normalization, lower case and collapsed whitespace). The pairwise studies below analyze an
-earlier snapshot of its output with 39,120 records from 17 exams, taken
+earlier snapshot of its output with 39,120 records from 17 exam sources, taken
 before the pipeline started discarding questions with images, the reference
 panel described next contains no such question.
 
@@ -105,10 +105,10 @@ corpus varied the text representation, the LSH banding (from strict to
 loose), the character $n$-gram width and the random seed. The representation
 mattered most (Figure~\ref{fig:dedup-short-lsh-exams}). Comparing the
 question alone flags 1,904 to 3,655 records, links records of different
-exams, and concentrates removals on exams whose questions share passages or
+exam sources, and concentrates removals on exam sources whose questions share passages or
 puzzle scenarios: under the loosest setting it flags 75.3\% of OBI, 33.0\% of
 AFA and 29.2\% of IME. With the choices included, the same settings flag 985
-to 2,620 records and never link two exams. Looser settings also produce large
+to 2,620 records and never link two exam sources. Looser settings also produce large
 groups of loosely connected records, and results change noticeably with the
 random seed. \emph{Decision:} all later studies compare the question together
 with its choices.
@@ -116,7 +116,7 @@ with its choices.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\DedupAblationFigDir/lsh_exam_removal.pdf}
-\caption{Share of each exam flagged as duplicate by MinHash--LSH, comparing
+\caption{Share of each exam source flagged as duplicate by MinHash--LSH, comparing
 the question alone (left) or the question with its choices (right), under
 four LSH settings from strict ($10{\times}26$) to loose ($26{\times}10$).}
 \label{fig:dedup-short-lsh-exams}
@@ -274,24 +274,24 @@ choices) has a cosine similarity of at least 0.9737 with a record already
 kept. Exact deduplication removes 2,611 of the 41,653 filtered records
 (6.3\%), and semantic deduplication removes a further 1,155 of the remaining
 39,042 (3.0\%). The 1,155 removals are covered by 798 kept representatives,
-none of them from a different exam, with a median cosine similarity of
+none of them from a different exam source, with a median cosine similarity of
 0.994. The semantic stage takes about 16 minutes on a MIG partition
 (3g.90gb) of one NVIDIA B200 GPU.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{\DedupAblationFigDir/removals_by_exam.pdf}
-\caption{Records removed per exam by the exact and semantic stages, as a
-percentage of the exam's filtered records. Labels give removed and filtered
+\caption{Records removed per exam source by the exact and semantic stages, as a
+percentage of the exam source's filtered records. Labels give removed and filtered
 records.}
 \label{fig:dedup-short-removals}
 \end{figure}
 
-Removals are very unequal across exams
+Removals are very unequal across exam sources
 (Figure~\ref{fig:dedup-short-removals}). OBI keeps 57.6\% of its records,
 losing 22.7\% in the exact stage and 25.4\% of the rest in the semantic
 stage. ENADE and BACEN keep about 86\%, CNU loses 23.2\% in the exact stage
-alone, and four exams lose nothing. ENADE, OBI and the USP/Unicamp residency
+alone, and four exam sources lose nothing. ENADE, OBI and the USP/Unicamp residency
 exams account for 90\% of the semantic removals, which matches the panel:
 these exams print the same items in several booklets. No lexical stage is
 used, because on the panel the semantic rule finds every duplicate that the
@@ -364,10 +364,10 @@ with the \texttt{-BF16} suffix.}
 
 \paragraph{Dependence on composition.} The direction of the change depends
 on aggregation (Table~\ref{tab:dedup-short-evaluation-aggregation}). Giving
-each of the 17 exams equal weight yields a mean decrease of 0.104~pp, with
+each of the 17 exam sources equal weight yields a mean decrease of 0.104~pp, with
 decreases for 15 of the 19 models. Within high-school items, all models
 increase by 2.099~pp on average. Within undergraduate items, 15 models
-decrease, with a mean change of $-0.204$~pp. Equal weighting by exam is a
+decrease, with a mean change of $-0.204$~pp. Equal weighting by exam source is a
 sensitivity analysis, distinct from macroaccuracy over knowledge areas.
 
 \begin{table}[t]
@@ -379,20 +379,20 @@ sensitivity analysis, distinct from macroaccuracy over knowledge areas.
 Aggregation & Filtered & Dedup. & $\Delta$ (pp) \\
 \midrule
 Overall micro & 53.02 & 53.37 & +0.355 \\
-Equal weight per exam & 51.29 & 51.19 & $-0.104$ \\
+Equal weight per exam source & 51.29 & 51.19 & $-0.104$ \\
 High-school micro & 48.44 & 50.54 & +2.099 \\
 Undergraduate micro & 54.43 & 54.22 & $-0.204$ \\
 \bottomrule
 \end{tabular}
 \caption{Mean accuracy (\%) across the 19 models under different
 aggregations. Each metric is computed separately for each model, then
-averaged with equal model weights. The per-exam metric also assigns equal
-weight to each of the 17 exams. Deltas use unrounded scores.}
+averaged with equal model weights. The per-source metric also assigns equal
+weight to each of the 17 exam sources. Deltas use unrounded scores.}
 \label{tab:dedup-short-evaluation-aggregation}
 \end{table}
 
-Holding exam proportions at their filtered-set values gives a mean change
-of $-0.182$~pp, changing to the deduplicated exam proportions contributes
+Holding exam-source proportions at their filtered-set values gives a mean change
+of $-0.182$~pp, changing to the deduplicated exam-source proportions contributes
 $+0.537$~pp, yielding the observed $+0.355$~pp. This decomposition shows how
 changes in corpus composition account for the aggregate increase while
 the relative ordering of models remains largely stable. These are
@@ -403,9 +403,9 @@ exact-stage limitation discussed in \S\ref{app:dedup-short-limitations}.
 \subsection{Limitations}
 \label{app:dedup-short-limitations}
 
-The reference panel contains only lexically similar pairs from the same exam,
+The reference panel contains only lexically similar pairs from the same exam source,
 so it cannot measure how many duplicates with little character overlap, or
-across exams, remain in the corpus. Its labels come from an LLM validated by a
+across exam sources, remain in the corpus. Its labels come from an LLM validated by a
 single human annotator on 47 pairs. The same panel was used to select the
 lexical rule, the embedding model, and the threshold. Nested cross-validation
 separates selection from evaluation, but comparisons on the full panel are

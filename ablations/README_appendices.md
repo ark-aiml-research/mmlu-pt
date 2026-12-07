@@ -14,6 +14,7 @@ Run from the repository root:
 .venv/bin/python ablations/deduplication/evaluation_summary.py
 .venv/bin/python ablations/revision/make_summary.py
 .venv/bin/python ablations/hard/make_figures.py
+.venv/bin/python ablations/results/make_results.py
 ```
 
 The annotation generator writes `figures/` and `aggregates/` under its directory;
@@ -38,3 +39,7 @@ The short annotation appendix requires graphicx, booktabs, natbib, hyperref
 checks performed for this version. LaTeX structure, references, citations and
 figure paths were checked statically; the two test-distribution figures were
 inspected visually. No LaTeX compiler was available for compiling the manuscript.
+
+The results generator reads the published splits, the Hard audit and the recorded predictions in
+`light-benchmark/output`, prints every number quoted in `manuscript/paper.tex` and writes the
+LaTeX tabulars (`tables/`), aggregates and figures of the paper body under `ablations/results`.

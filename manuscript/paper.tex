@@ -1,0 +1,984 @@
+% =============================================================================
+% Portuguese-MMLU -- corpo do paper (NAACL 2027)
+%
+% Espelho do corpo do acl_latex.tex do Overleaf, de \begin{abstract} até
+% \end{document}, sincronizado com "NAACL_27___Portuguese_MMLU__Copy_ (10).zip"
+% e acrescido das correções ainda não aplicadas no Overleaf. O preâmbulo do
+% acl_latex.tex define \PaperFigDir, \anonurl, \promptslot, \promptturn e o
+% ambiente promptbox (tcolorbox com [skins]).
+% Números, tabelas e figuras: ablations/results/make_results.py. A figura
+% fig:pipeline do Overleaf (figures/pipeline.pdf) é
+% ablations/results/figures/portuguese_mmlu_pipeline_compact_v4.pdf.
+% Trechos a anonimizar em vermelho; na versão final, redefinir \anonurl como
+% \url e tirar o vermelho dos nomes e revisões.
+% =============================================================================
+
+\begin{abstract}
+\textcolor{ForestGreen}{Language models are evaluated mostly in English. Other languages, as Portuguese, usually rely on translated benchmarks. Translation introduces errors and a foreign curriculum, and misses the local knowledge that national exams assess. Native Portuguese benchmarks use only a few such exams, mainly the high-school, university entrance, and bar exams, leaving most undergraduate and professional subjects untested. We present Portuguese-MMLU, a multiple-choice benchmark of 37,798 test questions from 16 official Brazilian examinations. The questions span the high-school and undergraduate levels and are labelled with 78 subjects in nine macro areas. The benchmark also provides few-shot demonstrations and a Hard subset. We evaluate 21 instruction-tuned models with zero- and five-shot direct and chain-of-thought prompting, four also with native reasoning. With the best model above 89\% under every protocol, the Hard subset restores room to compare strong models while largely preserving their ranking. Across areas, reasoning helps mostly in mathematics and barely in law, which instead separates Gemma~4 31B from Qwen3.5 27B, of similar size, by 11 to 13 points. Portuguese-MMLU thus measures what translation misses: local knowledge that separates even strong models and that reasoning does not replace. We release the benchmark, intermediate datasets, and code.
+}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Multiple-choice benchmarks in the format of MMLU (Massive Multitask Language Understanding) \citep{hendrycks2021mmlu} remain the most common measure of what language models know: thousands of questions over academic and professional subjects, scored by accuracy. For Portuguese, the usual practice is to translate them. Global-MMLU \citep{singh2025globalmmlu} and MMLU-ProX \citep{xuan2025mmluprox} include Portuguese, and Portuguese evaluation suites combine a few national exams with benchmarks machine-translated from English \citep{correa2025tucano}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/composition.pdf}
+\caption{Composition of the test set. Inner ring: academic level; middle ring:
+macro area; outer ring: subjects (78 in total). The legend gives the test
+questions and, in parentheses, the subjects of each macro area.}
+\label{fig:composition}
+\end{figure}
+
+% -- ANTIGO
+% Translation imports errors and, more importantly, a foreign curriculum: a translated question on United States law or history tests knowledge that a Brazilian student or professional is not expected to have and says nothing about the knowledge they are expected to have.
+
+\textcolor{ForestGreen}{Translation imports errors, such as unnatural phrasing and grammatical mistakes \citep{son2025kmmlu}, that lower the measured accuracy \citep{thellmann2026translation}, and, more importantly, a foreign curriculum. MMLU has subsets specific to the United States, such as US history and US law, whose questions fall outside the training of a Brazilian student or professional \citep{singh2025globalmmlu,son2025kmmlu}. Conversely, a translated benchmark cannot measure the local knowledge that Brazilian exams demand: continued pretraining in Portuguese improves the Sabi\'a models mostly on datasets written in Portuguese, such as ENEM, and much less on datasets translated from English, whose content the base models already knew \citep{pires2023sabia}}. Native benchmarks such as CMMLU \citep{li2024cmmlu} and KMMLU \citep{son2025kmmlu} are built from local exams instead; one-fifth of the KMMLU questions require knowledge of Korean culture, while model rankings change on the culturally sensitive questions of Global-MMLU. Native Portuguese resources exist, but they are built around the same three sources, the national high-school exam (ENEM), the entrance exams of two universities (BLUEX) and the bar exam (OAB), so most undergraduate and professional subjects, from medicine and accounting to engineering and public administration, remain untested.
+
+We present Portuguese-MMLU, a benchmark of 37,798 test questions from 16 official Brazilian examinations (Figure~\ref{fig:composition}; Appendix~\ref{app:exams}): university admission exams, an informatics olympiad, professional certification exams, public-service recruitment exams, and medical licensing and residency exams. Questions are split into two academic levels, high school (8,704) and undergraduate (29,094), and labelled with one of 78 subjects grouped into nine macro areas. The construction pipeline removes malformed and image-dependent questions and exact and semantic duplicates, with ablation studies behind the filter and deduplication thresholds, and the intermediate datasets are released. Each pair of level and macro area has five demonstrations with written rationales for few-shot and chain-of-thought prompting, and a Hard subset keeps the 15,268 questions that at least one of three strong models fails.
+
+We evaluate 21 instruction-tuned models, 19 open-weight models from five families with 0.5B to 35B parameters and two proprietary models, with direct answering and chain of thought (CoT), with zero and five demonstrations, and four of them with native reasoning (Table~\ref{tab:main}). Two findings stand out. First, reasoning, whether prompted or native, raises accuracy mostly in mathematics and almost not in law (Section~\ref{sec:reasoning-areas}). Second, Brazilian law separates model families: Gemma~4 31B leads Qwen3.5 27B by 11.2 points in law, while the two differ by at most 4.4 points in seven of the other eight undergraduate areas, and reasoning does not close the gap (Section~\ref{sec:local-knowledge}). The Hard subset lowers the scores of the models outside its selection panel by 5.6 to 34.3 points and preserves their ranking (Section~\ref{sec:hard-results}).
+
+Our contributions are: (1)~Portuguese-MMLU, with subject and macro-area labels, few-shot demonstrations, and a Hard subset, together with the intermediate datasets and code of its construction (Section~\ref{sec:benchmark}, Appendices~\ref{app:lensimple}--\ref{app:release}); (2)~an evaluation of 21 models under four prompting protocols and native reasoning, with macro accuracy per academic level as the main metric (Sections~\ref{sec:setup} and~\ref{sec:results}); and (3)~an analysis by area that separates reasoning from local knowledge (Section~\ref{sec:analysis}). We release the benchmark, the intermediate datasets of its construction, and the code of the processing pipeline\footnote{Code: \anonurl{https://github.com/gap-ufg/mmlu-pt}. Datasets: \anonurl{https://huggingface.co/bench-temp-2}
+(Appendix~\ref{app:release}).}.
+
+\section{Related Work}
+\label{sec:related}
+
+MMLU \citep{hendrycks2021mmlu} established the format that most knowledge
+benchmarks follow today: multiple-choice questions over 57 academic and
+professional subjects, collected from exams and study materials and scored by
+accuracy in zero- and few-shot settings. Its limitations have driven two lines
+of follow-up work. The first revises the English benchmark itself: MMLU-Pro
+raises the number of options from four to ten and removes trivial and noisy
+items, lowering the accuracy of frontier models by 16 to 33 points
+\citep{wang2024mmlupro}, and MMLU-Redux re-annotates 5,700 questions by hand,
+estimates that 6.5\% of MMLU items are erroneous, and shows that correcting
+them changes model rankings \citep{gema2025mmluredux}. The second builds
+benchmarks directly from official human examinations, whose items are written
+and calibrated by experts for a population of real candidates: AGIEval, for
+instance, gathers college-entrance exams, law-school admission tests, bar
+exams, and mathematics competitions in English and Chinese, and finds that
+models remain weak on questions that demand domain knowledge or multi-step
+reasoning \citep{zhong2024agieval}. Portuguese-MMLU belongs to this second
+line, since all its questions come from official Brazilian exams, and the two
+revision efforts above motivate the quality controls applied before release.
+
+The usual way to evaluate a language other than English is to translate an
+English benchmark. Global-MMLU translates MMLU into 42 languages, Portuguese
+among them, with professional and community translators and annotators, and
+labels 28\% of its questions as culturally sensitive; model rankings change
+when only that subset is used, which the authors attribute to the
+Western-centric content of the source \citep{singh2025globalmmlu}. MMLU-ProX
+extends MMLU-Pro to 29 languages, including Portuguese, through model
+translation followed by expert review, and reports gaps of up to 24 points
+between high- and low-resource languages \citep{xuan2025mmluprox}; OpenAI's
+MMMLU offers a professionally translated Brazilian Portuguese version of
+MMLU\footnote{\url{https://huggingface.co/datasets/openai/MMMLU}}. Native
+benchmarks take the opposite route and argue that translation imports errors
+and a foreign curriculum. CMMLU \citep{li2024cmmlu}, ArabicMMLU
+\citep{koto2024arabicmmlu}, TurkishMMLU \citep{yuksel2024turkishmmlu} and
+KMMLU \citep{son2025kmmlu} are built from exams and teaching materials written
+in the target language; KMMLU, with 35,030 questions from Korean examinations,
+finds that models score below the pass mark of the source exams and that one
+fifth of its questions require knowledge of Korean culture. Portuguese appears
+in multi-country exam collections only as a small slice: M3Exam includes about
+1,400 Brazilian questions, among them ENEM items, in a nine-language benchmark
+\citep{zhang2023m3exam}; INCLUDE has 581 Portuguese questions among 197,243
+across 44 languages \citep{romanou2025include}; and Kaleidoscope, a
+multimodal collection in 18 languages, contributes 2,000 Portuguese items,
+half of which require an image \citep{salazar2026kaleidoscope}. A native,
+multi-domain benchmark of the scale of CMMLU or KMMLU does not exist for
+Portuguese.
+
+Brazilian exams were proposed as a test for artificial intelligence before
+large language models: the ENEM Challenge turned the national high-school
+exam into a machine-readable question set and reported retrieval and
+word-embedding solvers between 26\% and 29\% accuracy on its text-only
+questions \citep{silveira2018enem}. With generative models, the exams became
+the core of Portuguese evaluation suites. BLUEX collects the entrance exams of
+USP and UNICAMP \citep{almeida2023bluex}; the Poeta suite, with 14 Portuguese
+datasets, was used to show that continued pretraining in Portuguese improves
+the Sabi\'a models over multilingual baselines \citep{pires2023sabia}; and the
+Tucano models were evaluated with a harness that combines ENEM, BLUEX, and the
+OAB bar exam with inference, similarity, and classification tasks and four
+benchmarks machine-translated from English \citep{correa2025tucano}.
+Recent resources widen the formats and the variants covered: EduBench
+contains 3,149 discursive questions from entrance exams with expert reference
+answers \citep{paiola2026edubench}; a benchmark built from the 2025 ENAMED
+medical-licensing exam scores 22 models with the exam's official
+item-response model and finds that many open-weight models fall below the
+passing threshold \citep{correia2026enamed}; and CLARIN-PT-LDB is a
+leaderboard for European Portuguese \citep{silva2026clarinptldb}. These
+resources are either single-exam, with tens to a few thousand questions, or
+built around the same three sources, ENEM, BLUEX, and OAB, so that subjects
+such as health, business, engineering, and the social sciences at the
+undergraduate level remain largely untested in Portuguese (Table~\ref{tab:related}).
+
+Portuguese-MMLU differs from this prior work in scope and construction. It
+gathers native questions from 16 Brazilian examinations, spanning university
+entrance exams, an informatics olympiad, professional certification,
+public-sector recruitment, and medical licensing and residency exams, at two
+academic levels. Every question is assigned a subject and a macro area,
+duplicates are removed at the exact and the semantic level, and items whose
+statement cannot be recovered are revised out before release, so that results
+can be compared per area across the many disciplines the exams cover.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lr*{9}{c}@{}}
+\toprule
+Benchmark & Questions & \rotatebox{90}{Languages} & \rotatebox{90}{Mathematics} & \rotatebox{90}{Natural Sci.} & \rotatebox{90}{Humanities} & \rotatebox{90}{Computing} & \rotatebox{90}{Health} & \rotatebox{90}{Economics} & \rotatebox{90}{Law} & \rotatebox{90}{Social Sci.} \\
+\midrule
+ENEM Challenge & 1,754 & \checkmark & \checkmark & \checkmark & \checkmark & & $\circ$ & & & \\
+BLUEX & 1,260 & \checkmark & \checkmark & \checkmark & \checkmark & & & & & \\
+OAB Exams & 1,820 & & & & $\circ$ & & & & \checkmark & \checkmark \\
+ENAMED & 90 & & & & & & \checkmark & & & \\
+\midrule
+Portuguese-MMLU (ours) & 37,798 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\caption{Macro areas covered by native Brazilian Portuguese multiple-choice benchmarks. \checkmark: area among the benchmark's subjects; $\circ$: a few questions (physical education in ENEM, philosophy of law in OAB).}
+\label{tab:related}
+\end{table}
+
+\section{Portuguese-MMLU}
+\label{sec:benchmark}
+Portuguese-MMLU collects multiple-choice questions from 16 official Brazilian examinations whose booklets and answer keys are publicly available, with four or five options written in Brazilian Portuguese (Appendix~\ref{app:exams}). The academic level follows the population that takes each exam: high-school questions come from the exams taken before higher education, the admission exams and the olympiad; undergraduate questions come from exams that presuppose a completed or ongoing degree. Part of the high-school data reuses public releases: BLUEX \citep{almeida2023bluex}, the 2009--2017 ENEM editions of the ENEM Challenge \citep{silveira2018enem} and the 2022--2023 editions released by Maritaca AI \cite{nunes2023evaluating}. This section describes the extraction, the curation pipeline (Figure~\ref{fig:pipeline}), the area annotation, the evaluation splits, and the composition of the benchmark.
+
+\subsection{Collection and Extraction}
+\label{sec:extraction}
+Booklets and answer keys were crawled from the official sites of the exams and from public repositories, as HTML pages or PDF files, and each exam source was processed on its own. HTML pages were parsed directly. PDF booklets with a simple layout were converted with Mistral OCR\footnote{\url{https://mistral.ai/news/mistral-ocr}}, and those whose layout defeated this approach were transcribed by Gemini 2.5 Flash\footnote{\url{https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash}}, instructed with the expected structure of the exam. A frequent difficulty is a passage shared by several questions: the model was instructed to copy the passage into every question that uses it so that each item can be answered on its own. Questions were aligned with the official answer keys and stored in a
+single schema: statement, options, answer, exam source, edition, question number and source URL. Extraction marks every image it finds in the text, and a script removed the questions whose statement or options carry such a mark, such as figures, charts, maps, or tables rendered as images, so the benchmark is text-only. The 17 exam sources, one per exam plus BLUEX, with ENEM gathered from three collections, then hold 42,237 questions.
+
+\subsection{Curation}
+\label{sec:curation}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/pipeline.pdf}
+\caption{Curation and evaluation splits of Portuguese-MMLU.
+(A) The six curation stages, read from right to left, with question counts and removals.
+(B) The curated corpus is divided into dev and test splits.
+The Hard subset excludes test questions answered correctly by every panel model in both zero- and five-shot direct-answering settings, while reusing the original dev split.}
+\label{fig:pipeline}
+\end{figure*}
+
+The extracted questions go through six stages (Figure~\ref{fig:pipeline}). \textbf{Structural validation} keeps questions with four or five non-empty options, an answer key that points to one of them, and no image mark left in the text (41,987 questions). \textbf{Length filters} require 4 to 1,000 words in the statement, at most 300 words in the options and at most 1,000 in the whole item; they remove fragments left by extraction failures and keep 99.2\% of the questions (41,653; ablated in Appendix~\ref{app:lensimple}). The \textbf{area annotation} then gives each question a subject and a macro area (Section~\ref{sec:annotation}). \textbf{Exact deduplication} keeps one copy of each statement after Unicode normalization, case folding, and whitespace collapsing (39,042). \textbf{Semantic deduplication} targets the same item printed in several booklets or editions with different formatting, such as the general-education questions that ENADE shares across all the courses of a year, while keeping distinct questions that share a passage. It embeds each statement with its labelled options using Octen-Embedding-8B\footnote{\url{https://huggingface.co/Octen/Octen-Embedding-8B}} and removes a question whose cosine similarity to an already kept question is at least 0.9737; on a panel of 466 annotated pairs, this rule has a cross-validated precision of 0.960 and recall of 0.986 (37,887; ablated in Appendix~\ref{app:dedup-short}). Finally, a \textbf{revision} removes 14 questions whose statement or supporting material cannot be recovered from the dataset, found through abstentions of the area annotation and a search for their text patterns (37,873; Appendix~\ref{app:rev-short}). The intermediate datasets are released (Appendix~\ref{app:release}), so that each filter can be audited or redone.
+
+\subsection{Knowledge-Area Annotation}
+\label{sec:annotation}
+Every question receives one subject from a taxonomy of 78 subjects in nine macro areas: Languages, Literature, Arts, and Communication; Mathematics, Statistics, and Logic; Natural, Earth, Agricultural, and Veterinary Sciences; Humanities; Computing, Engineering, Architecture, and Design; Health Sciences; Economics, Business, and Accounting; Law; and Social and Applied Social Sciences. Each exam source has a list of candidate subjects, and the macro area follows from the subject. The annotator, Qwen3.5-122B-A10B in FP8 run locally, reads the question, its options, the exam source, and the edition, but never the answer key, and chooses one candidate or abstains. It labels every question twice with independent seeds and adjudicates when the passes differ or abstain. In the test set, 92.2\% of the labels were accepted by agreement, 7.8\% were adjudicated, and six were assigned by hand. Agreement measures the self-consistency of one model (Appendix~\ref{app:ka-short}).
+
+\subsection{Evaluation Splits and the Hard Subset}
+\label{sec:splits}
+Each pair of academic level and macro area with questions forms a configuration: six at high-school and nine at undergraduate level. Five questions per configuration form the dev split (75 in total), and the remaining 37,798 are the test split; no test question duplicates a demonstration. Dev questions are ranked by a seeded hash, checked automatically, and given a rationale of two to five sentences in Portuguese, written by gpt-5.6-sol with access to the answer key and ending in the answer line; the rationales are the demonstrations of chain-of-thought prompting (Appendix~\ref{app:fewshot}).
+
+Questions that every strong model answers do not help to compare strong models. Following adversarial filtering \citep{zellers2018swag,lebras2020aflite} and the model-based filtering of recent benchmarks \citep{wang2024mmlupro}, the Hard subset removes the test questions that all three models of a fixed panel, Gemini 3.8 Flash, Gemma~4 31B and Qwen3.5 27B, answer correctly with direct answering in both the zero- and the five-shot setting (Section~\ref{sec:protocols}), reusing the recorded predictions. It keeps 15,268 questions, 4,584 at the high-school and 10,684 at the undergraduate level, with the original dev split. The scores of the panel models on this subset are conditioned on their own errors (ablated in Appendix~\ref{app:hard-short}).
+
+\subsection{Composition}
+\label{sec:composition}
+Undergraduate questions are 77.0\% of the test set, mostly from OAB (9,501) and ENADE (9,214; Appendix~\ref{app:exams}). The two levels have different profiles (Figure~\ref{fig:composition}). High-school questions concentrate on mathematics (32.3\%), languages (26.7\%), natural sciences (23.1\%) and humanities (16.8\%). Only 96 fall elsewhere, 79 OBI programming problems under computing, and 17 physical-education questions under health sciences, and they form the Miscellaneous group of the evaluation (Section~\ref{sec:scoring}). Undergraduate questions cover all nine macro areas, led by law (36.0\%), health sciences (13.7\%), economics and business (11.5\%), and computing and engineering (11.3\%). All 78 subjects occur in the test set (Appendix~\ref{app:ka-short}). Some exams are almost single-subject: 88.6\% of CFCES is accounting and 80.6\% of OBI is logic, while ENADE spans all nine macro areas. The median statement ranges from 25 words in OAB to 145 in ENADE, whose questions often open with a passage or a case. Five options are offered in 78.4\% of the high-school and 57.3\% of the undergraduate questions, so uniform guessing yields a macro accuracy of 20.9\% and 21.1\%.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Models}
+\label{sec:models}
+We evaluate 21 instruction-tuned models (identifiers and sizes in Appendix~\ref{app:eval}). The open-weight models come from five families with several sizes each: Qwen3.5 (0.8B to 27B and the mixture-of-experts 35B-A3B), Gemma~4 (E2B, E4B, 12B, 26B-A4B and 31B), Llama~3 (3.2 1B and 3B, 3.1 8B), Nemotron~3 Nano (4B and 30B-A3B) and Tucano2 (0.5B, 1.5B and 3.7B), the second generation of the Tucano models for Portuguese \citep{correa2025tucano}, built on Qwen. Gemini 2.5 Flash and Gemini 3.8 Flash\footnote{\url{https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash}}, accessed through an API, serve as proprietary references. The base checkpoints of four of these models are reported in Appendix~\ref{app:base}.
+
+\subsection{Prompting Protocols}
+\label{sec:protocols}
+Each question is shown as ``Questão:'' followed by the statement and ``Alternativas:'' followed by the options labelled (A) to (E), after an instruction in Portuguese (literal prompts and translations in Figure~\ref{fig:prompts}, Appendix~\ref{app:eval}). \emph{Direct} answering asks for ``only the correct option in the format `Resposta: X' '' and allows 64 new tokens. \emph{Chain of thought} (CoT; \citealp{wei2022cot}) asks the model to ``briefly explain the solution and end with a single line in the format `Resposta: X' '' and allows 1,024 tokens. Each protocol runs with zero and with five demonstrations, the dev questions of the same configuration in a fixed order, given as previous chat turns; a demonstration ends with its answer line in direct answering and with its rationale in CoT. Reasoning modes are switched off, except for \emph{native reasoning}: for Gemma~4, Qwen3.5 and Nemotron~3 Nano, the model with the best direct five-shot accuracy is also run with the direct prompt and its reasoning mode on, with a budget of 2,048 reasoning tokens and at most 8,192 new tokens, and so is Gemini 3.8 Flash, with medium reasoning effort.\footnote{Gemini 3.8 Flash does not allow reasoning to be switched off; under the direct and CoT prompts it runs with low effort and at most 8,192 new tokens. Gemini 2.5 Flash runs with reasoning off.} Llama~3 and Tucano2 have no reasoning mode.
+
+\subsection{Inference and Scoring}
+\label{sec:scoring}
+Open-weight models run on vLLM \citep{kwon2023efficient} with their official chat templates, and all models are evaluated with LightEval\footnote{\url{https://github.com/huggingface/lighteval}} at temperature~0. The context of the Tucano2 models, 4,096 tokens, drops demonstrations in 110 of the 37,798 five-shot CoT prompts. The chosen option is extracted from the response by LightEval's extractive-match metric for Portuguese, and a response without an extractable option counts as wrong.
+
+\paragraph{Metric.} We report macro accuracy per academic level, the unweighted mean of the accuracies of the level's macro areas. Law makes up 36.0\% of the undergraduate questions, so the mean over questions would mostly measure law: with it, Gemma~4 31B would lead Qwen3.5 27B in undergraduate direct zero-shot accuracy (78.8 vs.\ 75.8), while the macro average reverses the order (75.0 vs.\ 77.0). At the high-school level the two areas with fewer
+than 100 questions, computing (79) and health sciences (17), are pooled into a Miscellaneous group so that 17 physical-education questions do not weigh one-sixth of the score. The high-school average, therefore, has five groups, and the undergraduate average nine areas; the latter equals LightEval's average over configurations, and the former does not. Bootstrap 95\% confidence intervals, resampling questions within each area, are at most $\pm$2.3 points at high-school and $\pm$0.8 at the undergraduate level. Micro accuracy and results per area are in Appendix~\ref{app:full}.
+
+\section{Results}
+\label{sec:results}
+% Table~\ref{tab:main} reports macro accuracy for every model and protocol.
+
+% \begin{table*}[ht]
+% \centering
+% \footnotesize
+% \setlength{\tabcolsep}{4.5pt}
+% % \resizebox{0.6\linewidth}{!}{
+% \begin{tabular}{@{}lrrrrrrrrrr@{}}
+% \toprule
+% & \multicolumn{5}{c}{High school} & \multicolumn{5}{c}{Undergraduate} \\
+% \cmidrule(lr){2-6}\cmidrule(l){7-11}
+% & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \\
+% \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+% Model & 0 & 5 & 0 & 5 & Hard & 0 & 5 & 0 & 5 & Hard \\
+% \midrule
+% Random & 20.9 & 20.9 & 20.9 & 20.9 & 21.0 & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Proprietary}} \\
+% Gemini 3.8 Flash$^\dagger$ & 93.2 & 89.9 & 93.1 & 91.2 & 81.2 & 91.7 & 91.1 & 91.6 & 91.0 & 74.5 \\
+% Gemini 2.5 Flash & 66.1 & 72.3 & 70.7 & 75.4 & 48.5 & 76.3 & 81.4 & 79.0 & 82.0 & 49.9 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Gemma 4}} \\
+% \quad 31B$^\dagger$ & 56.7 & 69.4 & \textbf{85.5} & \textbf{84.7} & 33.0 & 75.0 & \textbf{79.9} & \textbf{84.8} & \textbf{84.5} & 40.6 \\
+% \quad 26B-A4B & 55.4 & 66.3 & 81.6 & 80.6 & 32.9 & 73.1 & 76.3 & 81.6 & 81.1 & \textbf{41.5} \\
+% \quad 12B & 50.7 & 62.2 & 78.5 & 78.1 & 28.7 & 66.0 & 71.3 & 77.9 & 77.3 & 34.2 \\
+% \quad E4B & 52.1 & 55.4 & 66.6 & 67.8 & 30.1 & 61.3 & 62.8 & 69.2 & 68.0 & 31.2 \\
+% \quad E2B & 42.6 & 48.6 & 57.7 & 56.9 & 26.3 & 50.8 & 52.3 & 59.0 & 57.2 & 28.1 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Qwen3.5}} \\
+% \quad 35B-A3B & 66.0 & 65.9 & 76.9 & 77.1 & 42.9 & 73.9 & 73.7 & 78.0 & 78.2 & 40.3 \\
+% \quad 27B$^\dagger$ & \textbf{70.3} & \textbf{71.0} & 77.8 & 78.8 & \textbf{44.8} & \textbf{77.0} & 77.3 & 79.8 & 80.2 & 37.9 \\
+% \quad 9B & 62.5 & 59.1 & 70.8 & 71.6 & 37.4 & 67.6 & 66.3 & 70.8 & 70.9 & 34.5 \\
+% \quad 4B & 56.9 & 57.2 & 63.8 & 66.7 & 34.4 & 62.6 & 62.9 & 65.1 & 65.2 & 32.9 \\
+% \quad 2B & 44.5 & 46.5 & 46.7 & 48.6 & 28.5 & 47.9 & 47.6 & 49.4 & 48.0 & 28.2 \\
+% \quad 0.8B & 35.8 & 37.6 & 33.4 & 37.7 & 25.6 & 38.0 & 38.1 & 36.0 & 36.6 & 26.7 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Nemotron 3 Nano}} \\
+% \quad 30B-A3B & 54.1 & 53.6 & 55.8 & 56.9 & 34.3 & 56.9 & 58.3 & 58.9 & 59.0 & 32.1 \\
+% \quad 4B & 48.4 & 47.2 & 47.2 & 46.9 & 29.3 & 49.7 & 48.5 & 49.3 & 47.3 & 28.7 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Llama 3}} \\
+% \quad 3.1 8B & 48.9 & 50.0 & 50.0 & 50.2 & 29.6 & 52.1 & 53.1 & 53.1 & 51.0 & 30.1 \\
+% \quad 3.2 3B & 44.0 & 43.7 & 39.1 & 39.9 & 28.6 & 43.2 & 42.9 & 40.9 & 40.6 & 27.7 \\
+% \quad 3.2 1B & 31.6 & 32.2 & 30.6 & 30.5 & 24.5 & 31.8 & 30.6 & 30.2 & 28.3 & 24.7 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Tucano2}} \\
+% \quad 3.7B & 43.9 & 53.9 & 45.9 & 45.2 & 28.9 & 48.5 & 54.0 & 44.2 & 47.8 & 29.3 \\
+% \quad 1.5B & 37.9 & 43.1 & 33.8 & 39.7 & 26.1 & 37.8 & 39.2 & 33.2 & 36.9 & 25.5 \\
+% \quad 0.5B & 32.4 & 38.7 & 35.5 & 34.9 & 24.5 & 34.3 & 31.5 & 34.8 & 32.7 & 23.5 \\
+% \midrule
+% \multicolumn{11}{@{}l}{\emph{Native reasoning (direct prompt)}} \\
+% Gemini 3.8 Flash & 93.1 & 93.3 & -- & -- & 83.8 & 91.8 & 91.8 & -- & -- & 76.1 \\
+% Gemma 4 31B & 87.4 & 88.3 & -- & -- & 72.1 & 86.8 & 86.7 & -- & -- & 62.7 \\
+% Qwen3.5 27B & 86.0 & 86.2 & -- & -- & 68.1 & 83.6 & 83.5 & -- & -- & 55.8 \\
+% Nemotron 3 Nano 30B-A3B & 73.0 & 75.1 & -- & -- & 56.1 & 70.0 & 72.3 & -- & -- & 45.0 \\
+% \bottomrule
+% \end{tabular}
+% % }
+% \caption{Macro accuracy (\%) by academic level. Direct and CoT: answer-only
+% and chain-of-thought prompts with zero or five demonstrations. Hard: mean of
+% zero- and five-shot accuracy on the Hard subset (Section~\ref{sec:splits}), with
+% direct answering or, in the last block, native reasoning. High-school averages
+% pool computing and health sciences into a Miscellaneous group
+% (Section~\ref{sec:scoring}). Bold: best open-weight model in each column.
+% $^\dagger$Model of the Hard panel; its Hard score is conditioned on its own
+% answers. 95\% confidence intervals are at most $\pm$2.3 (high school) and
+% $\pm$0.8 (undergraduate) points.}
+% \label{tab:main}
+% \end{table*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{High school} & \multicolumn{3}{c}{Undergraduate} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & Direct & CoT & Hard & Direct & CoT & Hard \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Proprietary}} \\
+Gemini 3.8 Flash$^\dagger$ & 89.9 & 91.2 & 78.9 & 91.1 & 91.0 & 73.7 \\
+\quad + reasoning & 93.3 & -- & 84.1 & 91.8 & -- & 76.3 \\
+Gemini 2.5 Flash & 72.3 & 75.4 & 53.0 & 81.4 & 82.0 & 54.1 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Gemma 4}} \\
+\quad 31B$^\dagger$ & 69.4 & \textbf{84.7} & 40.3 & \textbf{79.9} & \textbf{84.5} & \textbf{44.5} \\
+\quad\quad + reasoning & 88.3 & -- & 72.9 & 86.7 & -- & 62.5 \\
+\quad 26B-A4B & 66.3 & 80.6 & 39.6 & 76.3 & 81.1 & 44.0 \\
+\quad 12B & 62.2 & 78.1 & 34.5 & 71.3 & 77.3 & 37.0 \\
+\quad E4B & 55.4 & 67.8 & 31.5 & 62.8 & 68.0 & 32.5 \\
+\quad E2B & 48.6 & 56.9 & 30.9 & 52.3 & 57.2 & 29.7 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Qwen3.5}} \\
+\quad 35B-A3B & 65.9 & 77.1 & 42.4 & 73.7 & 78.2 & 40.1 \\
+\quad 27B$^\dagger$ & \textbf{71.0} & 78.8 & \textbf{44.7} & 77.3 & 80.2 & 38.3 \\
+\quad\quad + reasoning & 86.2 & -- & 68.5 & 83.5 & -- & 55.9 \\
+\quad 9B & 59.1 & 71.6 & 35.0 & 66.3 & 70.9 & 33.3 \\
+\quad 4B & 57.2 & 66.7 & 34.2 & 62.9 & 65.2 & 32.7 \\
+\quad 2B & 46.5 & 48.6 & 30.0 & 47.6 & 48.0 & 28.0 \\
+\quad 0.8B & 37.6 & 37.7 & 26.0 & 38.1 & 36.6 & 26.6 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Nemotron 3 Nano}} \\
+\quad 30B-A3B & 53.6 & 56.9 & 33.5 & 58.3 & 59.0 & 32.4 \\
+\quad\quad + reasoning & 75.1 & -- & 56.8 & 72.3 & -- & 46.2 \\
+\quad 4B & 47.2 & 46.9 & 28.6 & 48.5 & 47.3 & 28.7 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Llama 3}} \\
+\quad 3.1 8B & 50.0 & 50.2 & 29.2 & 53.1 & 51.0 & 30.3 \\
+\quad 3.2 3B & 43.7 & 39.9 & 28.7 & 42.9 & 40.6 & 27.1 \\
+\quad 3.2 1B & 32.2 & 30.5 & 23.6 & 30.6 & 28.3 & 25.0 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Tucano2}} \\
+\quad 3.7B & 53.9 & 45.2 & 32.6 & 54.0 & 47.8 & 31.2 \\
+\quad 1.5B & 43.1 & 39.7 & 27.3 & 39.2 & 36.9 & 26.5 \\
+\quad 0.5B & 38.7 & 34.9 & 27.0 & 31.5 & 32.7 & 23.9 \\
+\bottomrule
+\end{tabular}
+\caption{Five-shot macro accuracy (\%). Hard: Hard subset, direct prompt;
++~reasoning: native reasoning. Bold: best open-weight model; $^\dagger$Hard
+panel model. Zero-shot: Table~\ref{tab:full}.}
+\label{tab:main}
+\end{table}
+
+
+\subsection{Main Results}
+\label{sec:main-results}
+Table~\ref{tab:main} gives five-shot macro accuracy, and Table~\ref{tab:full} in Appendix~\ref{app:full} adds the zero-shot results. Gemini 3.8 Flash scores between 89.9 and 93.3 under every protocol and at both levels, which leaves little room to separate strong models on the full test set and motivates the Hard subset. Among open-weight models, Qwen3.5 27B leads direct answering at the high-school level, while Gemma~4 31B leads CoT at both levels and reaches 88.3 and 86.7 with native reasoning, 5.0 and 5.1 points below Gemini 3.8 Flash. Gemini 2.5 Flash, run without reasoning, stays below Gemma~4 31B with CoT. At the other end, Llama~3.2 1B stays about 10 points above chance, so the benchmark separates models across the whole range.
+
+\subsection{Scale and Model Families}
+\label{sec:scale}
+Within each family, accuracy grows with size in every dense series, with and without CoT (Figure~\ref{fig:scaling} in Appendix~\ref{app:full}). At similar sizes, Gemma~4 and Qwen3.5 lead: in direct five-shot answering, Qwen3.5 4B and Gemma~4 E4B are 8 to 14 points above Nemotron~3 Nano 4B. The mixture-of-experts models of Gemma~4 and Qwen3.5 stay below the largest dense model of their family under both protocols, although Qwen3.5 35B-A3B has more total parameters than Qwen3.5 27B. The Portuguese-adapted Tucano2 3.7B is 10 to 11 points above Llama~3.2 3B and below Qwen3.5 4B; with a single adapted family, up to 3.7B, this says little about language adaptation in general.
+
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\columnwidth]{\PaperFigDir/scaling.pdf}
+% \caption{Five-shot macro accuracy against size for the open-weight families,
+% with direct answering (filled markers, solid lines) and CoT (hollow markers,
+% dashed lines). Triangles: mixture-of-experts models, at their total size;
+% Gemma~4 E2B and E4B are placed at their effective size. Horizontal lines:
+% Gemini models (direct, five-shot) and uniform guessing.}
+% \label{fig:scaling}
+% \end{figure}
+
+\subsection{Chain of Thought and Demonstrations}
+\label{sec:prompting}
+CoT helps the models that can use it and hurts the others. For Gemma~4 at every size and Qwen3.5 from 4B up, CoT adds 7.8 to 15.9 points at high-school and 2.3 to 6.0 points at the undergraduate level over direct five-shot answering; for the other open-weight models, the change ranges from $-$8.7 (Tucano2 3.7B) to $+$3.3 points at high-school and from $-$6.2 to $+$1.2 at the undergraduate level.
+
+Demonstrations are relevant mostly for the format. Without them, Gemma~4 often starts a derivation instead of answering, and the 64-token limit cuts it before the answer line: 36.4 to 49.5\% of its high-school responses lack the line, and for Gemma~4 31B 94\% of these are mathematics and natural-science questions. Five demonstrations reduce this share to 4.5--10.8\% and raise the high-school accuracy of Gemma~4 12B to 31B by 10.9 to 12.7 points (Table~\ref{tab:full}), whereas Qwen3.5, which follows the format in zero-shot, changes by at most 3.3 points. CoT meets the opposite limit: long derivations reach the 1,024-token budget, and 11.0 to 16.8\% of the five-shot high-school CoT responses of Qwen3.5 4B to 35B-A3B lack the answer line, 74\% of them in mathematics for Qwen3.5 27B (Appendix~\ref{app:full}). Format constraints interact with accuracy
+\citep{tam2024letme}, and small prompt changes shift it \citep{sclar2024formatting}, so we report every protocol and recommend five-shot direct answering and CoT over zero-shot direct answering.
+
+\subsection{Native Reasoning}
+\label{sec:reasoning}
+Native reasoning gives the largest gains (the +~reasoning rows of Table~\ref{tab:main}). Over direct five-shot answering, it adds 15.3 (Qwen3.5 27B), 18.9 (Gemma~4 31B) and 21.6 points (Nemotron~3 Nano 30B-A3B) at the high-school level and 6.2, 6.8 and 14.1 at the undergraduate level, and it beats five-shot CoT for all four models by 2.2 to 18.3 points at the high-school level. Gemini 3.8 Flash gains only 3.4 and 0.8 points, since it already reasons with low effort under the direct prompt. Gains are larger at the high-school level, where 32.3\% of the questions are mathematics (Section~\ref{sec:reasoning-areas}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\PaperFigDir/areas.pdf}
+\caption{Five-shot accuracy (\%) per macro area of the four models with native
+reasoning, under direct answering, CoT and native reasoning (Reason.). HS: high
+school; UG: undergraduate; test questions in parentheses. Misc.\ pools 96
+high-school questions on programming and physical education. All models:
+Appendix~\ref{app:full}.}
+\label{fig:areas}
+\end{figure*}
+
+\subsection{The Hard Subset}
+\label{sec:hard-results}
+On the Hard subset, in direct five-shot answering, the 18 models outside the panel lose 8.6 to 27.7 points at high-school and 5.6 to 34.3 at the undergraduate level, and their ranking is largely preserved, with Spearman correlations of 0.973 and 0.996 with the full test set. The smallest models approach chance, with two within 5 points of it at each level, so the subset is meant for comparing strong models. Hard was defined by errors of direct answering, and 57.2\% of its high-school questions are mathematics (32.3\% in the full test set), so reasoning recovers much of the loss: at the high-school level, CoT raises Gemma~4 31B from 40.3 to 67.2 and Qwen3.5 27B from 44.7 to 57.8, and native reasoning brings them to 72.9 and 68.5. Panel scores are conditioned on the selection, and filtering with evaluated models can change rankings \citep{phang2022adversarially}, so they are marked in Table~\ref{tab:main}.
+
+\section{Analysis: Knowledge or Reasoning?}
+\label{sec:analysis}
+The overall score mixes two kinds of difficulty, questions that require multi-step computation and questions that require knowledge specific to Brazil. Figure~\ref{fig:areas} separates them for the four models evaluated with native reasoning.
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{\PaperFigDir/areas.pdf}
+% \caption{Five-shot accuracy (\%) per macro area for the four models evaluated
+% with native reasoning, under direct answering, CoT and native reasoning
+% (Reason.). HS: high school; UG: undergraduate; test questions in
+% parentheses. Misc.\ pools 96 high-school questions on programming and
+% physical education. All models and areas are in Appendix~\ref{app:full}.}
+% \label{fig:areas}
+% \end{figure*}
+
+\subsection{Reasoning Gains Concentrate in Mathematics}
+\label{sec:reasoning-areas}
+Mathematics is the hardest area under direct answering for all four models at both levels and, among the areas with more than 100 questions, the one that gains most from reasoning. At the high-school level, Qwen3.5 27B goes from 44.6 (direct) to 66.2 (CoT) and 74.9 (native reasoning), and Nemotron~3 Nano 30B-A3B from 29.4 to 41.1 and 66.3. With CoT, undergraduate mathematics gains 20.2 to 36.2 points for Gemma~4 and Qwen3.5 from 9B up (Qwen3.5 9B: 40.4 to 76.6). Law barely moves: for the same models, CoT changes law accuracy by $-$2.0 to $+$1.1 points, no model gains more than 3.5 points in law with CoT, and native reasoning adds 1.0 to 4.8 points. This agrees with the finding that CoT helps mainly on mathematical and symbolic reasoning \citep{sprague2025cot}: when the answer depends on a fact the model does not know, more reasoning does not supply it.
+
+\subsection{Brazilian Law Separates Model Families}
+\label{sec:local-knowledge}
+Gemma~4 31B and Qwen3.5 27B have similar undergraduate accuracy in direct five-shot answering (79.9 and 77.3), but not for the same reasons. Gemma~4 31B leads by 11.2 points in law (82.8 vs.\ 71.6) and by 5.8 in social and applied social sciences, which include professional ethics (80.4 vs.\ 74.6); in the other seven areas the two differ by at most 4.4 points. The same pattern separates the mixture-of-experts models of the two families: Gemma~4 26B-A4B leads Qwen3.5 35B-A3B by 9.4 points in law (77.9 vs.\ 68.5) and by at most 4.9 elsewhere. Neither CoT nor native reasoning closes the gap in law, which grows to 12.9 points under both. Brazilian statutes, procedure, and case law are knowledge that a benchmark translated from English cannot measure, in line with the weight of local knowledge in KMMLU \citep{son2025kmmlu} and in the culturally sensitive questions of Global-MMLU \citep{singh2025globalmmlu}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We presented Portuguese-MMLU, 37,798 test questions from 16 official Brazilian exams at two academic levels, labelled with 78 subjects in nine macro areas, with few-shot demonstrations, a Hard subset, and the intermediate datasets of its construction. Evaluating 21 models, we find that reasoning raises accuracy mainly in mathematics and that Brazilian law separates model families of similar size. We recommend reporting macro accuracy per level together with per-area accuracy, preferring five-shot direct answering and CoT to zero-shot direct answering, whose scores depend on format compliance, and using the Hard subset to compare strong models. Future work includes questions that depend on images and open-ended answers.
+
+\section*{Limitations}
+\label{sec:limitations}
+Portuguese-MMLU is text-only and covers Brazilian Portuguese only. Questions that need an image were removed, which likely affects areas that rely on figures, such as the natural sciences and mathematics, more than others. The benchmark is also imbalanced: undergraduate questions are 77\% of the test set, and law is 36\% of them, while at the high-school level, computing and health sciences appear only within the Miscellaneous group, whose 96 questions widen the confidence intervals of the high-school average.
+
+The data and its labels were produced largely by automatic means. OCR and language-model transcription can leave errors; the curation removed the defects it found, but not every question was read by a person. Subject labels come from a single annotator model, and their agreement measures self-consistency, not accuracy. The dev rationales were also written by a language model with access to the answer key and checked only automatically.
+
+Finally, the evaluation follows a limited protocol. We use one prompt per protocol, greedy decoding and automatic extraction of the chosen option. Native reasoning was evaluated for four models only, Gemini 3.8 Flash always reasons, and models served through an API may change over time. The Hard subset is defined relative to a panel of three models and to direct answering, so the panel's scores on it are conditioned on the selection.
+
+\section*{Ethics Statement}
+Portuguese-MMLU is built from official exams that their organizers publish openly, and the questions contain no personal data. We release our datasets and code under the CC BY-NC 4.0 license; questions taken from BLUEX, the ENEM Challenge and the ENEM release of Maritaca AI remain subject to the terms of those releases. Language models were used in the construction: Mistral OCR and Gemini 2.5 Flash for extraction, Qwen3.5-122B-A10B for area annotation, and gpt-5.6-sol to label the deduplication panel, validated by a human annotator on a sample, and to write the dev rationales.
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
+
+% Custom bibliography entries only
+\bibliography{custom}
+
+\appendix
+
+\section{Exam Sources}
+\label{app:exams}
+
+We include official examinations whose booklets and answer keys are publicly available, with multiple-choice questions of four or five options written in Brazilian Portuguese. The 16 exams form five groups. \emph{Admission to higher education:} ENEM, the national exam taken at the end of secondary school; the entrance exams of USP (FUVEST) and UNICAMP (COMVEST), whose 2018--2024 editions come from BLUEX; and the admission exams of the Air Force Academy (AFA) and the Military Institute of Engineering (IME). \emph{Olympiad:} the Brazilian Informatics Olympiad (OBI). \emph{Professional certification and assessment:} the bar exam (OAB), the
+national judiciary exam (ENAM), the auditor qualification exam of the Federal Accounting Council (CFCES), the national assessment of undergraduate students (ENADE) and the admission exam of graduate programs in computing (POSCOMP). \emph{Public-service recruitment:} the National Development Bank (BNDES), the central bank (BACEN) and the unified federal exam (CNU). \emph{Medicine:} the revalidation exam of foreign medical degrees (REVALIDA) and the 2024 medical residency exams of USP.
+
+Table~\ref{tab:exams} describes the 17 exam sources of the test split, the 16 exams above plus BLUEX.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Exam source & Type & Years & Questions & Options & Words & Areas & Top subject (\%) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{High school}} \\
+ENEM & National admission exam & 2009--2023 & 2,669 & 5 & 104 & 5 & Mathematics (23.8) \\
+FUVEST & University admission (USP) & 2001--2017 & 1,654 & 5 & 76 & 5 & History (12.8) \\
+OBI & Informatics olympiad & 2006--2024 & 1,317 & 5 & 135 & 2 & Logic (80.6) \\
+AFA & Air Force Academy admission & 2008--2024 & 1,082 & 4 & 132.5 & 3 & Portuguese Language (26.5) \\
+IME & Military engineering admission & 2007--2024 & 878 & 5 & 80 & 3 & English Language (32.2) \\
+BLUEX & University admission (USP, UNICAMP) & 2018--2024 & 654 & 4/5 & 105.5 & 4 & Mathematics (17.9) \\
+COMVEST & University admission (UNICAMP) & 2011--2017 & 450 & 4 & 53.5 & 4 & Mathematics (19.8) \\
+\emph{Subtotal} & & & 8,704 & & & & \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Undergraduate}} \\
+OAB & Bar exam & 2001--2024 & 9,501 & 4 & 25 & 3 & Civil Law and Civil Procedure (20.7) \\
+ENADE & Undergraduate assessment & 2004--2023 & 9,214 & 5 & 145 & 9 & Business Administration (9.7) \\
+BNDES & Public service (development bank) & 2001--2024 & 4,003 & 5 & 51 & 8 & Information Science (10.6) \\
+USP Residency & Medical residency & 2024 & 1,488 & 4 & 26 & 5 & Internal Medicine (45.2) \\
+POSCOMP & Computing graduate admission & 2002--2024 & 1,294 & 5 & 46 & 2 & Programming, Algorithms and Data Structures (23.1) \\
+REVALIDA & Foreign medical degree revalidation & 2011--2024 & 1,194 & 4/5 & 100 & 2 & Internal Medicine (29.0) \\
+BACEN & Public service (central bank) & 2001--2009 & 1,016 & 5 & 51 & 7 & Portuguese Language (9.9) \\
+CFCES & Auditor qualification (accounting) & Ed.\ 1--26 & 694 & 4/5 & 44 & 4 & Accounting (88.6) \\
+CNU & Public service (federal) & 2024 & 376 & 5 & 68 & 9 & Public Policy and Public Administration (14.1) \\
+ENAM & Judiciary qualification & 2024--2025 & 314 & 5 & 104.5 & 3 & Civil Law and Civil Procedure (36.6) \\
+\emph{Subtotal} & & & 29,094 & & & & \\
+\midrule
+Total & & & 37,798 & & & & \\
+\bottomrule
+\end{tabular}
+}
+\caption{Exam sources of Portuguese-MMLU, grouped by academic level and sorted
+by the number of test questions. BLUEX holds the 2018--2024 editions of FUVEST
+(306 questions) and COMVEST (348). Years: range of the editions that state a year
+(some OAB, BNDES and BACEN editions do not; CFCES editions are numbered, not
+dated). Options: number of choices (4/5 when both occur in at least 1\% of
+the questions). Words: median length of the statement in words. Areas: macro
+areas present. Top subject: most frequent subject and its share of the exam source.}
+\label{tab:exams}
+\end{table*}
+
+\input{appendices/filtering/appendix_length_filters_simplified}
+\input{appendices/deduplication/appendix_deduplication_short}
+\input{appendices/knowledge_area/appendix_knowledge_area_short}
+\input{appendices/revision/appendix_dataset_revision_short}
+\input{appendices/hard/appendix_hard_short}
+
+\section{Released Datasets and Code}
+\label{app:release}
+Besides the benchmark, we release the intermediate datasets of the construction so that the filters, the deduplication, and the annotation can be audited or redone (Table~\ref{tab:release}). The two benchmark datasets have
+one configuration per pair of academic level and macro area, each with a dev split of five demonstrations and a test split; the Hard datasets keep the same configurations and dev splits. The processing code is available at \anonurl{https://github.com/gap-ufg/mmlu-pt}.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{4.5cm}rrl@{}}
+\toprule
+Dataset & Content & Configs & Rows & Revision \\
+\midrule
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-filtered}} & After structural validation and length filters & 1 & 41,653 & \textcolor{red}{\texttt{bef2dcfb}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-revised}} & Filtered corpus without the 19 unrecoverable questions & 1 & 41,634 & \textcolor{red}{\texttt{e0f638e0}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-knowledge-annotated}} & Revised corpus with subject and macro-area labels & 1 & 41,634 & \textcolor{red}{\texttt{fb9d509a}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-deduplicated}} & Exact and semantic deduplication of the filtered corpus, revised & 1 & 37,873 & \textcolor{red}{\texttt{54ba11ff}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-high-school}} & Benchmark: dev (30) and test (8,704) & 6 & 8,734 & \textcolor{red}{\texttt{39387109}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-undergraduate}} & Benchmark: dev (45) and test (29,094) & 9 & 29,139 & \textcolor{red}{\texttt{026191be}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-high-school-hard}} & Hard subset: dev (30) and test (4,584) & 6 & 4,614 & \textcolor{red}{\texttt{510cba3b}} \\
+\textcolor{red}{\texttt{bench-temp-2/mmlu-pt-undergraduate-hard}} & Hard subset: dev (45) and test (10,684) & 9 & 10,729 & \textcolor{red}{\texttt{7572aceb}} \\
+\bottomrule
+\end{tabular}
+\caption{Datasets released with Portuguese-MMLU. Rows: all
+configurations and splits. Revision: Hub commit used in this paper (first
+eight characters).}
+\label{tab:release}
+\end{table*}
+
+\section{Few-Shot Demonstrations}
+\label{app:fewshot}
+\paragraph{Selection.} The questions of each configuration are ranked by a hash of their content identifier with seed 42, and the first five that pass the checks form the dev split. A candidate is rejected if its statement is empty, if it does not have four or five distinct non-empty options, if its key does not point to an option, if its statement occurs more than once in the corpus, or if the first 100 characters of its statement also open another question of the same edition, which signals a shared passage; a rejected candidate is replaced by the next in the ranking. The first five candidates of all 15 configurations passed. Test questions that duplicate a demonstration are left out of the test split.
+
+\paragraph{Rationales.} gpt-5.6-sol, with low reasoning effort, receives the macro area, the subject, the level, the statement, the labelled options and the answer key, and is asked to write two to five sentences in Brazilian Portuguese that justify the key, and, when useful, rule out the most plausible distractors, without restating the question. The answer line ``Resposta: X'' is appended automatically. A rationale is rejected if it is empty, longer than 1,200 characters, contains its own answer line or reports a letter different from the key; each candidate has two attempts.
+
+\paragraph{Prompt layout.} The instruction appears once, at the start of the first user turn. Each demonstration is a user turn with the question and an assistant turn with the answer line (direct answering) or the rationale (CoT), and the test question is the last user turn. Figures~\ref{fig:demo-direct} and~\ref{fig:demo-cot} show the same demonstration in the two protocols.
+
+\begin{figure}[t]
+\begin{promptbox}[fontupper=\footnotesize]{Demonstration, direct answering}
+\promptturn{User}
+Questão:\\
+A estrita obediência hierárquica é uma causa de exclusão:\\[0.5em]
+Alternativas:\\
+(A) da ação.\\
+(B) da tipicidade.\\
+(C) da ilicitude.\\
+(D) da culpabilidade\par\medskip
+\promptturn{Assistant}
+Resposta: D
+\tcblower
+\textbf{User:} Question: Strict hierarchical obedience is a cause that
+excludes: (A) the act. (B) the typicity. (C) the unlawfulness. (D) the
+culpability. \textbf{Assistant:} Answer: D
+\end{promptbox}
+\caption{The first undergraduate law demonstration (OAB) in direct answering:
+the assistant turn is the answer line. The English translation is below the
+dashed line.}
+\label{fig:demo-direct}
+\end{figure}
+
+\begin{figure}[t]
+\begin{promptbox}[fontupper=\footnotesize]{Demonstration, chain of thought}
+\promptturn{User}
+Questão:\\
+A estrita obediência hierárquica é uma causa de exclusão:\\[0.5em]
+Alternativas:\\
+(A) da ação.\\
+(B) da tipicidade.\\
+(C) da ilicitude.\\
+(D) da culpabilidade\par\medskip
+\promptturn{Assistant}
+A estrita obediência a ordem não manifestamente ilegal de superior
+hierárquico exclui a culpabilidade do subordinado, por inexigibilidade de
+conduta diversa, conforme o art.~22 do Código Penal. Nessa hipótese, apenas o
+autor da ordem é punível; não se excluem a ação, a tipicidade nem a ilicitude
+do fato.\\
+Resposta: D
+\tcblower
+\textbf{User:} Question: Strict hierarchical obedience is a cause that
+excludes: (A) the act. (B) the typicity. (C) the unlawfulness. (D) the
+culpability. \textbf{Assistant:} Strict obedience to an order of a
+hierarchical superior that is not manifestly illegal excludes the culpability
+of the subordinate, since no other conduct could be required of them, under
+article 22 of the Penal Code. In this case only the author of the order is
+punishable; neither the act, the typicity nor the unlawfulness of the fact is
+excluded. Answer: D
+\end{promptbox}
+\caption{The same demonstration in chain of thought: the assistant turn is
+the rationale, which ends with the answer line. The English translation is
+below the dashed line.}
+\label{fig:demo-cot}
+\end{figure}
+
+\section{Evaluation Details}
+\label{app:eval}
+
+\paragraph{Models.} Table~\ref{tab:models} lists the evaluated checkpoints.
+Open-weight models are loaded from the Hugging Face Hub with the listed
+identifiers; sizes are the nominal ones of the model names.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Family & Identifier & Parameters & Native reasoning \\
+\midrule
+Proprietary & \texttt{gemini-3.8-flash} & -- & evaluated \\
+Proprietary & \texttt{gemini-2.5-flash} & -- & off \\
+Gemma 4 & \texttt{google/gemma-4-31B-it} & 31B & evaluated \\
+Gemma 4 & \texttt{google/gemma-4-26B-A4B-it} & 26B (4B active) & off \\
+Gemma 4 & \texttt{google/gemma-4-12B-it} & 12B & off \\
+Gemma 4 & \texttt{google/gemma-4-E4B-it} & 4B effective & off \\
+Gemma 4 & \texttt{google/gemma-4-E2B-it} & 2B effective & off \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-35B-A3B} & 35B (3B active) & off \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-27B} & 27B & evaluated \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-9B} & 9B & off \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-4B} & 4B & off \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-2B} & 2B & off \\
+Qwen3.5 & \texttt{Qwen/Qwen3.5-0.8B} & 0.8B & off \\
+Nemotron 3 Nano & \texttt{nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16} & 30B (3B active) & evaluated \\
+Nemotron 3 Nano & \texttt{nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16} & 4B & off \\
+Llama 3 & \texttt{meta-llama/Llama-3.1-8B-Instruct} & 8B & -- \\
+Llama 3 & \texttt{meta-llama/Llama-3.2-3B-Instruct} & 3B & -- \\
+Llama 3 & \texttt{meta-llama/Llama-3.2-1B-Instruct} & 1B & -- \\
+Tucano2 & \texttt{Polygl0t/Tucano2-qwen-3.7B-Instruct} & 3.7B & -- \\
+Tucano2 & \texttt{Polygl0t/Tucano2-qwen-1.5B-Instruct} & 1.5B & -- \\
+Tucano2 & \texttt{Polygl0t/Tucano2-qwen-0.5B-Instruct} & 0.5B & -- \\
+\bottomrule
+\end{tabular}
+\caption{Evaluated instruction-tuned models. Parameters: nominal size;
+mixture-of-experts models also give their active parameters, and Gemma~4 E2B
+and E4B their effective size. Native reasoning: evaluated with reasoning on,
+off in every protocol, or not available (--).}
+\label{tab:models}
+\end{table*}
+
+\paragraph{Prompts.} Figure~\ref{fig:prompts} gives the two prompts: they
+share the question template and differ only in the instruction.
+
+\begin{figure*}[t]
+\begin{minipage}[t]{0.485\textwidth}
+\begin{promptbox}[equal height group=prompts]{Direct answering (user turn)}
+Responda à questão. Forneça somente a alternativa correta no formato
+"Resposta: X".\\[0.6em]
+Questão:\\
+\promptslot{statement}\\[0.6em]
+Alternativas:\\
+(A) \promptslot{option A}\\
+(B) \promptslot{option B}\\
+\ldots\\
+(E) \promptslot{option E}
+\tcblower
+Answer the question. Give only the correct option in the format
+``Resposta: X''.
+\end{promptbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{promptbox}[equal height group=prompts]{Chain of thought (user turn)}
+Responda à questão. Explique brevemente a resolução e termine com uma única
+linha no formato "Resposta: X".\\[0.6em]
+Questão:\\
+\promptslot{statement}\\[0.6em]
+Alternativas:\\
+(A) \promptslot{option A}\\
+(B) \promptslot{option B}\\
+\ldots\\
+(E) \promptslot{option E}
+\tcblower
+Answer the question. Briefly explain the solution and end with a single line
+in the format ``Resposta: X''.
+\end{promptbox}
+\end{minipage}
+\caption{Prompts of the two protocols, with the English translation of the
+instruction below each (\emph{Questão}: question; \emph{Alternativas}:
+options; \emph{Resposta}: answer). Colored slots are filled with the
+question; option (E) appears only in five-option questions. With
+demonstrations, the instruction opens only the first user turn
+(Appendix~\ref{app:fewshot}). No system prompt is used.}
+\label{fig:prompts}
+\end{figure*}
+
+\paragraph{Generation.} All requests use temperature~0. Direct answering allows 64 new tokens and CoT 1,024. Open-weight models run on vLLM with a context of 32,768 tokens, except for Tucano2 (4,096), and their reasoning mode is disabled through the chat template. With native reasoning, vLLM ends the reasoning after 2,048 tokens, and the response may use up to 8,192 new tokens. The Gemini models are queried through the OpenAI-compatible endpoint of the
+Gemini API with reasoning effort none (Gemini 2.5 Flash), low (Gemini 3.8 Flash under the direct and CoT prompts), or medium (Gemini 3.8 Flash, native reasoning), and at most 8,192 new tokens for Gemini 3.8 Flash.
+
+\paragraph{Scoring.} LightEval's extractive-match metric for Portuguese extracts the chosen letter from the response, giving precedence to the requested answer line; a response without an extractable letter scores zero. Macro accuracy averages the accuracies of the nine undergraduate areas and of five high-school groups: languages, mathematics, natural sciences, humanities, and Miscellaneous, which pools the 79 computing and the 17 health questions. Confidence intervals come from 2,000 bootstrap resamples of the questions within each area or group. A response \emph{lacks the answer line} when it contains no ``Resposta'' followed by a letter and is not a bare letter (Table~\ref{tab:missing}).
+
+\section{Full Results}
+\label{app:full}
+Table~\ref{tab:full} gives macro accuracy for every model and protocol, with zero and five demonstrations, on the test set and on the Hard subset, and Figure~\ref{fig:scaling} plots five-shot accuracy against model size. Table~\ref{tab:micro} gives micro accuracy, the mean over questions; it favours models that are strong in law, which holds 36.0\% of the undergraduate questions. Table~\ref{tab:areas} gives five-shot accuracy per macro area, and Table~\ref{tab:missing} the share of responses without the requested answer line.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{\PaperFigDir/scaling.pdf}
+\caption{Five-shot macro accuracy against size for the open-weight families,
+with direct answering (filled markers, solid lines) and CoT (hollow markers,
+dashed lines). Triangles: mixture-of-experts models, at their total size;
+Gemma~4 E2B and E4B are placed at their effective size. Horizontal lines:
+Gemini models (direct, five-shot) and uniform guessing.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table*}[tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{High school} & \multicolumn{6}{c}{Undergraduate} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+& \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \multicolumn{2}{c}{Hard} & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \multicolumn{2}{c}{Hard} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+Model & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 \\
+\midrule
+Random & 20.9 & 20.9 & 20.9 & 20.9 & 21.0 & 21.0 & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Proprietary}} \\
+Gemini 3.8 Flash$^\dagger$ & 93.2 & 89.9 & 93.1 & 91.2 & 83.5 & 78.9 & 91.7 & 91.1 & 91.6 & 91.0 & 75.3 & 73.7 \\
+Gemini 2.5 Flash & 66.1 & 72.3 & 70.7 & 75.4 & 44.1 & 53.0 & 76.3 & 81.4 & 79.0 & 82.0 & 45.7 & 54.1 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Gemma 4}} \\
+\quad 31B$^\dagger$ & 56.7 & 69.4 & \textbf{85.5} & \textbf{84.7} & 25.7 & 40.3 & 75.0 & \textbf{79.9} & \textbf{84.8} & \textbf{84.5} & 36.7 & \textbf{44.5} \\
+\quad 26B-A4B & 55.4 & 66.3 & 81.6 & 80.6 & 26.3 & 39.6 & 73.1 & 76.3 & 81.6 & 81.1 & 39.0 & 44.0 \\
+\quad 12B & 50.7 & 62.2 & 78.5 & 78.1 & 22.9 & 34.5 & 66.0 & 71.3 & 77.9 & 77.3 & 31.4 & 37.0 \\
+\quad E4B & 52.1 & 55.4 & 66.6 & 67.8 & 28.7 & 31.5 & 61.3 & 62.8 & 69.2 & 68.0 & 29.9 & 32.5 \\
+\quad E2B & 42.6 & 48.6 & 57.7 & 56.9 & 21.6 & 30.9 & 50.8 & 52.3 & 59.0 & 57.2 & 26.5 & 29.7 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Qwen3.5}} \\
+\quad 35B-A3B & 66.0 & 65.9 & 76.9 & 77.1 & 43.3 & 42.4 & 73.9 & 73.7 & 78.0 & 78.2 & \textbf{40.6} & 40.1 \\
+\quad 27B$^\dagger$ & \textbf{70.3} & \textbf{71.0} & 77.8 & 78.8 & \textbf{44.9} & \textbf{44.7} & \textbf{77.0} & 77.3 & 79.8 & 80.2 & 37.6 & 38.3 \\
+\quad 9B & 62.5 & 59.1 & 70.8 & 71.6 & 39.8 & 35.0 & 67.6 & 66.3 & 70.8 & 70.9 & 35.8 & 33.3 \\
+\quad 4B & 56.9 & 57.2 & 63.8 & 66.7 & 34.5 & 34.2 & 62.6 & 62.9 & 65.1 & 65.2 & 33.1 & 32.7 \\
+\quad 2B & 44.5 & 46.5 & 46.7 & 48.6 & 27.1 & 30.0 & 47.9 & 47.6 & 49.4 & 48.0 & 28.5 & 28.0 \\
+\quad 0.8B & 35.8 & 37.6 & 33.4 & 37.7 & 25.1 & 26.0 & 38.0 & 38.1 & 36.0 & 36.6 & 26.9 & 26.6 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Nemotron 3 Nano}} \\
+\quad 30B-A3B & 54.1 & 53.6 & 55.8 & 56.9 & 35.0 & 33.5 & 56.9 & 58.3 & 58.9 & 59.0 & 31.9 & 32.4 \\
+\quad 4B & 48.4 & 47.2 & 47.2 & 46.9 & 29.9 & 28.6 & 49.7 & 48.5 & 49.3 & 47.3 & 28.6 & 28.7 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Llama 3}} \\
+\quad 3.1 8B & 48.9 & 50.0 & 50.0 & 50.2 & 30.0 & 29.2 & 52.1 & 53.1 & 53.1 & 51.0 & 29.8 & 30.3 \\
+\quad 3.2 3B & 44.0 & 43.7 & 39.1 & 39.9 & 28.4 & 28.7 & 43.2 & 42.9 & 40.9 & 40.6 & 28.2 & 27.1 \\
+\quad 3.2 1B & 31.6 & 32.2 & 30.6 & 30.5 & 25.4 & 23.6 & 31.8 & 30.6 & 30.2 & 28.3 & 24.3 & 25.0 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Tucano2}} \\
+\quad 3.7B & 43.9 & 53.9 & 45.9 & 45.2 & 25.3 & 32.6 & 48.5 & 54.0 & 44.2 & 47.8 & 27.5 & 31.2 \\
+\quad 1.5B & 37.9 & 43.1 & 33.8 & 39.7 & 24.9 & 27.3 & 37.8 & 39.2 & 33.2 & 36.9 & 24.6 & 26.5 \\
+\quad 0.5B & 32.4 & 38.7 & 35.5 & 34.9 & 22.0 & 27.0 & 34.3 & 31.5 & 34.8 & 32.7 & 23.0 & 23.9 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Native reasoning (direct prompt)}} \\
+Gemini 3.8 Flash & 93.1 & 93.3 & -- & -- & 83.5 & 84.1 & 91.8 & 91.8 & -- & -- & 76.0 & 76.3 \\
+Gemma 4 31B & 87.4 & 88.3 & -- & -- & 71.4 & 72.9 & 86.8 & 86.7 & -- & -- & 62.9 & 62.5 \\
+Qwen3.5 27B & 86.0 & 86.2 & -- & -- & 67.7 & 68.5 & 83.6 & 83.5 & -- & -- & 55.7 & 55.9 \\
+Nemotron 3 Nano 30B-A3B & 73.0 & 75.1 & -- & -- & 55.4 & 56.8 & 70.0 & 72.3 & -- & -- & 43.8 & 46.2 \\
+\bottomrule
+\end{tabular}
+\caption{Macro accuracy (\%) by academic level for every protocol, with zero or
+five demonstrations. Direct and CoT: answer-only and chain-of-thought prompts on
+the test set. Hard: direct answering on the Hard subset or, in the last block,
+native reasoning. High-school averages pool computing and health sciences into
+a Miscellaneous group (Section~\ref{sec:scoring}). Bold: best open-weight model
+in each column. $^\dagger$Model of the Hard panel; its Hard score is
+conditioned on its own answers. 95\% confidence intervals on the test set are
+at most $\pm$2.3 (high school) and $\pm$0.8 (undergraduate) points.}
+\label{tab:full}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{High school} & \multicolumn{6}{c}{Undergraduate} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+& \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \multicolumn{2}{c}{Hard} & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \multicolumn{2}{c}{Hard} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+Model & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 \\
+\midrule
+Random & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 & 21.1 & 22.1 & 22.1 & 22.1 & 22.1 & 22.2 & 22.2 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Proprietary}} \\
+Gemini 3.8 Flash$^\dagger$ & 91.7 & 89.7 & 91.3 & 90.2 & 84.2 & 80.5 & 92.9 & 92.2 & 92.7 & 92.0 & 80.6 & 78.7 \\
+Gemini 2.5 Flash & 64.3 & 72.9 & 70.9 & 75.9 & 36.0 & 50.7 & 78.3 & 82.4 & 80.1 & 81.9 & 49.3 & 57.3 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Gemma 4}} \\
+\quad 31B$^\dagger$ & 57.2 & 69.3 & 83.8 & 82.5 & 18.7 & 41.8 & 78.8 & 81.2 & 84.4 & 84.0 & 42.3 & 48.7 \\
+\quad 26B-A4B & 55.5 & 64.8 & 79.6 & 79.4 & 21.3 & 37.8 & 75.7 & 77.3 & 80.8 & 80.3 & 43.2 & 47.4 \\
+\quad 12B & 51.6 & 61.5 & 77.0 & 76.9 & 17.9 & 33.9 & 68.4 & 71.4 & 75.3 & 74.9 & 34.1 & 38.6 \\
+\quad E4B & 52.5 & 56.3 & 66.0 & 66.7 & 23.3 & 29.8 & 61.4 & 62.2 & 66.3 & 64.9 & 30.0 & 32.5 \\
+\quad E2B & 43.0 & 46.7 & 56.0 & 55.8 & 18.4 & 25.6 & 50.4 & 51.1 & 55.8 & 53.7 & 26.9 & 29.5 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Qwen3.5}} \\
+\quad 35B-A3B & 66.0 & 65.2 & 76.1 & 76.5 & 40.0 & 38.6 & 72.9 & 73.0 & 75.0 & 75.1 & 39.6 & 39.7 \\
+\quad 27B$^\dagger$ & 68.9 & 69.5 & 76.3 & 79.0 & 40.9 & 42.2 & 75.8 & 76.3 & 77.0 & 77.2 & 34.2 & 35.4 \\
+\quad 9B & 61.6 & 59.6 & 70.5 & 70.6 & 35.7 & 32.0 & 65.9 & 65.6 & 67.0 & 67.0 & 34.6 & 32.7 \\
+\quad 4B & 57.0 & 57.5 & 64.5 & 66.1 & 32.4 & 32.6 & 60.8 & 61.1 & 61.1 & 60.8 & 32.2 & 31.8 \\
+\quad 2B & 44.5 & 46.1 & 48.3 & 48.8 & 24.1 & 27.2 & 46.6 & 46.5 & 46.3 & 45.3 & 28.1 & 28.0 \\
+\quad 0.8B & 37.2 & 38.0 & 35.3 & 36.6 & 25.0 & 24.0 & 37.4 & 37.9 & 35.0 & 35.5 & 26.9 & 26.5 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Nemotron 3 Nano}} \\
+\quad 30B-A3B & 52.8 & 53.4 & 56.5 & 57.9 & 30.5 & 30.5 & 55.0 & 56.2 & 55.4 & 55.1 & 31.2 & 31.0 \\
+\quad 4B & 47.0 & 46.8 & 47.6 & 47.5 & 26.4 & 26.1 & 47.4 & 46.5 & 46.2 & 43.9 & 28.4 & 28.3 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Llama 3}} \\
+\quad 3.1 8B & 48.8 & 48.7 & 49.2 & 50.4 & 27.1 & 25.7 & 51.2 & 52.4 & 51.7 & 49.6 & 29.5 & 29.6 \\
+\quad 3.2 3B & 43.5 & 42.4 & 38.5 & 40.5 & 26.0 & 24.9 & 43.2 & 42.8 & 40.5 & 39.0 & 28.4 & 27.4 \\
+\quad 3.2 1B & 32.2 & 31.9 & 30.4 & 29.8 & 24.8 & 23.9 & 32.4 & 31.3 & 30.7 & 28.6 & 25.6 & 25.5 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Tucano2}} \\
+\quad 3.7B & 42.6 & 52.1 & 44.2 & 45.1 & 20.7 & 27.1 & 47.2 & 50.1 & 42.7 & 46.7 & 27.3 & 30.0 \\
+\quad 1.5B & 37.9 & 43.1 & 34.3 & 39.6 & 22.4 & 24.0 & 38.4 & 36.3 & 33.1 & 36.4 & 25.7 & 26.0 \\
+\quad 0.5B & 33.5 & 36.2 & 35.6 & 34.4 & 19.9 & 22.9 & 35.1 & 31.7 & 35.4 & 33.0 & 23.9 & 24.3 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Native reasoning (direct prompt)}} \\
+Gemini 3.8 Flash & 91.7 & 91.9 & -- & -- & 84.4 & 84.6 & 93.0 & 93.1 & -- & -- & 81.3 & 81.6 \\
+Gemma 4 31B & 85.9 & 86.2 & -- & -- & 73.5 & 74.2 & 86.9 & 86.6 & -- & -- & 66.2 & 65.4 \\
+Qwen3.5 27B & 83.6 & 83.9 & -- & -- & 69.7 & 70.2 & 80.7 & 80.5 & -- & -- & 52.9 & 52.7 \\
+Nemotron 3 Nano 30B-A3B & 71.3 & 74.2 & -- & -- & 55.6 & 60.4 & 64.8 & 66.7 & -- & -- & 40.3 & 42.1 \\
+\bottomrule
+\end{tabular}
+\caption{Micro accuracy (\%), the mean over questions, with the layout of
+Table~\ref{tab:full}.}
+\label{tab:micro}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{High school} & \multicolumn{9}{c}{Undergraduate} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-16}
+Model & Lang. & Math. & Nat. & Hum. & Comp. & Health & Lang. & Math. & Nat. & Hum. & Comp. & Health & Econ. & Law & Soc. \\
+\emph{Questions} & 2,320 & 2,811 & 2,013 & 1,464 & 79 & 17 & 1,691 & 1,181 & 1,368 & 1,534 & 3,286 & 3,995 & 3,340 & 10,475 & 2,224 \\
+\midrule
+\multicolumn{16}{@{}l}{\emph{Direct, five-shot}} \\
+Gemini 3.8 Flash & 93.4 & 83.2 & 89.7 & 96.6 & 83.5 & 100.0 & 92.4 & 89.2 & 90.9 & 89.4 & 90.4 & 90.4 & 90.8 & 95.0 & 90.8 \\
+Gemini 2.5 Flash & 87.1 & 50.0 & 73.9 & 94.1 & 49.4 & 88.2 & 84.3 & 67.2 & 82.4 & 87.1 & 82.5 & 83.0 & 82.1 & 83.4 & 81.1 \\
+Gemma 4 31B & 86.2 & 47.4 & 65.8 & 90.2 & 50.6 & 88.2 & 84.2 & 65.6 & 79.4 & 84.8 & 82.7 & 80.1 & 79.4 & 82.8 & 80.4 \\
+Gemma 4 26B-A4B & 83.2 & 40.9 & 60.6 & 87.7 & 53.2 & 88.2 & 80.0 & 58.8 & 77.5 & 83.0 & 78.7 & 76.5 & 77.4 & 77.9 & 76.9 \\
+Gemma 4 12B & 80.6 & 37.4 & 55.8 & 86.0 & 44.3 & 82.4 & 78.1 & 49.4 & 71.7 & 81.0 & 74.6 & 71.2 & 72.9 & 69.6 & 73.4 \\
+Gemma 4 E4B & 75.2 & 28.5 & 52.5 & 86.3 & 24.1 & 82.4 & 71.2 & 40.6 & 61.1 & 75.7 & 66.0 & 61.7 & 66.0 & 58.7 & 63.9 \\
+Gemma 4 E2B & 62.5 & 23.6 & 41.8 & 73.3 & 36.7 & 64.7 & 59.4 & 34.0 & 51.0 & 65.6 & 53.9 & 49.2 & 55.6 & 47.1 & 55.0 \\
+Qwen3.5 35B-A3B & 82.5 & 39.1 & 63.7 & 90.9 & 45.6 & 88.2 & 79.4 & 54.1 & 75.7 & 82.0 & 77.3 & 77.2 & 76.7 & 68.5 & 72.0 \\
+Qwen3.5 27B & 85.0 & 44.6 & 70.1 & 92.6 & 57.0 & 88.2 & 82.9 & 61.2 & 80.8 & 84.7 & 80.6 & 80.0 & 79.6 & 71.6 & 74.6 \\
+Qwen3.5 9B & 78.1 & 32.0 & 56.8 & 88.0 & 30.4 & 88.2 & 73.4 & 40.4 & 68.9 & 78.8 & 69.3 & 69.1 & 69.3 & 60.8 & 67.0 \\
+Qwen3.5 4B & 73.0 & 32.2 & 56.8 & 83.3 & 30.4 & 88.2 & 69.2 & 46.6 & 63.7 & 75.4 & 64.8 & 63.9 & 65.4 & 55.2 & 62.5 \\
+Qwen3.5 2B & 57.2 & 26.3 & 44.2 & 70.4 & 26.6 & 70.6 & 54.8 & 28.3 & 47.3 & 61.8 & 47.7 & 48.3 & 49.9 & 42.5 & 48.0 \\
+Qwen3.5 0.8B & 48.5 & 22.6 & 35.2 & 55.5 & 24.1 & 35.3 & 41.6 & 27.4 & 36.6 & 46.6 & 36.6 & 36.9 & 40.9 & 36.9 & 39.7 \\
+Nemotron 3 Nano 30B-A3B & 67.3 & 29.4 & 51.3 & 81.4 & 31.6 & 70.6 & 61.6 & 40.7 & 61.8 & 70.2 & 61.4 & 60.1 & 62.2 & 49.0 & 57.2 \\
+Nemotron 3 Nano 4B & 59.6 & 27.3 & 41.8 & 71.7 & 30.4 & 58.8 & 52.5 & 35.2 & 48.8 & 62.7 & 48.5 & 47.7 & 51.3 & 41.1 & 48.6 \\
+Llama 3.1 8B & 65.4 & 24.3 & 43.3 & 77.3 & 31.6 & 76.5 & 60.4 & 33.5 & 50.3 & 68.2 & 52.5 & 52.8 & 56.5 & 49.2 & 54.2 \\
+Llama 3.2 3B & 56.4 & 22.2 & 37.1 & 66.6 & 30.4 & 64.7 & 50.1 & 27.3 & 39.3 & 52.8 & 42.1 & 44.2 & 46.4 & 40.8 & 43.5 \\
+Llama 3.2 1B & 39.7 & 23.8 & 27.0 & 42.1 & 25.3 & 41.2 & 33.8 & 24.0 & 27.0 & 34.3 & 27.3 & 31.5 & 32.2 & 32.4 & 33.2 \\
+Tucano2 3.7B & 68.6 & 24.5 & 49.5 & 82.9 & 36.7 & 76.5 & 65.2 & 42.6 & 60.1 & 66.4 & 54.2 & 57.5 & 53.2 & 40.6 & 46.4 \\
+Tucano2 1.5B & 58.4 & 20.8 & 40.3 & 66.5 & 24.1 & 52.9 & 50.2 & 30.6 & 44.2 & 47.6 & 32.9 & 43.7 & 36.7 & 30.1 & 36.7 \\
+Tucano2 0.5B & 45.3 & 20.9 & 31.0 & 57.9 & 34.2 & 58.8 & 36.0 & 24.2 & 28.1 & 36.7 & 29.6 & 35.3 & 31.5 & 30.9 & 31.5 \\
+\midrule
+\multicolumn{16}{@{}l}{\emph{Chain of thought, five-shot}} \\
+Gemini 3.8 Flash & 93.4 & 84.5 & 89.6 & 96.6 & 91.1 & 94.1 & 92.2 & 91.2 & 90.3 & 89.3 & 90.1 & 90.8 & 90.7 & 94.6 & 90.3 \\
+Gemini 2.5 Flash & 86.5 & 57.5 & 77.3 & 93.1 & 55.7 & 94.1 & 82.9 & 80.2 & 83.6 & 84.8 & 78.9 & 81.5 & 83.3 & 82.1 & 80.8 \\
+Gemma 4 31B & 88.5 & 72.1 & 81.8 & 93.6 & 86.1 & 94.1 & 87.2 & 85.9 & 83.9 & 86.2 & 85.1 & 82.2 & 85.5 & 83.5 & 81.2 \\
+Gemma 4 26B-A4B & 85.6 & 68.8 & 78.2 & 91.4 & 77.2 & 88.2 & 81.7 & 83.9 & 80.2 & 84.9 & 82.1 & 78.0 & 82.1 & 79.0 & 78.3 \\
+Gemma 4 12B & 83.5 & 66.7 & 74.2 & 89.9 & 75.9 & 76.5 & 79.3 & 82.6 & 77.2 & 82.1 & 78.7 & 74.1 & 79.0 & 70.3 & 72.9 \\
+Gemma 4 E4B & 74.2 & 52.4 & 65.0 & 84.7 & 59.5 & 76.5 & 72.7 & 71.9 & 65.6 & 75.8 & 69.2 & 62.1 & 72.2 & 58.9 & 64.0 \\
+Gemma 4 E2B & 62.8 & 43.7 & 51.6 & 74.2 & 46.8 & 76.5 & 61.4 & 62.2 & 55.7 & 66.0 & 57.7 & 49.8 & 59.3 & 47.7 & 54.9 \\
+Qwen3.5 35B-A3B & 84.1 & 62.4 & 77.4 & 90.9 & 67.1 & 88.2 & 80.3 & 82.7 & 79.4 & 82.9 & 80.4 & 78.0 & 79.9 & 68.1 & 72.0 \\
+Qwen3.5 27B & 86.3 & 66.2 & 79.8 & 91.7 & 65.8 & 88.2 & 83.1 & 83.7 & 83.5 & 84.0 & 82.9 & 79.1 & 82.0 & 70.6 & 73.3 \\
+Qwen3.5 9B & 77.9 & 55.0 & 72.2 & 87.1 & 63.3 & 76.5 & 73.4 & 76.6 & 72.9 & 78.3 & 71.3 & 69.2 & 72.7 & 58.8 & 65.2 \\
+Qwen3.5 4B & 72.5 & 50.1 & 68.7 & 83.7 & 55.7 & 70.6 & 68.4 & 70.6 & 65.1 & 74.3 & 67.1 & 62.7 & 67.1 & 51.2 & 60.6 \\
+Qwen3.5 2B & 58.1 & 31.5 & 49.1 & 67.6 & 29.1 & 70.6 & 49.4 & 47.9 & 46.4 & 58.1 & 46.8 & 46.6 & 50.2 & 39.4 & 47.0 \\
+Qwen3.5 0.8B & 45.1 & 22.5 & 35.9 & 51.4 & 29.1 & 52.9 & 37.6 & 30.5 & 37.2 & 43.2 & 36.6 & 35.4 & 39.0 & 32.3 & 37.8 \\
+Nemotron 3 Nano 30B-A3B & 64.5 & 41.1 & 59.2 & 79.0 & 36.7 & 58.8 & 60.1 & 58.4 & 61.0 & 69.4 & 61.4 & 59.1 & 61.1 & 45.8 & 54.8 \\
+Nemotron 3 Nano 4B & 56.9 & 32.3 & 45.6 & 65.1 & 26.6 & 70.6 & 50.3 & 47.2 & 46.9 & 57.0 & 48.3 & 43.6 & 49.9 & 36.5 & 46.3 \\
+Llama 3.1 8B & 63.4 & 29.5 & 47.3 & 75.4 & 31.6 & 52.9 & 55.2 & 39.1 & 49.0 & 60.2 & 51.9 & 50.4 & 54.2 & 45.0 & 54.3 \\
+Llama 3.2 3B & 52.4 & 23.9 & 35.5 & 61.5 & 20.3 & 52.9 & 45.7 & 29.9 & 38.7 & 51.7 & 38.6 & 39.5 & 42.6 & 35.1 & 43.4 \\
+Llama 3.2 1B & 37.0 & 20.2 & 25.8 & 42.3 & 24.1 & 41.2 & 27.5 & 22.5 & 26.9 & 32.3 & 26.5 & 29.1 & 30.1 & 28.6 & 30.7 \\
+Tucano2 3.7B & 55.0 & 24.9 & 43.8 & 71.0 & 25.3 & 58.8 & 54.1 & 34.3 & 47.2 & 58.3 & 46.8 & 49.7 & 50.1 & 42.9 & 46.4 \\
+Tucano2 1.5B & 51.3 & 21.7 & 35.7 & 61.5 & 22.8 & 52.9 & 41.1 & 24.5 & 35.9 & 43.9 & 36.6 & 38.9 & 39.3 & 33.6 & 38.2 \\
+Tucano2 0.5B & 42.7 & 20.8 & 30.9 & 52.8 & 24.1 & 41.2 & 36.5 & 19.6 & 30.4 & 40.0 & 31.6 & 33.0 & 35.2 & 32.4 & 35.7 \\
+\midrule
+\multicolumn{16}{@{}l}{\emph{Native reasoning, five-shot}} \\
+Gemini 3.8 Flash & 93.8 & 88.2 & 90.9 & 96.9 & 97.5 & 94.1 & 92.6 & 91.3 & 91.1 & 89.4 & 90.9 & 91.6 & 91.8 & 96.0 & 92.0 \\
+Gemma 4 31B & 90.5 & 79.4 & 84.8 & 94.1 & 93.7 & 88.2 & 88.6 & 87.0 & 87.9 & 86.4 & 88.0 & 85.1 & 87.8 & 86.8 & 82.7 \\
+Qwen3.5 27B & 88.2 & 74.9 & 84.4 & 93.0 & 91.1 & 88.2 & 86.6 & 87.4 & 87.1 & 86.2 & 86.6 & 82.8 & 85.0 & 73.9 & 75.9 \\
+Nemotron 3 Nano 30B-A3B & 75.7 & 66.3 & 76.0 & 84.8 & 72.2 & 76.5 & 70.7 & 82.1 & 78.4 & 77.4 & 76.7 & 72.3 & 75.0 & 53.8 & 64.3 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Five-shot accuracy (\%) per macro area. Lang.: Languages, Literature,
+Arts, and Communication; Math.: Mathematics, Statistics, and Logic; Nat.:
+Natural, Earth, Agricultural and Veterinary Sciences; Hum.: Humanities;
+Comp.: Computing, Engineering, Architecture, and Design; Health: Health
+Sciences; Econ.: Economics, Business, and Accounting; Soc.: Social and Applied
+Social Sciences. High-school computing and health form the Miscellaneous group
+of the macro average.}
+\label{tab:areas}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{High school} & \multicolumn{4}{c}{Undergraduate} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} & \multicolumn{2}{c}{Direct} & \multicolumn{2}{c}{CoT} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Model & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Proprietary}} \\
+Gemini 3.8 Flash$^\dagger$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.1 & 0.0 & 0.1 \\
+Gemini 2.5 Flash & 19.0 & 0.0 & 25.4 & 12.9 & 4.1 & 0.0 & 6.1 & 3.1 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Gemma 4}} \\
+\quad 31B$^\dagger$ & 45.2 & 9.4 & 2.9 & 1.5 & 7.9 & 3.0 & 0.3 & 0.3 \\
+\quad 26B-A4B & 44.5 & 10.5 & 8.6 & 4.5 & 7.0 & 2.1 & 1.1 & 0.8 \\
+\quad 12B & 49.5 & 10.8 & 7.0 & 3.6 & 11.1 & 3.6 & 0.9 & 0.6 \\
+\quad E4B & 36.4 & 4.5 & 21.9 & 19.1 & 6.2 & 0.5 & 4.2 & 2.8 \\
+\quad E2B & 48.1 & 10.4 & 23.0 & 15.8 & 10.2 & 1.3 & 3.4 & 2.7 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Qwen3.5}} \\
+\quad 35B-A3B & 0.2 & 4.1 & 16.5 & 15.1 & 0.1 & 0.5 & 4.0 & 3.6 \\
+\quad 27B$^\dagger$ & 0.0 & 0.0 & 18.2 & 11.0 & 0.0 & 0.0 & 4.5 & 2.6 \\
+\quad 9B & 0.0 & 10.9 & 18.9 & 16.8 & 0.0 & 3.6 & 5.4 & 4.1 \\
+\quad 4B & 0.0 & 0.0 & 20.7 & 15.4 & 0.0 & 0.1 & 4.4 & 3.2 \\
+\quad 2B & 15.5 & 1.0 & 23.7 & 19.6 & 3.3 & 1.9 & 3.9 & 3.6 \\
+\quad 0.8B & 0.0 & 0.0 & 15.6 & 21.2 & 0.1 & 0.0 & 4.3 & 4.6 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Nemotron 3 Nano}} \\
+\quad 30B-A3B & 0.0 & 0.0 & 2.3 & 1.8 & 0.7 & 0.4 & 1.1 & 1.0 \\
+\quad 4B & 0.6 & 0.0 & 5.3 & 3.1 & 0.3 & 0.0 & 1.3 & 2.2 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Llama 3}} \\
+\quad 3.1 8B & 0.4 & 0.9 & 17.5 & 13.5 & 0.0 & 0.3 & 3.2 & 7.2 \\
+\quad 3.2 3B & 0.4 & 0.6 & 40.5 & 10.2 & 0.1 & 0.4 & 30.7 & 1.7 \\
+\quad 3.2 1B & 0.3 & 0.0 & 18.5 & 15.0 & 0.0 & 0.0 & 9.7 & 8.9 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tucano2}} \\
+\quad 3.7B & 66.2 & 4.3 & 27.6 & 34.0 & 51.4 & 0.8 & 25.7 & 27.6 \\
+\quad 1.5B & 11.5 & 1.0 & 58.1 & 48.0 & 3.5 & 0.8 & 50.7 & 40.2 \\
+\quad 0.5B & 85.8 & 0.1 & 59.8 & 40.0 & 87.2 & 0.0 & 56.2 & 32.7 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Native reasoning (direct prompt)}} \\
+Gemini 3.8 Flash & 0.0 & 0.0 & -- & -- & 0.0 & 0.0 & -- & -- \\
+Gemma 4 31B & 2.1 & 1.6 & -- & -- & 0.4 & 0.5 & -- & -- \\
+Qwen3.5 27B & 0.5 & 0.2 & -- & -- & 0.6 & 0.4 & -- & -- \\
+Nemotron 3 Nano 30B-A3B & 5.0 & 1.2 & -- & -- & 10.6 & 1.5 & -- & -- \\
+\bottomrule
+\end{tabular}
+}
+\caption{Responses without the requested answer line (\%), by protocol and
+number of demonstrations. Native reasoning uses the direct prompt.}
+\label{tab:missing}
+\end{table}
+
+\section{Base Models}
+\label{app:base}
+We also evaluate the base checkpoints of four models with the direct protocol (Table~\ref{tab:base}). Without instruction tuning, they do not follow the requested format. In zero-shot, 81.3 to 99.7\% of their responses lack the
+answer line, and most of these are empty or continue the list of options. With five demonstrations they reproduce the answer line, but Gemma~4 31B, Nemotron~3 Nano 30B-A3B and Llama~3.1 8B do not stop after it and go on to write new questions in more than 99\% of the responses, so the output does not have the requested single-answer form; Tucano2 3.7B stops after the answer. We report the recorded accuracy and do not read these scores as a measure of the models' knowledge.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{High school} & \multicolumn{4}{c}{Undergraduate} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{Instruct} & \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{Instruct} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Model & 0 & 5 & 0 & 5 & 0 & 5 & 0 & 5 \\
+\midrule
+Gemma 4 31B & 3.7 & 21.0 & 56.7 & 69.4 & 4.7 & 22.0 & 75.0 & 79.9 \\
+Nemotron 3 Nano 30B-A3B & 9.5 & 25.9 & 54.1 & 53.6 & 14.1 & 22.2 & 56.9 & 58.3 \\
+Llama 3.1 8B & 0.5 & 21.6 & 48.9 & 50.0 & 0.3 & 20.4 & 52.1 & 53.1 \\
+Tucano2 3.7B & 1.7 & 52.8 & 43.9 & 53.9 & 1.1 & 43.0 & 48.5 & 54.0 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Responses without the answer line (\%)}} \\
+Gemma 4 31B & 94.4 & 0.7 & 45.2 & 9.4 & 94.4 & 0.3 & 7.9 & 3.0 \\
+Nemotron 3 Nano 30B-A3B & 83.0 & 0.7 & 0.0 & 0.0 & 81.3 & 0.9 & 0.7 & 0.4 \\
+Llama 3.1 8B & 98.8 & 0.6 & 0.4 & 0.9 & 99.7 & 0.3 & 0.0 & 0.3 \\
+Tucano2 3.7B & 97.4 & 2.6 & 66.2 & 4.3 & 98.9 & 0.9 & 51.4 & 0.8 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Base models under the direct protocol: macro accuracy (\%) of the
+base checkpoint and of its instruction-tuned counterpart (Table~\ref{tab:full})
+with zero and five demonstrations, and the share of their responses without
+the answer line. Base checkpoints: \texttt{google/gemma-4-31B},
+\texttt{nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16},
+\texttt{meta-llama/Llama-3.1-8B} and
+\texttt{Polygl0t/Tucano2-qwen-3.7B-Base}.}
+\label{tab:base}
+\end{table}
+
+\end{document}
