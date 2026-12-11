@@ -1,0 +1,1476 @@
+{
+  "AFA": {
+    "AFA_2008-1": [
+      "0e2dbcdf2ecafefdd5d65967b557a5a130f911f544ebae2d9401abedf9c7b71c"
+    ],
+    "AFA_2009-2": [
+      "2e6f8a013955a41d02380078f3e5c4af4b02245a64e4daf48579e40727e82c5a",
+      "cdbd1bfe1cb2ff657bc863edc9dcbf2d28db21db1b40a462424e2abd25df0ea8",
+      "82afe202fa6ae84db16ff3854f55aa67494af0abb087f928380261a603ae950b",
+      "9e92fe119df1fb847b2ac1f6bb8d11085d8139f81796040332969cf671f33491",
+      "a90000ac3e2f59627a9357a91b76fb6b34aad44b276f1606b5e02654657c9cb2"
+    ],
+    "AFA_2010": [
+      "63c8aab6f3ae2b533e9e05880bf9008d1a96aab52470350b12671d52189e91ef",
+      "9d227473af30daea83aa2240b5b36f094547872fc2b5dc154781c2f2eeb48ab7"
+    ],
+    "AFA_2012": [
+      "331d91ce9abbd0d25a32fa7927c1059f1ef19505b8556dd4c54b3dcd6e7732b8",
+      "8048ba47701a809449893cd581f73d48b3438b3af691ef21ab4e451fd9dd6247",
+      "0eb363eb55d0fe58645499453b3d575bb6b2132bef5b9e53c44f72e5f3937ed6",
+      "2ad6b3bd08daee1d2f2c97c2ccc8a12c2f107fe974415cebc9daaad05238ee61",
+      "5bd2281bed6795fa5433f6293000a26415b4088353cddadd6336635235abe5fc",
+      "4889a2f5b8b2ff8bb9a8147539b2dd64ee772103d1c3b07234b8a9be11940454",
+      "47335e29df4993cf06dd339394a0a70c3cda41a0fd2b5bfebce74cb42f2ce1f6",
+      "78b7b8ab3e1861de4eaac95c81da7d00c5374fde711717c7a240b3c9ff3ffb17",
+      "39d2c2308ee85af1405482be7f2bc85ebfcf26f7ea4f7572af6883958821ab27"
+    ],
+    "AFA_2013": [
+      "644ace83874dd5872517a9c9f1c5bcefea0d8ee20302ad623cb75c2ea7252682"
+    ],
+    "AFA_2015": [
+      "b3e397c88828b2968abc9af1635392528066de5957db702965363cd0be2483d5",
+      "2333ae61c1ed95490ac0ff7848a15cc85c6e4c318cca3662de8e8053a408ee62"
+    ],
+    "AFA_2016": [
+      "e02e9f7514922ebfc0f80dcee5794ef886e86158bb559a629e8b8d6403c921e5"
+    ],
+    "AFA_2017": [
+      "3da20c3ec1387e01dce6c47db732735dbd45ece6345a85c2fbc0a8390a9d8876",
+      "a1071c6dd6e7f24c1acba96627230db959ca28bbca0e9d42f09a484041bf0adc",
+      "125c80811b4cd2221bd8df829b2453d1cee05d7af058481cc4de505cb1068f42"
+    ],
+    "AFA_2018": [
+      "cbb5b0086a6992d06010365ae4bcb87baa6f48c33ffde389a19801dc370f68ea"
+    ],
+    "AFA_2019": [
+      "0c841808dc173e5cb27fcd563770b0125cfc2751733e64eb8790a535d797417b",
+      "2c2635b02ddba835a002dcf2c6a8b397dec6512aa050dcfa2c5d50d8b1d5bd1a"
+    ],
+    "AFA_2020": [
+      "027bbb2ed4513985a76aec61f0ce4c09e317b00b25edfa9d3f65564dd82d8170"
+    ],
+    "AFA_2021": [
+      "0bf874dbf2911e6587fe3daca435377ef489ab2abebd5e2e34b93c2b6898152c",
+      "f732b59772eacfb6668ee70ec86f1b49d3eb7fdfef348de4fd58d2511530a2da",
+      "633bdf750a647b879ec34527feb4c935a3318b21760ec93f2d64d4d39413aa08",
+      "2a5417c6f21b85747645bafbc418a1934b70da50780f91bd0fe43debdb3ff5d9",
+      "b42a60060b95dd30c61378044cb0feeee3a35d1b4e2f30db685f010330f59e41"
+    ],
+    "AFA_2022": [
+      "886530c035acf3c2641c827b34b342cfa6844572f69d15712f65a168a0ca9669"
+    ],
+    "AFA_2023": [
+      "cdd86a16e61cb91b1b62a7ebfa26b6d478017cc944066d121a42ac978a7e4fa7"
+    ],
+    "AFA_2024": [
+      "7118d9fc53f23c35d7ab6e2fca6ef2afb513fd4fc584a4447430c365a36fc466",
+      "65722ac825b738954beccdcb58cc22cf769a4805042d147bd689d238ae6ffb7e",
+      "2746d377517a608f43c809c2b881fd392d9c2a9759adc4b880b2255750f20376",
+      "6b60be322a2db69def4446c30c9262fc3fb78ff234f2fa3bc39e8dd9aeafb077",
+      "da22b57f9f46546f04be76d3e909c5f8fbfa929133498701cabb31bef3df40f5"
+    ]
+  },
+  "BACEN": {
+    "Analista Administrativo - Conhecimentos Específicos": [
+      "fd905b52ff1d7b141a0614734ee88dcbf4ca17884b6d0e213affdf1408744d8b",
+      "28b10b6f1c4c310b9915a27795954b1138d3d631c46c56c5a893c2abbef14673",
+      "4411097897c25441c30bcbc92549671c140a3df17eb7079f01da06d5fc6e0f2b"
+    ],
+    "Analista Administrativo - Conhecimentos Gerais": [
+      "365b6c643d7098f0f030ac6213366da2bd8622da96466bd3bd9035afb61c3907"
+    ],
+    "Analista Contábil - Conhecimentos Específicos - 2002": [
+      "a66a946cb1808cf88db6650787a4b8090dd02d58f463ffa267d3903aa17d15a1",
+      "1537c293c67219d14c6ad190f07c4e6a0ad847df305ad4880257d5821e6cacf3",
+      "45bebea669c5d1e9b0e47a4166996db8472d62103f86a0f7264c888ae026f8a4",
+      "ce9fb46ea1fc7405287782e6d1ce004a75e2010eb4bd12f3921086823655a458",
+      "101fc344b0d5f0e41924648a4528124ece6cdb19e67325d3f8518e84ef0c1303"
+    ],
+    "Analista Contábil - Conhecimentos Específicos - 2005": [
+      "485f21aa66d9de606f1b3f5f8abdbc6b955189c6612814837c2ecb1a1d2267b9",
+      "d7c4dbba24a92414228958ec5f39a9a05fe074ada865b3e60ecbc02abf35a4d6"
+    ],
+    "Analista Contábil - Conhecimentos Gerais - 2001": [
+      "3d245eff443290be16507579d36ade77a8189854ef3edca9ddc922f87c61dcdd",
+      "5dc5a44b3cf4c9bb363d41630c4ac0cb28d22f78f13ea2bfd345cf7d1face0e8",
+      "571d2ac03d5feb949d4998bff8421175e3ac2f8d5c0dc1b550003af2d5e2b04c"
+    ],
+    "Analista Contábil - Conhecimentos Gerais - 2002": [
+      "8e6a2a5f015a37b1fc1fb12909f95c3d14345f48775c05f69c7d4a41c47d4820",
+      "a7cebe494b2a3887b4d8ca3dd2e40271ea340d37aff9c8497857d5c96a9f9ab8"
+    ],
+    "Analista Contábil - Conhecimentos Gerais - 2005": [
+      "d46a7d968f98564fca5b0baa521a8de10f091e509ec85582392f7072e81ada0e",
+      "98f524240db6c6ab8edab237e88ab95dcecdceb205d0a3ff5e3c227e22b28f90"
+    ],
+    "Analista de Finanças - Conhecimentos Específicos - 2006": [
+      "11d10cd0798ed42b00f0d67aeb04ebf088a5b3505ac3138633ff5fb9331fee36",
+      "72306326a4f71e014ce6fd9e1c1453a59726443487c145092af6a013cdc46251",
+      "5bd88b12680f740656fe4f5123de2087c723a6d0a0933da83a47bb3ff73cf838"
+    ],
+    "Analista de Redes - Conhecimentos Específicos - 2006": [
+      "cdcf7c457863a0b6339b4588f00dc75d24b194a4f4ec80c8111a7cb1fcf4f207",
+      "a0d2fe8c6e1016a493726327d3aec571c4f641a81811a02c23d4a56a1a6d2e22",
+      "ee5f3a56b6d9f99f11b9894704f885ae9d96f01092398cb20e1e4ba9eb0a62ee"
+    ],
+    "Analista de Sistemas - Conhecimentos Específicos - 2006": [
+      "d6983050eba3d7143a69426852dcba2c71cca67e7e53dc877a55f5dd6a3abfaf",
+      "09b7154d5801f45afdf96fb93142779cbdac3a776db8dc8554d03c8cadaaf390",
+      "c08907a9b0a86f1b9acdbe30c72d43fdbdd25f856a90f9a0ca749cb2ac7669fc",
+      "59b923b377bc27b295bf3ac25a16644434118a081832fa59e78bff1f17c27e6c"
+    ],
+    "Procurador - 2009": [
+      "ab76da936054a5445c114e788d35de114f55d80da52416f3fffe1a673d39c6ea"
+    ],
+    "Procurador - Conhecimentos Específicos -  2006": [
+      "58c227ff9d4af67b9c52e8c98a1f0279146173f75b72e62724cfbd3b6235b700",
+      "3c302fe61f614c0ba237c968768320b70909b324670c62ba1e4d12adc6bead9d",
+      "a2ca309cf5da88729783faef414fe291fef5168e7589d7e2283517eba3ba97c4"
+    ],
+    "Procurador - Conhecimentos Específicos - 2002": [
+      "af2c7eb10e25be49592331139f5d29a01094dcff9eaa1a7abd95205f2ebee12c",
+      "aed4851035a7f2685b4b01db7be21ea7d4d2a27d06db76baf91682d86e0f6e90"
+    ],
+    "Procurador - Conhecimentos Específicos II -  2006": [
+      "9d070d728abbbd20e1d22a881e35a2b121d512b3e6c4424ae929469986501ed5",
+      "9aaae4a3605fcf23b0ad7ba4adff7710e4a2e8dda4a1cb1d1b0ff91557faf7d9",
+      "dd2ff17779f7724c79dc3233fba9865a849e0ada00ffec81b408c1db4ecc388e",
+      "305c85ae0e46c41334d7e7cfd0ba17e211328dd59be66b91b9b1898e1f31fd5a",
+      "2b83e070f2f60655d3e74c764dfec74086f88c0fd019c2c03a6bab5a8caf94f2"
+    ],
+    "Técnico - 2006": [
+      "10098f9b6492de227412c0e8e63dfaf6dd4dc21f80ccd8f1972efe6af7099678"
+    ]
+  },
+  "BLUEX": {
+    "UNICAMP_2018": [
+      "70a14cbf6ac841ca63b9cfd7f780a9c8e434688f37fc0923d2f9c381b74bf2eb",
+      "1c05f2165e39908afeb0ef01e5574d0b84908a14b4f86a0f27388f0fbace2677",
+      "e18574cd145f77a0d1ce738e62be56b19ae8cc37fdcaf404be2e58e5dc9c8c12"
+    ],
+    "UNICAMP_2019": [
+      "8a247724abd2a2e5c95147922b923fbc7757cf23d79b99f1c3fcbaf9e2cf3ef5",
+      "1740e0df4cb2b17ab3ec2e9d02baa2e678836b6f67effe1405944026f6703073"
+    ],
+    "UNICAMP_2020": [
+      "653c5c4acf620ce942e34733a779e36cb6f6d7833da04284d6818e821886bd90",
+      "86a7dc7e00350755644bc35c0232039ba3ade4a84e35d29eb28dc0ac9d5337fe",
+      "e42333b297f1d95262b0a680f17d621b0306ec86eb0b3a9978cb21402c8652f9"
+    ],
+    "UNICAMP_2021": [
+      "bc3672e5bbd384235b11cdf1ecf23b7a19900ddd732c4099e0b8facdd8493d28",
+      "5a1b0439cdf5816a9afbabb1b333049362b657cf87924b78ae535222ef9324ff"
+    ],
+    "UNICAMP_2022": [
+      "56dd8962c05fc9dc4f38cbda062df31cc5270985c1215b69869c73180220d82d",
+      "3bd2480503f1072a3ff8946dd814f841e1d1c9a473771e3ee464ccfb71668d9e",
+      "6f703c1c8cd093daeb25b2e7660193fe3ea67c30ae4cddc5e0e67a7182c3e013"
+    ],
+    "UNICAMP_2024": [
+      "a5117cdee1cc7fd369c30888fb917d1d28cdfc5b503444b0768cdfff6dd3fc11"
+    ],
+    "USP_2018": [
+      "d5ea8bd7869166bb2f43177fbfb4e344df9b1e5806cdbe430cba57354a430977",
+      "a29dac92aadc8ecf3c59be2c3fbf7571b4dbb2480d7cbc6171c40f07a14681d4",
+      "38768cfc68df9991055da8b157f9d98e60f4c0433059a0840ef5cd575fce282c"
+    ],
+    "USP_2019": [
+      "436faca10598cf1d3ea3e4425ea89b05f7973ade4ac41ba0b726a950a49c5c49",
+      "9e0e408d3f21b60b1f6456b6d3ed9a5696a9e63c16025ed8f5a318304ec3591a",
+      "869744a04cc094562b226ecf86b18150af4fcf844b3972247ad50e3492ba6d00"
+    ],
+    "USP_2021": [
+      "5d6484532e095f55c5c6746df28acc1cd11d0aab3d1cf71b01dae39d69f7a0f1",
+      "0dba83a61279a539cc9e7b9db7f678efc0d611c04076ff1690cd7e715791b015",
+      "d6eba1897ec33f9aae011ab1f50dc45d00927893dcf65b80e5558d1a8608b1cc"
+    ],
+    "USP_2022": [
+      "c795d18be1cd995391d68ea685ba1d8f37431454c364279372590fb3ee8a5b8a"
+    ],
+    "USP_2023": [
+      "e02e83e074a8acd07504b459ac20c59d4dba59e3e674546c37b177457f6ef702",
+      "56f12e4286d404b5f3af9cac59039d8548ef80e1634a8b53522a610953acdb67",
+      "b9c1e7dba731a86d1f986a5f55daad085fa3c3eefc4b4b47f2297d3e832b9d43",
+      "6dcd9762a7b64260788beed7e771850e041f9116012930992519529f6338c95c"
+    ],
+    "USP_2024": [
+      "701fcdbe1f344ac18011613271b940d89a5fe7bb3ebe0579ab68901831fc69e5",
+      "678e05ec37f08ee8325a9ae706dc7f528b1455a5f680faa9dee2c1154bc32167"
+    ]
+  },
+  "BNDES": {
+    "BNDES - Administrador": [
+      "2298207a26109b21ca84c565027ef1d5ad06e450bdc1dce0851dff6cfcb79f60",
+      "6d7b03781e8c1f7fd4e5755d88068271e4d28f731f9e73f39fc03f797e7c0d33"
+    ],
+    "BNDES 2001 - Engenheiro Economia": [
+      "a96247013d06128c09850b6803bc531db26a107356da6cbe07bd2e4b6f56aeac"
+    ],
+    "BNDES 2002 - Analista de Sistemas Desenvolvimento": [
+      "5e3589e5f96d2961720d9bc24c634f652b1ec8198075efeb1cfb62804b73bdf8",
+      "8d532dd45b91202401cfb3facd78593b223114b75c5ceda70fe1d4fa67993f8d"
+    ],
+    "BNDES 2002 - Arquiteto": [
+      "671999478d8fbab8faf370d2561fd6695332c16cbb3b76d6af20d2cec9df2b53"
+    ],
+    "BNDES 2004 - Advogado": [
+      "e32564cc2b80cc433efd9721367be5229497cb672019f2dfd8738ee079e8ac40"
+    ],
+    "BNDES 2004 - Contador": [
+      "1043d82cd8cc55849f4fedab47f951131594955f71fa5abb2102f128adcd6dcb",
+      "930b30ac0bfc4b1d90313cfa5e9e987d9c60ea04c048ee34ff672aa9879596a7",
+      "ea23c3db1de4509155b132667c614a07af8b37c9836575147482fa8eb183d336"
+    ],
+    "BNDES 2004 - Técnico Administrativo": [
+      "02be49b1473b51ca6d852224147ae033f7d4367c5379508dd06db388cbf08c64"
+    ],
+    "BNDES 2005 - Analista de Suporte": [
+      "265bd160c3472888fae080fcd6694b0388b537582d886e8ffae28e142a4691cc"
+    ],
+    "BNDES 2005 - Comunicação Social": [
+      "c8334a064644df3e06766f34567008ec452c69032e78d243e3573c059a307665",
+      "d2104c9b6b92882ad07e7508a8874ece9515ba502977c50f0b16064f3dad5ea6"
+    ],
+    "BNDES 2005 - Economista": [
+      "7af9408db55266f85d7eed148ed8e3793a0eba00a47c274ae6556d48b7b83a1f"
+    ],
+    "BNDES 2006 - Profissional Básico Arquivologia": [
+      "bfd1a943e9e85af80943d923aa60f92ba8c07d204f3fd2943d875cbd5b0b8342"
+    ],
+    "BNDES 2006 - Profissional Básico Direito": [
+      "a671392ef85cac921f6f517c165cd1c9925510f20277622538cb1cb564dfa27c"
+    ],
+    "BNDES 2008 - Administração": [
+      "cc1b43601519dfca13a2b88cd3a541562f67bde444158074d4708ad0ca00c93d"
+    ],
+    "BNDES 2008 - Analista de Sistemas Suporte": [
+      "f7c7e147ecebde0afc15a9d4dfc9938320fbdade06ac9d8fbe28c5314509fa8d"
+    ],
+    "BNDES 2008 - Ciências Contábeis": [
+      "8b7941d9976e29701f17ef3ffcae42cf23acf87bb755b240938aa87b1cf572b8"
+    ],
+    "BNDES 2008 - Economia": [
+      "86fb673a4b42f459064f0d1017315af16f7ccf6f9ef4c69a619f42be77b3b775",
+      "fe673a814f00f137432503096547591440fae45acaad922cef607b405730a741"
+    ],
+    "BNDES 2008 - Técnico em Arquivo Prova Amarela": [
+      "278a3968fdc19eee85f42a4583be5cd1ab24f8332603d2d40308b1d9595ac2f2"
+    ],
+    "BNDES 2008_2 - Analista de Sistemas Suporte": [
+      "6ef508401304517a1737c023c01e7d737332f7fc49fbb18890ec2a5f8e1fd68d",
+      "5882ae30a3f8bf2c4c232a95682c7f727168535a38581a96707406c6cec04c3f",
+      "e789acd84ed7dfe218e909e35b2b2e6ecfeb0dae3d81e9ee98494d73606d803b"
+    ],
+    "BNDES 2008_2 - Arquiteto": [
+      "1822a391d180b57a04337a54edf2cd72420bc5f410545c005309942969d86e6a",
+      "b4b3867a025e170bc4a900796ca6df1e3a4254ec42b4c80ced57e1a057a952bb"
+    ],
+    "BNDES 2008_2 - Arquivologista": [
+      "0bc71e3a9cf79ff9cf0c65c3b97e5e22b0cffdd8e44c02dbb0644af1157a70ee",
+      "3f6f85fa256198fdab6e463e1e8d0861a2b0afc1a605bc9fe34a2941c98c0dfd"
+    ],
+    "BNDES 2008_2 - Engenheiro": [
+      "fa99cd80a0d0d4f177bc90941035494b5438d37df27ba77335b126ef67a07ffc"
+    ],
+    "BNDES 2009 - Administrador": [
+      "70a795421e82c965d5c6b68da4d52291a56f709ee812e3d42424f0512d837ec0"
+    ],
+    "BNDES 2009 - Análise de Sistemas Desenvolvimento": [
+      "63074da3083571ba2f29116d3c5028f7e69c0248e7737cfc3caa357ebc07f84b"
+    ],
+    "BNDES 2010 - Profissional Básico Análise de Sistemas e Suporte": [
+      "1d11921664be43bb8e32c1b42d9b99b10dd186c732710ec2d2ebaba2431d41eb"
+    ],
+    "BNDES 2010 - Profissional Básico Arquitetura": [
+      "9afe43e58c8335e42bfc7a1ef11c35f54ed56282541af472fac3425fde5d6b3d"
+    ],
+    "BNDES 2010 - Profissional Básico Arquivologia": [
+      "8430a98a1e60ff36ea85792149fe6a9534f9c0aed3862a30167ef2de0e75d67a"
+    ],
+    "BNDES 2011 - Engenheiro": [
+      "36ccfc7f6ec29993218213c6c9aabd56c03d67d3af6d00e8b3ade2edfd13cc19",
+      "82c884455f593cc46a881f2134bc7bf80d7cc08fc164346196f60a72f7e3e144",
+      "b45983c3babed3fdc71aeae3ae38bd9839ab34f6b63e93646e2644edf1f9f0c3",
+      "4382137e04ae999512a9ed2a966d9af58b795f1dd74099c5a8827e978de608fe",
+      "bf1da1b8f24e19540bb14b7e19f5063b71e1b4420f68c1e4747ea2c84f053fd3",
+      "4255b4c4cc42c7a688273a1a325c4abd3f22a720374649973f0d1f166530b123"
+    ],
+    "BNDES 2011 - Profissional Básico Administração": [
+      "c5b6734b4b4ea37ddba02e96054848fcced4a825a5afd6221dee65b491043798"
+    ],
+    "BNDES 2011 - Profissional Básico Análise Desenvolvimento de Sistemas": [
+      "e300f8f9ca323e946791b81315e0112c56a604d5da11f330023433baf6bce1c3"
+    ],
+    "BNDES 2011 - Profissional Básico Contabilidade": [
+      "1c0e24a442eeca4a4a98ba91966462ce5f152bdb695731f194ced62060ed7afc"
+    ],
+    "BNDES 2013 - Administração": [
+      "ed4a8f59acbd84d832de786691b551810bffaed81aa5cf347f68998d672b647b",
+      "763865597ed4b138396eb21615505deeee8574204f024f57349c2380c072cfa4"
+    ],
+    "BNDES 2013 - Direito": [
+      "1c4a331fc0889438bf393f1031bf615df440933ebbadbeb1faa7084deefff68f"
+    ],
+    "BNDES 2013 - Economia": [
+      "27e81387a62c7e77df46f395b15378a5a28f3f4671271e15d9fc23e572da961f"
+    ],
+    "BNDES 2013 - Engenharia": [
+      "c6b7fc700bd30be7eb7dbe49c47bf2fd520deafbdcc30712e4f398a55c573db2"
+    ],
+    "BNDES 2024 - Analista Administração": [
+      "b4686a92727262c7da2c6d05f3ece0957c82ba6f243f21a1aff73ab74c365104"
+    ],
+    "BNDES 2024 - Analista Análise de Sistemas Cibersegurança": [
+      "9ef3e47dad829eeb4801827462aac53dc829031f043092ddcd6d650328103c8e"
+    ],
+    "BNDES 2024 - Analista Análise de Sistemas Suporte": [
+      "9b8ec914d95cae2c5ae1acfd310b0b0e6e78d40d9461acc770b449b194398e80",
+      "4a6f4bc2f91f1087cf75ae4ff47e17f4f7ddc1ff5a7daeb7065fbaffe0f39816"
+    ],
+    "BNDES 2024 - Analista Arquivologia Digital": [
+      "9f37b764c78bd9c329b49b3b7629d6ddc41ac363e4a43b76845b5d17419309d2",
+      "bf93c11c4bf7068842032719b41a4457d7e0aefc67a3efaf4edfc027d66d37d5"
+    ],
+    "BNDES 2024 - Analista Comunicação Social": [
+      "009d134e325e495cedf985b08d553deb768fb6b89a7bf6331bd31f84713f8ce2"
+    ],
+    "BNDES 2024 - Analista Economia": [
+      "fea8f27dece9bdd5beb49206ec106493759a36a39a563d3ab01e7d31a22c16f7"
+    ],
+    "BNDES 2024 - Analista Engenharia": [
+      "63db285b240bbb2c3eacdcfec8dcb3fc42d5ad36344f373ff89dda470f678f24",
+      "ca6392a32d3931e0e9bdd7f5e11358fde05c034727df4a206bef299f90554856"
+    ]
+  },
+  "CFCES": {
+    "10º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "c98364e5f3b052414d0e7e69834dbe9db13bfc2c4ce83f1985ec42195eeb55d9"
+    ],
+    "12º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "f096036e1f33f10fd3dd426dae113a35e2c8e1f4428c0ac1d10fcad3a80057db",
+      "4b073dd417c62dae1139ccfaf08f1f4cc578922a568a900049ed0de055aa36e9",
+      "8cae61351535c8a0472cd09c170460b59a79b4d21cef55d2cc07f487aed3b69e"
+    ],
+    "15º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "42c12cb24d1c884bf01b9e74a5d21b3555f9591a96406fc5bf9fea533bae771d"
+    ],
+    "19º Exame de Qualificação Técnica__Qualificação Técnica Geral (QTG)": [
+      "7dbf2e6cec574868e16433b356eab3ab5ede82b9e4f587a489f4372258eef759"
+    ],
+    "1º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "25f5f78ffd81e5cc216ad90c9b8a80ab4d917cd1ec41129433344a963c237952",
+      "b659c7adfb1f686ae576b046db22297343ca05ec065a1738f4eeb6bf82e82b54"
+    ],
+    "20º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "b6f3c131cd06aa095d11198d9959a71d8123b69a099a89dfa18bf39df34d6139"
+    ],
+    "23º Exame de Qualificação Técnica e 6º Exame de Qualificação Técnica para Perícia Contábil_Qualificação Técnica Geral (QTG)": [
+      "724d39b627302cf323130773ec638a977ecc36734a54f6604b77569501975161",
+      "8f9d42b2a2f89895a661f9ff2b507ccab1a01911ab657ef87a829a6915e8ac9c"
+    ],
+    "23º Exame de Qualificação Técnica e 6º Exame de Qualificação Técnica para Perícia Contábil_Qualificação Técnica para Perícia Contábil": [
+      "3699bd2cf6f2c76818ed3bbe05ef73bb080b74a22ec87acdbe5adbe99f0fda6d"
+    ],
+    "24º Exame de Qualificação Técnica e 7º Exame de Qualificação Técnica para Perícia Contábil_Qualificação Técnica para Perícia Contábil": [
+      "d63138d722467e392d93e8396a70b956538ba23eb916b8bfd8a07864ed5f340b",
+      "1e582ecaa756a201ae37ee8d9ba087a063e7b0d095447678522544489a3c8f35"
+    ],
+    "26º Exame de Qualificação Técnica e 9º Exame de Qualificação Técnica para Perícia Contábil_Qualificação Técnica Geral (QTG)": [
+      "e3e6c62a00aef4af68d2d6e04e0bdd630f2c92b329b3ba26532cea61a76a5b3d",
+      "5931edcd95ed680faa163646b8d19d3dcbf390ed86e01150d7615d8293c5f433",
+      "12b8342cbe2c8f9ae22c071d9a78499c6c53fc167e2c54c87cac45d28e1a42e6"
+    ],
+    "2º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "28d1abb61def62e66ad1669e20eac59ba4e5139b841d3a1414cb52f9ad3bea66"
+    ],
+    "3º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "3b50d15d73da50ccb6a1a11e4f33965b064e0398f45fe69f4a894b1863f99dd7"
+    ],
+    "3º Qualificação Técnica para Perícia Contábil_Qualificação Técnica para Perícia Contábil": [
+      "07140df0041fa5668559c871588c6ab0bdfc349f7b91e5501fdc03550c54e36a",
+      "17b9c711448ae9ae915fa50219ebc93d0689c98a2e292567df446e05beea5f51"
+    ],
+    "4º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "bf18ef684c0de21f56d1226db3932755928f5db639433921adbaddfccadd3826"
+    ],
+    "6º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "ea79a9b259413a8551bd3afe73d1d1e4a45f18c5516056d842155def267322de",
+      "e675b2651eca8a7c205b3afedc4638a843f9c48033f1015960645a20282b25c0",
+      "5a8d2fd2931d741aaa31939c970c6c7837472dd83fbf0ad56e8722a594f335c8",
+      "1c534ef604b1680c28c56f75b15804551ef06de04319dfd52d3317dc1d680e22",
+      "c77b2de2b2ef3606a501bbcbe6aa2c402b4f8ea253f382855673c3898389ddd2"
+    ],
+    "8º Exame de Qualificação Técnica_Qualificação Técnica Geral (QTG)": [
+      "c6f15171a79642b2ab011aa73803fb09978e6a01ea34e955e5f498e54940e15c",
+      "004c65ab277a87da28a583772a38aa779c5dd45ad416a3ee3cfe45396655e577",
+      "760098beef6200a0c09209f3622cb09e8a77bf1842806dea197609e87f97e5dd"
+    ]
+  },
+  "CNU": {
+    "CNU 2024 - bloco_1 - manha": [
+      "1f595f439479778553e5e98a622652c6210dde6ea1ebdb196856654f26c41c8d",
+      "f77e4a4a2c8429ace149de7bfa8e0f45f2cd7740f88351f10b82cc3bedb22feb",
+      "05bf993a8b290e06cf77d21edfdda5ad5d4bdec344c590989c45d50b7455b561"
+    ],
+    "CNU 2024 - bloco_1 - tarde": [
+      "b92fc7531dd485e8779f45e8737c304efddbd6097cc55a7d576221e8269dc05f",
+      "5f0832aa640a5e34806b46f0c94fdd71d4f2e910b61b85d9eb648a59ac4cb4b6",
+      "70f2298cdcbfe12ca407610954754c2f3f0b96c0bc8289a5a20c771ea77cd570",
+      "9401950fdf119dbf1366af78198cc3765037020953a51ed580fbccf33012dbba"
+    ],
+    "CNU 2024 - bloco_2 - tarde": [
+      "1f5f7a92d39f42edf1bebc5870bb3b624693279fc61fa5f69633534c0a0a0013",
+      "fdd96d96cf3f17263465418f8defb902e7c751174b60c72f48280dfccba23334"
+    ],
+    "CNU 2024 - bloco_3 - tarde": [
+      "e538e0fbe98543c275c8a65d3312567be15de74232f161864d72519a1ff8ac45",
+      "de6d81687f83487308178b1a3045d0f81ec4aef344ed12794bca5ecee25809ec",
+      "4060b179951fefde254f0410c31250865bb21882ca08c3daaec2d3e50732ddd4",
+      "692cd312da1a60a525c4afd165954d075371efe4682fde889cefd0ee086d66c3"
+    ],
+    "CNU 2024 - bloco_4 - tarde": [
+      "e22db66bfffa77e20bae32379bad42ef29ff231e353fe7a5091651a40793eb3f",
+      "9dea940be9739fbc3cdcf5d206c8bae6d8b5ca34aab0571d48f2130464326e8d",
+      "50d46b0d7cd3147fd35570385e4f004e71c6b832b0c5dd68fef5c9b3eff5591d",
+      "d17bc3bbe5becdd1c3b2f81cd1ea89c58c58b2ee9e315b0a2eb280b7947b3c22",
+      "b7644dbf0a6d795d86cb97cd158098773e25ffaf1a4cf0fc4f07a64c46f8a45d",
+      "3945bb9c6ba9c5fc13cd69e37c33d2e5d14d978b49b08d0809a6c3d342f924e0"
+    ],
+    "CNU 2024 - bloco_6 - tarde": [
+      "3c7bed9bc5076221929944552ef74c358703c8230f568fbe088a70d88aa1f030",
+      "8ed5272a681ddb4802a8e958f0543cda64a60dbfe29409875d41907526e0b93a",
+      "1dd7811fc56b4ba218bb35adf71a8c85a90d2dc7e23484674c7854fdeeb1a6f5",
+      "4a979de838da9c561fbf16d22d4b53da3937682f0eef5a1ad2b5dc7f0eb2159e",
+      "1034a749e75ac028431af26c8164e359cf66479378c80c06606a933d69df6004"
+    ],
+    "CNU 2024 - bloco_7 - tarde": [
+      "2d4f4561074e8b4aafdb35f2b3b62eafd63f29b50eeb2e92a7fd71d479ac869c",
+      "79430495e08ff817e6c803da6ef2246a3a68935816df9725c050fb8c602906bd",
+      "ac21f879a67aa9db5150451a9c395ef5023c8410f225c79cce5b08be372810fa"
+    ],
+    "CNU 2024 - bloco_8 - manha": [
+      "b0eb0c6f1c7671e64890d726f65faebf208c8ac1a49ea9fa5b3838ba11d8292c",
+      "80314baf7cf443410f74e56e603c57e5d78a0417f0ae3661d350c665ec2388a1",
+      "ecc80c867f6db120fe214b4eb56f9ef8a26a78acfbe278d72504fa6f955af48e"
+    ]
+  },
+  "COMVEST": {
+    "COMVEST 2011": [
+      "141cb5e35a627cf484ddc436c9968c0d9aafb9afb101c8035ca1601837252002",
+      "d6c94d7615e3417c72c27f7ccef3e99da7f4044d043733459808b3f47bbe6d27"
+    ],
+    "COMVEST 2012": [
+      "d06a8d6591a33a2567d6094f97ee4a7ddcee5cf802889ae0c06501b1550004d7",
+      "102288ed2f4dfd33c5e820f745253bb5666c308885b3dd0ecaac67f24778ff6d",
+      "9a23704808775e94c644c23d3d7bec3db319c06c767f95cebbb10569754f658a",
+      "52629c5a458187f3a35554a8c804f2963810400aadaf7b0d9ce1b2f186d353c2",
+      "28bf4eadc78dcdf32442e8836561892601c8db23dcbb13f9a45b99e782d89c99",
+      "4739cd405b99f39d8bf1ac886642ec41160cc9ba912da3111bfb1feef815b790",
+      "35dcc592981551690af4c70ba40238ed5de842b3358c48e062c8b76565cfccb7"
+    ],
+    "COMVEST 2013": [
+      "0a8eaa814d9a2f20cc6dbeb54a26b0e6dd4b26fe3a64ce26ed5c5a72176f7cd9",
+      "edc8cb8869540121967b56dc5a87de0a25f3bfcabed1541d702ce040a2ad8f43"
+    ],
+    "COMVEST 2014": [
+      "8dc2f746d955fbdbc0369a9f1bca05ec49c7237ab33448ca2c782c028707ab6d"
+    ],
+    "COMVEST 2015": [
+      "ba482fecbdbb9f71b46a57ff76871be28a29af651d85ab30a8ea7278cc784c00",
+      "ac56513c546658bf83f6e898622484b62b3808a64ad50d06f0e16d1de0a615a0"
+    ],
+    "COMVEST 2016": [
+      "a55325153f7325776cdc29c4be9071c64edb4301432dfd9c115ecebc047075c8",
+      "1449597b4ee345a3c770464446bfdbb64ef345fecb21acd9a484442df96e61b4",
+      "f990a5692c38d4da3409fef57476962940f87c160262adcc1e0cc4d346574f15",
+      "c7dcca52a35f59d5fc22a5f8220c3c96e1a995519e5798d236333ec9ca87eee4",
+      "3dfc59db1b4de8069d595657904245259d49fa23dcd45e31a8c6c59af139856b",
+      "7996b0286be64a1216501c0eb44d3dfbff6aa7125a26f9317d5c248b70e71ca8"
+    ],
+    "COMVEST 2017": [
+      "af70945afbcb5e9c91ad40708738a2ec177605f57f425d1af0be6bf5c9773da8",
+      "437093381c2ae527c08d111fbef437e0a3bc71d56f67dd7757aa065f58b6ef43",
+      "40824f7e8703dde01847b25b5558b8bb9db8495d710949b76001c153f0a87fc1",
+      "02f7234cc31be7643c32f92116b6be77be6f2654e492894dd03088643755509c",
+      "60ddd06c4dc15ce82ac442df1e60f1e8e8f85e29d4dffe4121065c1b728f92a6",
+      "46060ea1fdc6f819f5751354368f9ccf967eafefd17ed0216bc1ab91709d6f8e",
+      "91b1b62ab91db5eabbaa7e76f29251521f612b6520d6303a17217adb137eb2e5",
+      "a3980a465e06f7684ee302fa5c87db22f51b7e7883dde5723c6feda8ca1790ec",
+      "aab0bec988c4dda6cabe6371951e1ddfcce00a79f24d35967a876f6df2a56229",
+      "e390d32ecf4b095cf34289837bc46e09243392c2d677b4638fa9fbb910fecd0b"
+    ]
+  },
+  "ENADE": {
+    "ENADE 2005 - biologia": [
+      "6b130b4afd3aebf188122c4eb62181026284e495f8b889fbb584f61d9175fe36"
+    ],
+    "ENADE 2005 - engenharia_grupo_ii": [
+      "c34314ae8931f56dfc7a177a115c7151e310c7b6f88daf66bfe8a81cd48a094c"
+    ],
+    "ENADE 2005 - engenharia_grupo_vii": [
+      "22a569bf80a37b625ee5490dcabf629090366c476adfa37aa589cb7f5e6d4ec7"
+    ],
+    "ENADE 2005 - historia": [
+      "b0afc54c38dc64e3b3a8da947bb8db92b1ed2b9c22be9cc7b2eb215dccb38996"
+    ],
+    "ENADE 2006 - biomedicina": [
+      "1ae6c8b2564281ef94d7552834ee46b5458d1defa8420962e06f299c2387c745"
+    ],
+    "ENADE 2006 - secretariado_executivo": [
+      "c89e326b2adecb648d064979c36534c15ad36bd47052a381bb8a21900abf53db"
+    ],
+    "ENADE 2007 - medicina_veterinaria": [
+      "4b631519d383f74e8aa08219bc2688dcd4b09577f4e8c79059e922e44c592884"
+    ],
+    "ENADE 2007 - nutricao": [
+      "db8095293105289cde5c68772e1cc380c32be018787fef72a6879a5b4a07d1e0"
+    ],
+    "ENADE 2008 - engenharia_grupo_ii": [
+      "f30aac4fa0f13475470e3fded701796a360963de4c12a9a8393a3c76a689cb5d"
+    ],
+    "ENADE 2008 - engenharia_grupo_viii": [
+      "ba5943e25087b60c9f126221b02549ba49d3d9fe535d30b40f868ccaef41d7fb"
+    ],
+    "ENADE 2008 - pedagogia": [
+      "71288acc6dd6e8f821f73eca69a8be4cf3af92734b8ccae303b41deed0490a01"
+    ],
+    "ENADE 2008 - tecnologia_em_analise_e_desenvolvimento_de_sistemas": [
+      "bf43143bdd64b40337e7328e444ad7cd8437f0ea768682df141787a8ce205b85"
+    ],
+    "ENADE 2008 - tecnologia_em_construcao_de_edificios": [
+      "784f9a5ee1f932ba6f514bbe51f664b07c055351b0b53a74716d768f1652a274"
+    ],
+    "ENADE 2008 - tecnologia_em_saneamento_ambiental": [
+      "b5ddb2bd22fdf078c6a076d48adde004526c487322cd62071a3b47c921a92eca"
+    ],
+    "ENADE 2009 - secretariado_executivo": [
+      "1c3571ff0c63c283668c1d7d0f563a5a858e1206315e1a00704d0675194aa317"
+    ],
+    "ENADE 2009 - turismo": [
+      "b827bd113130ac961e38e22fff74bb5a49f47015db350847958c8cbe940e1914"
+    ],
+    "ENADE 2010 - nutricao": [
+      "b657a3d50b6629b7e5cd7421fd8b13a32ae90de3b2f1a47bfe8f37f57c4dc87c"
+    ],
+    "ENADE 2010 - odontologia": [
+      "4c21109e43cd806f4c528543e63c9aba537de39d78a151f629c7a40d8929d189"
+    ],
+    "ENADE 2010 - zootecnia": [
+      "70d1a3b3a4b6f7494efdd46d482221034b2716dd1248c57726ccc7efad50a08b"
+    ],
+    "ENADE 2011 - tecnologia_em_alimentos": [
+      "1b48f2743879642625126a79308240bcce477f766bd4ec87917ec680de802f6c"
+    ],
+    "ENADE 2011 - tecnologia_em_gestao_da_producao_industrial": [
+      "812f31734c0b8b3e5bef6f1311fe09d9976e89ffcd8af506ce4036c4fcfef923"
+    ],
+    "ENADE 2012 - secretariado_executivo": [
+      "dbfcb5f440f86aa9382a973aed878aab3e474fd560302d13b74d59d39825b468"
+    ],
+    "ENADE 2013 - farmacia": [
+      "7ea9265520235591c10202b0d21ef507c7f8b0746c1f5d5b3a20078a0b866e0a"
+    ],
+    "ENADE 2014 - arquitetura_e_urbanismo": [
+      "bed5597de7bbbcc16d442714df46ddbc39e84345ce3b91702d8d020b152ea984"
+    ],
+    "ENADE 2014 - computacao_bacharelado": [
+      "2dd961f95e75da904564642201e2aba8f4124f07bea2489164e2d4e06f116d55"
+    ],
+    "ENADE 2014 - filosofia_bacharelado": [
+      "2bd48e45e8b4260cb30ca2109b436daa57b78a574ba163bcc2ae1525938178be"
+    ],
+    "ENADE 2014 - fisica_bacharelado": [
+      "8d96e59fc5a3d980e792f32fe2612eb19d9492e46d09c5535b9e2020ff1b3efd",
+      "1788e1eff696e445795771b68f3884d7435335b87551da5f0519efa3285e7cca"
+    ],
+    "ENADE 2014 - pedagogia": [
+      "d18d5add3f3bc812287ea115e90f26fa312ea83a285f6836702ea2a2130458cd"
+    ],
+    "ENADE 2014 - tecnologia_em_automacao_industrial": [
+      "d98fa5494b14dc0999d29a11f2cddff47a27ff2f2ad6fc4d23bc6e2419225310"
+    ],
+    "ENADE 2015 - direito": [
+      "60c60349db610749f18ffe7e6db6b18d8e2123a468ad896884f11d8214f591fb"
+    ],
+    "ENADE 2016 - enfermagem": [
+      "fcc67c74b624bf7ae61b06d353f7dd544f1611bb90e634e391214b410ed98500"
+    ],
+    "ENADE 2016 - fisioterapia": [
+      "abab186809bfd8441ab4f95eb42bb87048a86b42609fa53329bc4218c7f7e9f0"
+    ],
+    "ENADE 2016 - nutricao": [
+      "57375bfaf784a07249563d36693b74d966c98c4c6daf548df8b3de822d939920"
+    ],
+    "ENADE 2016 - tecnologia_em_gestao_hospitalar": [
+      "bf780e9ca3a1bf40cd6d74e516d9df3def961e0a6101a9e6a31e63d1004d1862"
+    ],
+    "ENADE 2017 - ciencias_biologicas_bacharelado": [
+      "d35a87dac14769296186643f882ab66347cd590a766ba31f3fd8af41a24ed2ea"
+    ],
+    "ENADE 2017 - engenharia_civil": [
+      "62830ca75c61ac563d7e82467bc7f828b3c913a9db0420bdce290128dbe7eb31"
+    ],
+    "ENADE 2017 - engenharia_de_computacao": [
+      "17b5a138b234c391171a80084ee384c9eca795864a361d95b94939a65b13fe67"
+    ],
+    "ENADE 2017 - historia_bacharelado": [
+      "32f64df0693e43dc1e5d98670518279635fe834013981e43a6b876605452ce25"
+    ],
+    "ENADE 2017 - letras_portugues_bacharelado": [
+      "47bf97629f1fd23546fc3d0fffee317bbbd2f98dfc36aa31c1acc1a94d657204"
+    ],
+    "ENADE 2018 - administracao_publica": [
+      "411d2dfdfe45502d0ae321c46c5e8bbf84e05fba4bf7be87936f44907aae4346"
+    ],
+    "ENADE 2018 - tecnologia_em_comercio_exterior": [
+      "01106d54e51f6b9208ec7148dca55449f4718eb7613785adc924a0a970f15aa6"
+    ],
+    "ENADE 2018 - tecnologia_em_design_de_interiores": [
+      "2e03f7aab7b5655ed9b2c09425fbdb100d684ad1c81d44f805f87e65ffb54194",
+      "fa6d2650269f6c8c95c00a0af111db274029609f5cd2032a7cb87d76eb2e42e5"
+    ],
+    "ENADE 2019 - biomedicina": [
+      "1c15e890a0b331f1bdf982ffee9e60d901cfc328e8a1eb3bf05094a35dd6e269"
+    ],
+    "ENADE 2019 - engenharia_mecanica": [
+      "991da27f84293a52a8aa6e7225edb857c101e2af75ddeabe9ffdca2898333249"
+    ],
+    "ENADE 2019 - tecnologia_em_gestao_ambiental": [
+      "ce190eb0e146b68c6c1d1fcddaf28be40eeaba84d375c20182d0aefc139df8a9"
+    ],
+    "ENADE 2021 - filosofia_bacharelado": [
+      "cb46ee5107e471f81dd49df2da9db35567da36f9455dd0c5fee710d91e61f82b"
+    ],
+    "ENADE 2021 - historia_bacharelado": [
+      "2c594806a595328f116bd6639824c153c7001ee40f5e94a84b616c52d3e9dd5e"
+    ],
+    "ENADE 2021 - quimica_licenciatura": [
+      "56ae06e8545e1f3a961aa4fb8b1d4631cc559979a32dc04e39d38e852b01d6f5"
+    ],
+    "ENADE 2022 - secretariado_executivo": [
+      "f63559327b7d7d68ea00bb514bf042b3464aa6dbe00da301f447d6a167dbf25e"
+    ],
+    "ENADE 2022 - tecnologia_em_gestao_publica": [
+      "f5538145176819ab7bd95c14e7a332ec16dcd7f35b4160816e428666b153ec95"
+    ],
+    "ENADE 2022 - teologia": [
+      "197e4526caeac8090600e9e5087d8f8e418d0579a44db2f5d9f248649053a771"
+    ],
+    "ENADE 2023 - enfermagem": [
+      "85f713a96dba810df75cfdaee83e5eb388847074495fbd371286f0c648d09792"
+    ],
+    "ENADE 2023 - engenharia_da_computacao": [
+      "9fed2e48a7d04a2718547206f0c95552ee40f4b05b34365721c6d2c997f89ad5"
+    ],
+    "ENADE 2023 - engenharia_florestal": [
+      "06f46f83f3cd2de392ba9a49cced4039ebe6694366984557e6a41138fe42a50b"
+    ],
+    "ENADE 2023 - fonoaudiologia": [
+      "1b5b2dd3886b9d8364ff3cf6fba2768f63c16108f726bc9ab98e5db9cfe61325"
+    ],
+    "ENADE 2023 - medicina": [
+      "5423f0c957e7cc5e051bfd4add97a98f76911cd0e853c40d2268c1ba1e3bef1b"
+    ],
+    "ENADE 2023 - tecnologia_em_seguranca_do_trabalho": [
+      "2d79b47e30cd61e731f4b16fa50f6f55f2b1174e178fcf38f99d816b9e0639f6"
+    ],
+    "ENADE 2023 - zootecnia": [
+      "56c2311698c2c5dc47a331c0aab462419060751a7c2481c6b301b784d54c6503"
+    ]
+  },
+  "ENAM": {
+    "1° Edição 2024": [
+      "f7381079043d7f4846d376818df1e7beaccd5b016a7f3032cb12c061854d449f",
+      "d49667e12aaf0bb9c4fe7270a4d9eeae482b0fd29c50779c91fae8eb9bf9c760",
+      "a3660aa99f2780b5d7c88a9e58c92ddcc57369051906a161b1eb6f19d806e393",
+      "30c4f2a8f09632c628dc745ffdec043fd6bc8de9a45ec2cbaacc2c6b61b87672",
+      "ea7673c1a3d3b82f09a4ce8f9be62494c168f2ffbf64c5d1447d82535a2914ea",
+      "16aab2b193fc3675d1dd731bad878c7e2085775bb869a2f889aee46cae1b9c55",
+      "dc626264c3dfab003ed8bbe6fbfda9fd856f42b7df0a21eabff0711255b82d0d",
+      "83ad4e90add5d3f74bdb6d18f0cd8f850e01c00bc62419f33f3cefcbb94424bd",
+      "62e96e818461e061305b07c56a8e287763f62c2156ada1ea7f781ada90f3b5af"
+    ],
+    "1° Edição 2024 reaplicação": [
+      "ccc786895f6ef56e2c6f80731e449f7d2a4e2e1030eb99b447135aa8a06c0b8b",
+      "20a1862cd1620703139712d4ae3333b49cd60dd1a5e10fad04675db008298d2d",
+      "fc242e82b06d471bb4f92a4b5f8e61e128b0e1ccc5749e7207b67f6ca5a917c4",
+      "1f77cce9821174ad549d55fa8c2cfb58a3413dd359071b6c02d179789f4806d0",
+      "f54d05452f3cb595366a2bfefa50366e2db71ee63a3462716c2272e70c7387f7",
+      "e97f97f876888b5086480e9feeae2a2282670f112dd61fddb5511f081186a74a",
+      "83f386bb8b578cdd41451f0fc655b9f1952e3ca442859a30adbce8225e477b70",
+      "53acc303a8a269b7785e167245ae2bf4b35f82932d3e2173c4b713f981aa4807",
+      "a0628d9d2426791f2f56f90fb63c63cd810a630386aeabfb7bc771bb8726b03d"
+    ],
+    "2° Edição 2024": [
+      "df4a6c45042b2508b5b99f94654cc025b65ba3feb7ad7bb555b93a7ebb32a01e",
+      "4083d2002d63695476c7ac74ea2363ed4a854c3a0d29e947b87b7bb244cfb193",
+      "1d4fedae27181070abfff6baca5cd07c8511181d76afa82db3726dd83d5d7ce2",
+      "484e9644376119646ce38b186bae9ba65437dec55965656898c6920133987071",
+      "6183b42eb4c697fda699f53767ad31d77040f46449bde8fd1169c6c03ed36c23",
+      "acb8cda7e6a999feffa0a5ee12431cc2a462e5104be6a9becfffac155666b22f"
+    ],
+    "3° Edição 2025": [
+      "d2d6f6cc5fee045aeddecc1e21195a2680e114e6d2f38ff2101c86af193291d1",
+      "24f376b6192d4a6ceb7f09dbf953e91c508276882b962db96800aec53871bef9",
+      "63c811cd0d65383867fd8218284452c841c5ee012f4a96fc7c17dafbfbf5427f",
+      "f6c43d0bd3a9dfa184ec1bf4b0a0bd2a959dd2ff9c9c63bdadab28591af9414d",
+      "66f69f262607abdcaa9c40f921f1421a8f6493881c7301a3b1ff6ccb819c7fb7",
+      "68f9cca842b102c20c272fdd49bb8bf267fa42d110883c6dd78ee3544a998cc3"
+    ]
+  },
+  "ENEM": {
+    "ENEM-2018": [
+      "fe76c5efe91d19ab89577742ffadb6f6eefb60592bb974731adb9b5c44a56f2b",
+      "74e131a8e5b89964cdef22ce92282e8909047b8cb1b489ab5756b8f76a39020e",
+      "6f1207515c2a7bda2428d5cc6f40e6bc5bf174ed8f60b851f2da28720ae82731",
+      "2e41461ae6d83cf63f93ae0a9fe4956c0ef71feb128aff168cc1120e3afdb8ad",
+      "680c310ad869176d2936d41e60590e07c14e89302f4735521dee66c429ce5705",
+      "155d253efbb0806be8db1298262f9715757a328dbeb8f0b2a239595aa1f33dd9"
+    ],
+    "ENEM-2019": [
+      "daf9c20f021e1ebed8b2c01987b3d8e06324a9a4a697483e4e05e5195f01fef6",
+      "369728e1e44defd49abc34d66b984e42d6a61d75cae8aa26706050799aa31541",
+      "25cd08b5cf0d8a2c50a432df8135cab6f3adcffe7b487a055edb13d1c175d6af",
+      "67580978001427aa7658a96377251de1fab1dbc338ff76edd2f049844db8bfe0"
+    ],
+    "ENEM-2020": [
+      "d380b4919bc25da45202a89bee1962bfac4a5728d8f8b1107166f5697f847bcb",
+      "3e6ecfbc46d9fcb5ae05ff378c560c1adde83bbca48e252f588a5b9b1eed944a"
+    ],
+    "ENEM-2021": [
+      "35125d160b18b7715e9809ed3cf81f4bf0f1bcb05e289422e4cca01c4579f3d9",
+      "d652425652dff9cc8786cef2827fac3ccf445fc753564becc6e638c8efdcb189",
+      "2aeee85aa213b8741e6a42499bba51ce9f88bdc1185b95f0ba1deb08e30cb705",
+      "da74c84a0cea80bc775fa06113a3844cc1e4832e1ba1d796b422ebb986ac7f8d",
+      "f776a785a070d40f36c131b6ba09b0eb4b828297976be2542a3360ba1d84b269",
+      "137cad3b24a81096f6025937d585a877cd865e24bd2e27a256e16ca38125975d"
+    ],
+    "ENEM-2022": [
+      "639f2a9861ad4a72c5dd8c272fdef0cbfca2811f2627226c963f5b81af8a98a8"
+    ],
+    "ENEM-2023": [
+      "f3b06bc30d1ac277898d95bdf59a0f6930b645b74964dca17547048e385f17a2",
+      "7604458914452c3b2496411b25036858b2f7146d184a2b93eef35da1280bde16",
+      "3d24da1328817e3bcaf0132819665f58e021127f8ecbd2f04e29c97b3ad7f371"
+    ],
+    "ENEM_2009-1": [
+      "7bd13154fde2a23c82c4184e80a045c474b16027939c583a7c8e6ed0233180cf",
+      "b34b5926d637731fea53043d00a384d680d63fbe36674472d479222774bdf2ed",
+      "915b3555b145c1d4bf85ff56bb44637db82cd423746c50fda0e4bce188598923",
+      "bf17f8171e8b05f9417991b1371f0f9704f7cff14387cef88c069da15f49c880"
+    ],
+    "ENEM_2009-2": [
+      "01b0a9008a8058e86f2dbbb7b3d26217914c840f4363eb249d67c74bc8894c3b",
+      "34ee96b0291fb79f5e631541e63e6f95a8fc2e626f2634a09ee298f11ab0c77b"
+    ],
+    "ENEM_2010-1": [
+      "b2f750236f4c71473cf466d278be244d39ba9d78e422ccfd1a3759f9cf98891f",
+      "682b636aac8452704c0089e2bebce90b2549fadd84614c73984004c5d6572c28"
+    ],
+    "ENEM_2010-2": [
+      "a6b8d8b65f8c00c3baf0a2999fd9077036a56c53a2fd07fd4517da96ffccc6ee"
+    ],
+    "ENEM_2011-1": [
+      "27e16481641a2ca9aed200966a9e639647ce715c939e3641a6c857d26f9256c8",
+      "5258f04216d2893c4c0d70a0e63f5738035b00228bf46bc09762daff6f9ac046"
+    ],
+    "ENEM_2011-2": [
+      "6dfc42700cfc12fd4d638613376e599a868cd1d7edaf79cfb2e53f5c4b7677a6"
+    ],
+    "ENEM_2012-1": [
+      "0430d197b71673db0a4c88cb75399fd69beba7d0ffc1fa46fabda4e41fede4bc"
+    ],
+    "ENEM_2012-2": [
+      "dd79e8934d071431b3e1f6e3493c8a947e9d14dfe7c78e51ed40b638f7fef7d7",
+      "1f174f7347db574227b2f571ed30e2916047caa7c9f1cec2908d20c124335db3",
+      "d045fb12a87e357e3808653c4b2635a9930924af5d89ac4b45d2ebcf0e3b31d6"
+    ],
+    "ENEM_2013-1": [
+      "88cd4bca9b658488d34771f355ba1f85e9838d576e4043100270413114213fab",
+      "f953cf7e497a7d4e19748283e48a7af0f4eb4220287f601de10e56be583bd8ba"
+    ],
+    "ENEM_2014-1": [
+      "60a0dce4e879d31a9c428512761866ed1d35783024c293291badf06ecc112d6a",
+      "74bc247af60485a32b4eb611ecf678791dbf73f49d47a0663e3ba9a88888baf1",
+      "81ff17afca5eb353b2739112b60609212a5c20c8e927a7ea44a96be59ff33c90"
+    ],
+    "ENEM_2014-2": [
+      "5393f9937fd5d6ea9b9ffbe745c9aeb8635d964d2e026271298d63220f736e67",
+      "ab9074a0ae002dee75f06ae07e85360bfcd42b73e4c965ac1be3158e77f8ff88"
+    ],
+    "ENEM_2015-1": [
+      "6a7f52eebbf21330bfdd66007692f5ec98688e94eeeb8fc949e552a61a646fdb",
+      "ed6a2fbe942a9f3f3458a7dd57b38252716ab6242f8b3c9d04e41bcb20f084e5"
+    ],
+    "ENEM_2015-2": [
+      "f032cb61f49a18523ed386e4dc55cd55e64627ec2c433581c52064ccf1a46ead",
+      "85c2a8a07553eed4a5fe7f85bc6b08cec1229c55c41873b5b313b8cad3d5d02a"
+    ],
+    "ENEM_2016-1": [
+      "1cdd0ff7381e91f74a0a0985283b700f611172b0d1542ac1bd415a919b3201ab",
+      "03712cdcd7050ea87ef5c8d495604ef39470b4f07d87aefaa9ceceb62328acb4"
+    ],
+    "ENEM_2016-2": [
+      "29f20c39479222a0f2c41a79cb0c6d0a786a5f33a3321f1fb7fd3ef037e44bbb",
+      "4fbda19b2d19bf9ac133990919ab53e668c2b75879363fd1cbb557a5eaf7da88"
+    ],
+    "ENEM_2016_2_-1": [
+      "c634ca2351dd104b69285d2439e28db93d1d4dae2e7de6084070f2b9e8df320e"
+    ],
+    "ENEM_2016_2_-2": [
+      "1ef17340799655b1b2676b152bf38f1eb5acfec5bdb8b4c2f9149124f206830e",
+      "6817e12f7a8c42fa1491d6966642dc395cf19d1f1f0139dfd888790739a38e64",
+      "c60ed9b3c7ab1ea1e757c80df1b632d5f4d8194a6d4eceebeb902919a4b28fe2"
+    ],
+    "ENEM_2017-2": [
+      "3572d72d885be4d9f73bcdae3b02d6c0ff16df4353235a9a471cfc5358c5026f",
+      "f77f6c5883fd9f3122daefec750e990fc66e1ea40010a9f513d619a0dbca201c",
+      "6c34251c0f1fceb6fac79d4011c0ddeca24a8360d9a3ebfbf00bea3461935695"
+    ]
+  },
+  "FUVEST": {
+    "Fuvest 2001 - Primeiro Dia": [
+      "dd8039b6497a95647b83bd7899861a3edeeb23f07bc0257f43ecab6234fe3b25"
+    ],
+    "Fuvest 2001 - Segundo Dia": [
+      "d486ff0a66ec2d04a3c34fbf5280e7f90ec9d7e83407f2935e8b971481dea111"
+    ],
+    "Fuvest 2002 - Primeiro Dia": [
+      "1934e9a0747014f4c82f6e1fc55bd672991d372f7de6fe54f5e60dbf23c68c36"
+    ],
+    "Fuvest 2002 - Segundo Dia": [
+      "0e83963be6a4012d39d74f8db039f7b6df91d7b6ffa339ac350243614c0980c3",
+      "ad61c5667c20612c398fe22f0939f02f4e147ec927b2a7e1b2bc482a867a197f"
+    ],
+    "Fuvest 2003 - Primeira Fase": [
+      "70177b568f0b58eb6de423e90544f07d449470e96a684aeda8b043fae32af716",
+      "b44711e49e744d4137787cb975583a5080eb7f3206741f7775e9a84e94699a61",
+      "6f2ffd8d12ee9ca8fae01f3469d9fc2cc31f424b9fba9b3237d94562e28818c0",
+      "40f0e1e31f5bbee5a39eb3afce1e42319981761fc35ac58af6e872d2ab0c8839",
+      "48615b9ae462e74df8d45ff54ae42a493aa903db09781156df9e71433653c7dd"
+    ],
+    "Fuvest 2004 - Primeira Fase": [
+      "aa8b1e99614121d38609182a811d669498b36e66752a2cdb1c3e86b8a4ab81fe",
+      "0ee9fe73bd45fe1b63aa82a7b694cb6089b3b78894e9d626c6666f1d5ebefb1d",
+      "2e32ac6e38ffeb26807198cc75c65168643ce53e84d0754fc7f8d381fca70dde"
+    ],
+    "Fuvest 2006 - Primeira Fase": [
+      "be8c9de05e56fb4f52121978d45d691d6fd94a14a2a0e1a113b1b3f7a1a7d187"
+    ],
+    "Fuvest 2007 - Primeira Fase": [
+      "80f6704a67f61725758c8e5ade7a4ec3cf1bd1d670489e3462bee8e1c7fec475",
+      "fc5b23fa3389434edcc357bf061df8ca0a50f49e33db5c4c9c22b99e84a5f898",
+      "f65f40014ed2553760fdbe5ab4cb4cba8ef00bd74c131ccc1a45bb80e3acf9ef"
+    ],
+    "Fuvest 2008 - Primeira Fase": [
+      "a933c09bff3318bbf2d678206c4c1d8bf673f800f2da64c99287a389aec1363b",
+      "263c6c9cfd4f27d982609c5fccca5e01016eaecbf5370862abce0b7c69359d98"
+    ],
+    "Fuvest 2009 - Primeira Fase": [
+      "e984c0563bc2654a6c767c5e1aacf9c47b9cd3647e3343cc07fc978ef7703ffc",
+      "2ca69ec35605d5f613abed74d011deb236839d6b7cf83ad480af180bd4baf01c",
+      "6c465dbb2aac01d6052ea1289bfe4c450b1494a74fa31bbe195ace6c5b5cc42e"
+    ],
+    "Fuvest 2010 - Primeira Fase": [
+      "31c37decb7b9ad03399f8527301959548522b6a4303f6c14b9fd3f5481170b4b",
+      "5c9cd5d2c8292aed65229ebdbff0e058e90e79f729c13d19a0a45a9d93ccda46"
+    ],
+    "Fuvest 2011 - Primeira Fase": [
+      "03dfc8d726e446133b765b7a3ce2b9ed36907d0d2a6dac330ffc72db6615aadf",
+      "ebd0dbfd27017398acb57849f6faa81adcfa45033213f9788ba5ccc29760d5e4"
+    ],
+    "Fuvest 2012 - Primeira Fase": [
+      "d7778735e8c66d030129750605951a266de3ed00d7a584ee4b813cb4f8425aa2",
+      "0d7cbb474a0c44965aa29e93fb5e9b7e3e3371c026b07171bedd398495d10a43"
+    ],
+    "Fuvest 2013 - Primeira Fase": [
+      "2cdac1b77c490270dcd13d66813cbf0f212be242c50ff844b982135fd70251f1",
+      "cd813087bb9042c637cf8c4218d70a7632c3c0e3b578139819002ba119a1a8ad",
+      "6a9699609fef57857a618430d971e0b74a63ee686bf53d268d63d2dbfd83e2c5"
+    ],
+    "Fuvest 2014 - Primeira Fase": [
+      "8185ee8d909564d04b3655ba5de82f9b0d3021dbf77f67eb8f60d9af16f5c7e7",
+      "4c291c7bf8f922cb6d2e96cc04143afa35b84313bc1839c0a8dafa86eb9655cb",
+      "32187a3ba82148eea58fb8b9bff689dad773bb0672e1452edc5682e760640325"
+    ],
+    "Fuvest 2015 - Primeira Fase)": [
+      "85884451017f5d9b14a24aaf8e9a1795faa924dcbb832eda49a3e439e6909249",
+      "22a1b2266c92051541bce7babb3c21ff437cd437250617ac366a9de42e922f64",
+      "1fcde71536f932e874908eba03fb854eeaf9ad1b6d0c681bae5858fa59d4b914",
+      "7b3496cb2cf40935047ef96eead87db9708cc00304305ad51003ad7a9d6c697d"
+    ],
+    "Fuvest 2016 - Primeira Fase": [
+      "aac97431d7d91c6d6cbbd70f622c3f263a65a8f50c677592d6f0639d13750b22"
+    ],
+    "Fuvest 2017 - Primeira Fase": [
+      "adadd76db0c4024c199e050b9ea914138327c5b2b23c5901cab42c1cdf944aa9"
+    ]
+  },
+  "IME": {
+    "IME 2007 - Objetiva": [
+      "f5a7d73f15d60f6fb02c7a71becaf3bac4ceadc0de6b00e36336fe2c1102301d",
+      "f6b1b0b6b73b26b862f0216de4deeea6b5b48f99a59a632ec9bcf594ad57e125"
+    ],
+    "IME 2009 - Objetiva": [
+      "edcc3df939bd592f345eff76ba84240a87a8db1816c749ad382df1a76813a3f5"
+    ],
+    "IME 2009 - Portugues": [
+      "40b467e55c79f1154c9a72dad6c83e220de3deb491add942097860f3c0c175c8"
+    ],
+    "IME 2010 - Objetiva": [
+      "f0047ae4c426a886c806ac74d253d5d4a6114a84750dbd880da511a84789f65f"
+    ],
+    "IME 2011 - Objetiva": [
+      "6e267a2002f77ae6029e762e86fd587bace66e74f0b71e7bfddcee751f2dc53c",
+      "886c851ce7d1363d029490afe7adba474cc867339a0920001db4b0b2a227a7c5"
+    ],
+    "IME 2012 - Objetiva": [
+      "da2e2b7568f8f473f26fa158f49e2e37dbf5000243c2270a12866146437695bb",
+      "e8ecf4323faed133ca4822f91e0c53647d439589ac9048e6311d047041c6ba6b",
+      "d91ad1ba5b5f4e1067e90aeb8b02c50f05f4d5b0d6e70577a661cd92b3636af6"
+    ],
+    "IME 2012 - Portugues": [
+      "3847cd6064179d0c7b971f3fd21dbb10a71a025371136d68afe9090f472a5197"
+    ],
+    "IME 2013 - Objetiva": [
+      "48b4eb90ef847cf7ec6722628414775dffa71af1f35c6da783047f2e984c00a4",
+      "4dc7751b15bf3690ccfd662615ef169be1993ec98142ae6bd8867089684208ba",
+      "664190e3c0652c9b102682fb1d722a96e0cf15fe8b959d4256d665bcdddb4974"
+    ],
+    "IME 2014 - Portugues": [
+      "6214ce5ed6e0ce8b512dee7741c7fd6f92d0d13e1d63d5011b0d92734b3a6a85",
+      "cda59efac05757d5e49a55640923a7d55e5d359f83c6baf22ea9082970cc1ae1"
+    ],
+    "IME 2015 - Objetiva": [
+      "0afb4ccea69227a8b0ecd18bbfd236d139322ac594894f146e8aca3453ecd26a"
+    ],
+    "IME 2016 - Objetiva": [
+      "8b3090228e06777f5e20b3c4bdc81b724bdb8582edd576bae3ab72c73aa17997"
+    ],
+    "IME 2017 - Objetiva": [
+      "33b3e8dd57aa92f97aa1e900061d5dfc3171e85c815f583cc342547e269452d3"
+    ],
+    "IME 2018 - Objetiva": [
+      "f23a0d7bbf9a13ff3ff2072eaac7fe12d719f31faf314ca028cd7e02cd95a04b",
+      "77345aa71dac64837a3c9181f33241c6b0eeaf0013ee34bbf54cfd5ea786a92c"
+    ],
+    "IME 2019 - Objetiva": [
+      "ef0ff2ab7b6d798e7957072f2b9e485e90f0005f1118e78e1d71c728b1c2d75a"
+    ],
+    "IME 2019 - Portugues": [
+      "eb09d172abcfb6ec35a4d7a6274e8914ce4617cf61b043a88ea090199c5d0b7e"
+    ],
+    "IME 2020 - Objetiva": [
+      "770f60262640c5f4fda05bfc5658be134c84c265e892b799e861e8b5b4797f4a"
+    ],
+    "IME 2021 - Objetiva": [
+      "07acf1971c6e226885f60ca5469778047f2fada63981db62fa407d01f80a0786"
+    ],
+    "IME 2021 - Portugues": [
+      "c3bd70c70b0647a4e52464cde53c09d5d2df0b8b5b700be910ad5556afbaa3b0"
+    ],
+    "IME 2023 - Portugues": [
+      "340e5acf8b54fb84c40401d06c6d5dfc7c743e888e3ba4be451491a0264d1f80",
+      "2c07f6200e94a03882e6e38486b9f29ec58984f0c0ebafdad6597ac84c2da185",
+      "2060cb6e20be0910c4aa4e03e3e1dd161b695d7aaef6c56b489aa86e72a908d7",
+      "59a1590de4beffbc2c2b18680c7653b8900867f8617b218911f1e19c97dd7748"
+    ]
+  },
+  "OAB": {
+    "OAB-BR 2006.3": [
+      "6b1038cd6b348cdc6200678cdcf715f7fb46bf907f31c56afe2bc9688a416e85"
+    ],
+    "OAB-BR 2007.3": [
+      "5ef0fbef0becfd14b7b84503b55b20d46e0b8570e274f5867b356f6dea970fa5"
+    ],
+    "OAB-BR 2008.1 ": [
+      "c9ea9b6ee7b396843bb418cfeea6c6e0aa1a445d75a9d00b2728d52a43f7459b"
+    ],
+    "OAB-BR 2009.3": [
+      "184ac2eac46ddb34c022291fd08b23a762c64be9898ae01124e3d811c6378208",
+      "7ed58efd19d33dbdac2320b715a688139cd482ba9452e5f69b9b0486e4b5ca21"
+    ],
+    "OAB-BR 2010.1": [
+      "d653c079c00a0d4893a89ed58bb03ea80d603f6d1fcca4cd17e91fc3c70fc16d"
+    ],
+    "OAB-BR 2010.2": [
+      "714326bfd57366dcb92b1d8a8f91629cf1a401c80a1762b925602b13614a8a3f"
+    ],
+    "OAB-BR 2010.3": [
+      "dc9e84b4233fd266677c58060cd350b95f0626e234859114fe543617e842201a"
+    ],
+    "OAB-BR 2011.1": [
+      "ceb93a400cf51ac260bed0b6340ee69d1092c884c23adc68d560d99a29b842ea"
+    ],
+    "OAB-BR 2012.2": [
+      "f94757369ddab2a5b3f3a3967cef3fdbe08d127e180b230116164010dddcb577"
+    ],
+    "OAB-BR 2012.3": [
+      "569b63875a6221e93a46cb126019c35f37ee2a66bdf506113806c408439dc35a"
+    ],
+    "OAB-BR 2013.1": [
+      "5f46a77a1acfab2759544aeee587228de3f0af77fc962c9491610b2351b83ec3"
+    ],
+    "OAB-BR 2013.2": [
+      "e4717e8b384faa9e00c33a64cfcee4bcaaa1a20d7037abc0cff394d9750db53f"
+    ],
+    "OAB-BR 2014.1": [
+      "59c14e42ae388434bf5fec12d0766304ad6f7057e4de99aa612b3d152b23724c"
+    ],
+    "OAB-BR 2014.2": [
+      "4ee75d360353d9f2063e327205ce6a0f0e1a1a84744f4724ec8612b17a4d8c2c",
+      "ffab8a1ea8d58b76f28dd8487bc74440e246613836c21db1c868196c65524bf4"
+    ],
+    "OAB-BR 2014.3": [
+      "f55b83145cf4e098ebc8a1e28b0b1a18f8490e3647a2a7225ca1dad6215801a5"
+    ],
+    "OAB-BR 2015.2": [
+      "18729c4fc9d411e2fb857f69ecf5ef85bc7bdf954cc120077475946b059f07cd"
+    ],
+    "OAB-BR 2015.3": [
+      "97be91ecddc8336c8509ca8fa06ac70e2a8fde0e2798b1067d31778e78d1eed5",
+      "f95c80a87f483318382e46794cc4eeae04a08ba1a034d29dc49087826a2e468b"
+    ],
+    "OAB-BR 2016.1": [
+      "79bd3d37f2971e3f72f25c51bb2c0ac1ea952d540040807f836bd188790e5839"
+    ],
+    "OAB-BR 2016.3": [
+      "0090a75d93413f2e7e435ded785a613e80d51ced1299ddd16a1ec6fe5c1a5021",
+      "eeb182cf6686143064d007426fef776cb26728778890fb0b2df46b376a1b458c"
+    ],
+    "OAB-BR 2017.1": [
+      "e992d769fd91121bc437fe0d4cfb3e4ffd967f8c48ed891d9ef6c875262452c1"
+    ],
+    "OAB-BR 2017.2": [
+      "8bec869d5d44e9af3d3dd2bb2c7663e85fc58f55d61a92c1fff1de52d1208de0",
+      "eca1ef5dab53f05740e61363b0055e8c584fbb05f8880db0cd38ad28e963bf0d"
+    ],
+    "OAB-BR 2018.1": [
+      "b1260ee90dbb8768ebaf46520df7fe4d6e4634e9bd44650bd7313a9a8aadcfdd",
+      "ba8682bfd78b80845b21de65b7be75ae456b6a6d6380652d3a58ff98c4d84606",
+      "65ce5b055c04fd4f02921f0bf31ec750f25a0af860c63d88ca92ea10070f5868"
+    ],
+    "OAB-BR 2019.3": [
+      "d19c81016546262c8b6dd7f627d8c47d2ab0dbee314682b58db0b5b613d7d666",
+      "70ebdb3f0a81fc29c960340a10141627e71a65454a74de84be851788a2e1eb7d"
+    ],
+    "OAB-BR 2020.1": [
+      "42bb7831b0d8a4205192e045bcceec0c21134101b1bc010819f826a5f22cf029"
+    ],
+    "OAB-BR 2021.1": [
+      "09130e0120ee1df0d1f83bcfb9c9b4eab0803dbada6a307c835830ab86f0d8c2",
+      "3d8c7c7c16a5b5a1ffff913c119a6fc4e110a95d27e7f12c16ba728e8725f82a",
+      "984e14c8f5b084127a590772e17057e0f72bbdf3801b733c812ec60167e7bbcd"
+    ],
+    "OAB-BR 2022.1": [
+      "8b84e0115135e686796ae78de51ac7426e8774a5aa58d43923a19301ba08b956"
+    ],
+    "OAB-BR 2022.3": [
+      "5819695fb0b0ffdcb0090a7a98e615518dbf82b2eaf9edf09e70bc2ca80bcee5",
+      "43c8b69cbae1890f97586943b821279f68ff103d5bc2f7538564df6d53e6b406"
+    ],
+    "OAB-BR 2023.2": [
+      "b08fe293f000c93b7cdb6540c057eec4fd03a35a6f428fc072665bacb5157034",
+      "6b08933d6e9ea1aec7f5c5015bd7e2ba64186881236198d9d4d3c093a2420cd6"
+    ],
+    "OAB-BR 2023.3": [
+      "1031bfad0d5d3d8f6b3562a4ab97ae04efbed0227184f04e88f59b0a5ae01347"
+    ],
+    "OAB-BR 2024.2": [
+      "b9c144da112577798eacff6101c801874f85b49e8842f06f3815e92ccbe6e4b9"
+    ],
+    "OAB-DF 2003.1": [
+      "c7e991a8255ee4c73442806808b644754769521e2d989cc06f1e78625abe1d6c"
+    ],
+    "OAB-DF 2003.2": [
+      "86bad28143e32fe0067ce3078a478d5884230e48535d0e0d924d9c1f96a41581"
+    ],
+    "OAB-GO 2007.1": [
+      "4d1a71446640777a763991c2d8ebe74997f47e47da6765cf26a286a6ae3b4d77"
+    ],
+    "OAB-MG 2006.1": [
+      "e628f669648875f08b1c3fa08046c2ca6730ef457cb77647bfc47922524d6be8"
+    ],
+    "OAB-MG 2006.2": [
+      "0e8b58bc188304ac1afb4b625dd62049b2ce3aacf0fe5c6f251d905e2905576d"
+    ],
+    "OAB-MG 2007.1": [
+      "77b3ca3f678dade5217f78c95fd471c6cbdb9a7f6937b500b3cbc81beaa13749"
+    ],
+    "OAB-MG 2008.1": [
+      "6fceaa81cb6c49febb9bb56dd92edf7c9addefefa501d77089b49eefd40529b9",
+      "9868175be669eb66772033ea7e666353fe462a7dace6310197cd378d30e0657e"
+    ],
+    "OAB-PR 2007.1": [
+      "e6826daee2adf62773a883fef5d9c91d64a8741114813d25a4e46194005feed2"
+    ],
+    "OAB-RS 2006.2": [
+      "29f5f06f8f8d6721aa3304dc7fe6cf22a09937cb2411ba0743eb3659a0dd0a03"
+    ],
+    "OAB-RS 2007.1": [
+      "b3f62b017e5eea24462fa05ed1d213cc7b3f89dfb2b0406e1be18d63d915f4a4"
+    ],
+    "OAB-RS 2007.3": [
+      "29e36f2b3c5d7050aa379ff57a7ff894ad7428c62a9651ced1e72ddc87ca6f7a"
+    ],
+    "OAB-SP 2005.1": [
+      "0a64e8ac551c3fda9eabdfe140ba07e2fd4446fb3676be4c2fc76d74df1440c0"
+    ],
+    "OAB-SP 2005.2": [
+      "fcbdd594065891907bff59d381ca7e166f018dd0561b0bfa57f6c3bf34a3abd9"
+    ],
+    "OAB-SP 2006.3": [
+      "4202d9cfe4de67d0b3b4d0472be7bf33f74b472567da69abd45a2d3201ff5c14"
+    ],
+    "OAB-SP 2007.3": [
+      "9661d075befe264b1194337bde3835df361d4d4db9244696b572248e560179e5",
+      "2cd31fd51c9ffcb00becfc70ef6fc5dc0e976d9f80e9858a4efd48c47ac03b31"
+    ],
+    "OAB-SP 2008.2": [
+      "279dfeb64c3a82995f704605e680fbe97c5f283f63318fa65fd2af81bec4adf6"
+    ]
+  },
+  "OBI": {
+    "Olimpíada Brasileira de Informática 2006 Fase 1 nível 1": [
+      "416a9dc19e1b39bfe0e033c9a287f65cc0993b3a1bb44df8a1ed1744ae526d57"
+    ],
+    "Olimpíada Brasileira de Informática 2006 Fase 1 nível 2": [
+      "435dae9022b706b5d0f4da2ec6e9c60735d31b759e585db8950b026a747fca0e",
+      "1d76582abe81abf407f2c90a37ba5820b259ecb6ad085dca6282dbbaef636f78"
+    ],
+    "Olimpíada Brasileira de Informática 2006 Fase 2 nível 2": [
+      "f202e62435ff43b9d499ea1fdcee6a3bf952d3a8f7447854e917545c66b6064b",
+      "717a62edd8d4f810a19f8af91e0e0a90cc5378d50d670d44740587fbd7e13cf1"
+    ],
+    "Olimpíada Brasileira de Informática 2008 Fase 2 nível 1": [
+      "8d54a01c5828368ffc7d8f84c563c748878c3bd5b6214418fc5b055e86f66884"
+    ],
+    "Olimpíada Brasileira de Informática 2008 Fase 2 nível 2": [
+      "56f84eeea15741549edbe8becaa6fe8d3fed4abbe4a2c3970152e8eaa88df203"
+    ],
+    "Olimpíada Brasileira de Informática 2009 Fase 2 nível 1": [
+      "b173ab187f2d5c2bbe753619f39172aa20e1bf2f8cc573ad8fcefb729e154109",
+      "fa359cf4a07ecb8199816b74422188b9503c1a764a45190e1b3ae75cc59e0450"
+    ],
+    "Olimpíada Brasileira de Informática 2010 Fase 2 nível 1": [
+      "c29e5dd8af14e556c7de85ce7b547ff1b5fe55d1dc6294480d85937ee5d67bac"
+    ],
+    "Olimpíada Brasileira de Informática 2011 Fase 2 nível 2": [
+      "7c914005d9c856faa1c7e37928b3c8d4f46dff7ffe2389436c3ac67d81be0623"
+    ],
+    "Olimpíada Brasileira de Informática 2012 Fase 2 nível 1": [
+      "dd11bfc2355305b10ffe9e036aa6e01884145788cf293245ac1936544f674d6b"
+    ],
+    "Olimpíada Brasileira de Informática 2012 Fase 2 nível 2": [
+      "d5a368b937e8f585b28508d547c78f6363b7a7024ece7919a982956127cd5e98"
+    ],
+    "Olimpíada Brasileira de Informática 2014 Fase 2 nível 2": [
+      "788d9ca8e21015608cb872294e22eef28f08636591363e50eb7584218f5ffbe1",
+      "21d900cdb6705d2aa41831cd706f539abfff4cfd86f8e7ddd09cf10b732d85e7"
+    ],
+    "Olimpíada Brasileira de Informática 2015 Fase 1 nível 2": [
+      "e04d7c5d6686565d893253eb17451aec276e9b2ba497b5a8c9e162ba033d47ce",
+      "ed5434b0dbf513f447009cf136d15974321d1b6acac5702d7b4e2887832b71a7"
+    ],
+    "Olimpíada Brasileira de Informática 2015 Fase 2 nível 2": [
+      "2f472c3e5111312c6605be6522512d70b5758678b26f03499faecef6489f482e"
+    ],
+    "Olimpíada Brasileira de Informática 2016 Fase 1 nível 1": [
+      "a0fbe45ef9ce9342f33f644a97543f9872ea1fae18e1613bfa136beb7dee579e"
+    ],
+    "Olimpíada Brasileira de Informática 2016 Fase 2 nível 1": [
+      "9ccc9f00157f8ed15b33e5901fc2e2972430f6baafa4f29a73331c613203b319"
+    ],
+    "Olimpíada Brasileira de Informática 2016 Fase 2 nível 2": [
+      "001d06e6d1183535a2e59bfd003a451255641073b8c1ef829c08375ccfa9e22d"
+    ],
+    "Olimpíada Brasileira de Informática 2017 Fase 2 nível 2": [
+      "480456e15f7134d60e8e53d1a4b6e55da9e071d35ed2e05b17140fd6fe0ff958"
+    ],
+    "Olimpíada Brasileira de Informática 2018 Fase 2 nível 2": [
+      "c6f9c9db7d2c942d77d427590a7bbb9cb9f58223c5315bfe24d40d7bc5fd7e07"
+    ],
+    "Olimpíada Brasileira de Informática 2018 Fase 3 nível 2": [
+      "734d8d3e0625f895feb1bb267ad67f818ead769f6321dc494bfd7ffdcc793f9a"
+    ],
+    "Olimpíada Brasileira de Informática 2019 Fase 3 nível 1": [
+      "b4621e388573317e4457200af5632b6de985048d461221827fcaec1160483076"
+    ],
+    "Olimpíada Brasileira de Informática 2019 Fase 3 nível 2": [
+      "6bcceb64ae88ec71ad0b6872794e3bf212bc7951de8aa5fa53d7c81dc7b50fda"
+    ],
+    "Olimpíada Brasileira de Informática 2020 Fase 3 nível 2": [
+      "4f030fdc6a8108d444cf561c2c44984c5386cdaff7e7bb225e7b232685cb2c58"
+    ],
+    "Olimpíada Brasileira de Informática 2020 Fase 3 nível Junior": [
+      "d3d251edef7f4fa3a38e62ad7fff25c3bbfa87d59d3d7ecca266b239b55ea50f"
+    ],
+    "Olimpíada Brasileira de Informática 2021 Fase 1 nível 1": [
+      "6cd63f49b2fff9b42b83d839ad415a6a6e981803c2ade6ace87ea9dc55cbd945"
+    ],
+    "Olimpíada Brasileira de Informática 2021 Fase 3 nível 1": [
+      "a4d438877fd05807a62dbabb03579d00415d176c4db4441810936f442d92a9e4"
+    ],
+    "Olimpíada Brasileira de Informática 2021 Fase 3 nível 2": [
+      "6fe277a1f1ec5cf1bb62b3b525cbdbc741a74eeb21cce32294a34cf2682d3ff3",
+      "4dbcc84e164aaf6b116aec03cc19c5b25ed9f821b9043a7c7de5ffdcd0eafd06"
+    ],
+    "Olimpíada Brasileira de Informática 2022 Fase 2 nível 1": [
+      "796d64e6007cbbb05508ae5236d9c282797ab921ab829a3ab57fe565b2115948",
+      "9a1ee5a4764f09f8143535bddadc3d7cad6dd1f2a937d0dbdeeeb6c10ad28261"
+    ],
+    "Olimpíada Brasileira de Informática 2022 Fase 2 nível Junior": [
+      "723a64b9a936aad095dc791ef91ee89fa591d749a5b45003df43a2c3eed495e5"
+    ],
+    "Olimpíada Brasileira de Informática 2022 Fase 3 nível 1": [
+      "a97f88266736ba4e5e8fc964b9bc72914811a7e62989cfe02be67651d804e323",
+      "a980320481cb0822f0604da2d54598eb71ed0f776f7ea9180eb2ce203a08f49d",
+      "f311b7be9c40b066d3ae51a1eef6e07b2bb2f4ba97e3f10486863810c36b8d86"
+    ],
+    "Olimpíada Brasileira de Informática 2023 Fase 2 nível Junior": [
+      "9bcd13bb2e7927028cd86a3581eb3b4ad765b01cd54bc815485f8d6355f45da9"
+    ],
+    "Olimpíada Brasileira de Informática 2023 Fase 3 nível 1": [
+      "c533172cc79669273c89dc5332e5ee84cd8a8bfc47fbbf6cab9b0597816a327c"
+    ]
+  },
+  "POSCOMP": {
+    "POSCOMP_2002": [
+      "5825e36f1066e1f90e6755fd503763763f02b6ec64bc8f1e4e3a6fbe828756e0",
+      "f7fc53f3bc65bcb97cc719f35dc438c762240da93453882b74e10f30953dd7d0"
+    ],
+    "POSCOMP_2003": [
+      "c3e8f93d8f12bec61b16271200bc351a893b3dd11072f2557b15ea5da2815883",
+      "1f35c56ccb24c65353164ae4cbdd5e4a82a25241f9212f398013873eb822160f",
+      "f84e50b8451b47607fc1e27c5400fd32876a059634c9fe54c391143706519ada"
+    ],
+    "POSCOMP_2004": [
+      "5687bf6504d9173320bfb8fb60ecaeaf5ebe28f34aca9159ab7b30d2493f714f",
+      "620ed69073ef7d1e81d95f139b28dc9979f173e340562ef73794270034965a7e",
+      "816bb165d3c16fa1d6dbd2516cbd52aadd48aed8c85f15afd236221fb8adb695"
+    ],
+    "POSCOMP_2007": [
+      "35e0c3b243883406b877503b9a42ea626299cdf2f2f076554ef9e9961ee4c3a2",
+      "d8d26cc6603cbbd552c6f949cc0d7c0db12283888bc936be45a9a8b1bed21533"
+    ],
+    "POSCOMP_2008": [
+      "4cd7a1891735565b0a8fe40b5371b6db47c65bf8a0b1fe5db7a211a9cc151d5c",
+      "b9da1440a832f1ed00ff6e03b5820185d1edd01017368442122d6d3612abc213"
+    ],
+    "POSCOMP_2009": [
+      "7e914f5d908cd3b924a286a128dd00957568a2d3ab1db56e4068a513c34970de"
+    ],
+    "POSCOMP_2010": [
+      "5ff698b92b3caa8cbe56aa8e5d893a185c31bcb88f8baa4951f99e7e43d3f5d6",
+      "ba4ed3f9de582940687d31e60b3fe05ccb276911f006fae67e7fc216ed5af897"
+    ],
+    "POSCOMP_2011": [
+      "084a50e2a2a011b8eec6080c8d07cc139939b2b8947b73339ad893a9c9184e14",
+      "bd640fd291fc6fab61840c0f6b9a293f10d538647f9851abf653e7f847895d3d"
+    ],
+    "POSCOMP_2012": [
+      "ff18ad47f4d826e47b7b5e331ea83b6fcceb89865582343bea8c83336c17c7c0",
+      "e8cd6829adccce727d4aa33fa4df59b77f85daee1701fa63a1a53f9399aa1298",
+      "a4b5e7128c8dceb0913825b22ea38188c144accb38c25cc5c4688722dd281652",
+      "e2209c30d34a970e95c9db25def00419493c2359f47190f6be669cd587aaa6fe"
+    ],
+    "POSCOMP_2013": [
+      "4bc906a7344b074ee2b78031fb7fc0e89064a3b7d176b7bce722dff506080157",
+      "cf097879d7860e28c48806d1a9ed69ac2be1fd935db9c687ea18447bf7f5957c"
+    ],
+    "POSCOMP_2014": [
+      "aa650869ead294442f49acea36c11fefff6ff9e3182996175f166c6effddbddf",
+      "01aefce4c49db67c99dba727622e8a718f3bfc9e5e8ff375ba9cf9251617d192",
+      "45d40292a8c2394473be8d9252786882b3824f63aed51548f7895198d096dcf5",
+      "1443c1ad35ee79aa9889559166fc2c01ff19a9dbc957c72eb891adf1ff09b814"
+    ],
+    "POSCOMP_2015": [
+      "602f6a7e30b2e457f9a112a5e71e8e7942f7853f3630c82d903c910494ea11e7"
+    ],
+    "POSCOMP_2017": [
+      "3b6ea3b17d8a573a5857be3f699c7a8adba717c5f0075013700ef642e6e9d48b",
+      "f2309eb36249493836ea22ccd6e0b416d37faba738a59d765ef4776e6b1acc2e"
+    ],
+    "POSCOMP_2019": [
+      "130923d07b7b6c4cf73f71cb8dfcdb5b859be9e0811e18bdde7c463c74a256d6",
+      "2c1fc5f2d30b2e37acdefa80783b93cf98e96b5b0fbdefee32b8ba255ce71978",
+      "b1a395935f7b38993a24f1313e6bb5ce09db068b6817a7587aeb15f3f9692897"
+    ],
+    "POSCOMP_2022": [
+      "d3694510b74a312a1479af8675e92f99c1de94864d7e6a97660ac2b9e17c5b1c"
+    ],
+    "POSCOMP_2023": [
+      "9ef36d3d45f87777de08dd42bc5b6bea6c8d34e96148e9784e0c0c0d8a4cd935",
+      "3108f4395d0e0098d173bf83c5699dbb3d62a2ed2fcd7925045cc9bb05fe2709",
+      "b610241e0f1ea36516d2d6cf6981c7f125d901e7c13c9a30ea97013eef2713bb"
+    ],
+    "POSCOMP_2024": [
+      "3b55480350b3ad4b3037b0a5c582762279ac9c25786adb90111b9d806ae12cc5",
+      "cabd409e936681a491ebed80d37454c80f4da490bb284d3e99ded0b74221aa38",
+      "e2a830565418e90c2c6277b1b2c7c3fb5cb43a6cef005ee0f863987a0dd2df17"
+    ]
+  },
+  "RESIDENCIA_USP_UNICAMP": {
+    "Acesso Direto - USP - 2024": [
+      "f4bd62493706a9db479276be9c51f90f0165c6ad1ba78056b189408eda192850"
+    ],
+    "Cirurgia Aparelho Digestivo - USP - 2024": [
+      "5d28979365f333038e1622c79aea9f118bf37372260e964d40420855a1c2327e",
+      "53f67382c4a8ea2a3fb91ccca1e3a5a62aaff9ef885e867c6e2b851ddd603c93"
+    ],
+    "Cirurgia Cabeça e Pescoço - USP - 2024": [
+      "6100f8fa2fbde91f942dd48ea9b47f3f56fa8fa453289670b63b804734be8cb6",
+      "4df0c94b66b09d22f39c45719d479e3ed264bbf4a133409c71466c8e91f3800e",
+      "c0f1b5e5fe18edc42ec95073f7c8634922f74f2bf5a51a0d3b52514b1e609ba5"
+    ],
+    "Cirurgia de Mão - USP - 2024": [
+      "633e44a10434a7179025dae0ad1dd1785493950c540e3acf963e55d617f715fc",
+      "1777f68d1c70d481329438e5b6db3dbe86503a994e431bbc07c73f7d21f4ca60"
+    ],
+    "Endoscopia - USP - 2024": [
+      "59676ecb1b81195082b4805b9b2f85321bb2b603e97f4ad7ca291c9c1864a0d5",
+      "54a45b994637ee0fcfb970653b943858cb6c34948a6153f4640ae4057c93715c"
+    ],
+    "Especialidades Clínicas - USP - 2024": [
+      "9fc15b4857a7007d6de463c3f0ac38a93ac8a214135360b8992b73e3ef505eaa",
+      "a956cf53da64edb1242c26ff6000dd3b88687c1efa597262ee33d7857f94c45b",
+      "91ef87c00e9205908208a59e03153f401a8dc7cd5883dd2b934ff7e828d9166f"
+    ],
+    "Especialidades Pediátricas - USP - 2024": [
+      "7333eb7608ea93330a72868acca5689ed72a3bf6a48e6593f7747c51512f7541",
+      "77db608291b6401d983d9593e1ee22592f9f6648b6640c0c9d351a42ad5112c5"
+    ],
+    "Mastologia - USP - 2024": [
+      "ae13d6f3409a4f5424fc8648518f7ad048052bda40ba48c9caf70f6a5839f0c3"
+    ],
+    "Residência Médica USP - Cardiologia - 2024": [
+      "38a2af32067439333ad2ea91466c53ef5859183dbbf4886af9bfc057f69430cb"
+    ],
+    "Residência Médica USP - Cirurgia Cardiovascular - 2024": [
+      "394a50b9ff6df381c6a448c82f845118b2ea9924281d902da5a9473ecf89c7e4"
+    ],
+    "Residência Médica USP - Cirurgia Geral - 2024": [
+      "f8cd638b23d4a65fc899d36bdbdd70fb65b8e6fd431368898875345f2c6d141a"
+    ],
+    "Residência Médica USP - Cirurgia Torácica - 2024": [
+      "e1f66fda0bfac47e5bfb34e51039015026a8c2bdaa9bef8ed05af02b3823237f",
+      "95289356adc75101facd55916df65785c302a35f30d291cadcc7ee269f4b311d"
+    ],
+    "Residência Médica USP - Eletrofisiologia Clínica Invasiva - 2024": [
+      "9d364e153b0e3cbd73a39faeb723ec6b7f49c00103466744a0d9b2168ec31aa6"
+    ],
+    "Residência Médica USP - Endocrinologia e Metabologia - 2024": [
+      "56579ff6b3b5bee0489e8e6e50c75b3d0b3861d25e2c6f110c6df6e87b7d2abb"
+    ],
+    "Residência Médica USP - Hemodinâmica e Cardiologia Intervencionista - 2024": [
+      "1c767790107a5cff3987e3e734cb983ac036c72ebb5303f1b76530c7060d2581"
+    ],
+    "Residência Médica USP - Medicina Fetal - 2024": [
+      "8a287da85428a48d5f6328d0bf0ba707ec66b6fed4a9056fa025ec52a8e29d0e"
+    ],
+    "Residência Médica USP - Medicina Paliativa - 2024": [
+      "a55a056f72066471e72712fc2771d9742e1789d9ca1768a1c4014441673fe75a"
+    ],
+    "Residência Médica USP - Medicina Tropical - 2024": [
+      "de8ae31bef76ef6788d1697f3443fbe74b532c387d485505fc2259127bbffb71"
+    ],
+    "Residência Médica USP - Medicina do Sono - 2024": [
+      "3be102c75b6f7b350c6a6ed32865d530b082667d1479e026444d22d8411e160b",
+      "1e39f095c84e7365e46e2d2598da5d31e471aab8b1b4825c6461f00d588a50a7"
+    ],
+    "Residência Médica USP - Neurofisiologia Clínica - 2024": [
+      "63e96f58b16e4c4cdef775f91b3f1b6d08c3b012ca7b3783593e2335b5f44701",
+      "fbc541f24acb07bcd850ee5dd7ff4eabdb9296d9a802e3997ba1f27191eb8970",
+      "c0960d3321f0c0a07d96e989d46b330160ee884867d4ae4f17ee1cfb89850f1a",
+      "3371931834d564cc69ef9416f5d3fe82e3b7dce636ab9336088c1177e961e850"
+    ],
+    "Residência Médica USP - Neurorradiologia - 2024": [
+      "79fd5ed29fc06582fcfffe87d3addfa50584ef31b005f812040f1ad07611044b"
+    ],
+    "Residência Médica USP - Obstetrícia e Ginecologia - 2024": [
+      "986e02d35beae5d0a63926275cdc600b158249b270e81cd489f69c55f60861e1"
+    ],
+    "Residência Médica USP - Psicogeriatria - 2024": [
+      "c2f9182eefcd4ac80c0370c068f06ae0f365cd7aff850fb2928b654b3e73137c"
+    ],
+    "Residência Médica USP - Psiquiatria- 2024": [
+      "a08d66a901e77b8331dd49eb616ae8155640f0e445ac82d034ba210235009774"
+    ],
+    "Residência Médica USP - Transplante de Córnea - Oftalmologia - 2024": [
+      "ba652691cd7485d5face30deca2dde1b24035e5410c814403bfda1e0b8f15a32"
+    ],
+    "Residência Médica USP - Transplante de Medula Óssea - 2024": [
+      "94d2f945f0de7d7f3339761455023f7b23e9f825bdfc18d54f3e97fe25793b97"
+    ],
+    "Residência Médica USP - Áreas de Atuações - Dor - 2024": [
+      "6609e9f1edbbc1eda4546d03d1a30e3ee6679dd66d5282cdbfd8e327c6bd5874"
+    ]
+  },
+  "REVALIDA": {
+    "2011": [
+      "ec8b822b2cdb3962d5409e80e77857e913d1bfc4aafa468fd0a7470af4a8e7f7",
+      "f0c3066db94e3116c2be58b10e1d3cd0c60ec3375197e98c930dba9f0701b655",
+      "15cecd5334d6007c651eb59abfc039500fd63f36e6afd539b3b080b42e187247"
+    ],
+    "2012": [
+      "fd7d37e14f654da029184b30f442f910748f01ecfcbd908749b30ba7843df533",
+      "024579c0a59cf52283782f5e081756a3aef2fc0ec970210647152e25fede3d75",
+      "93bed585f7f3a79cd961e7c9f8f17a77ac0e5eb4691c98ec55a2d5e5984bf76a",
+      "ac96536979ff96eb929f40a2a42c64ce74fc480cdce0902c05d311edbae3253d",
+      "501533ef060b622c170e220275e0dfb48d6074c0555b46ddf52dd0627ce73d46",
+      "a7037c21ea9275bb1334c2134187b50e604e85becfa395ead9658c8b4a383be7"
+    ],
+    "2013": [
+      "5cd6f2c51cae5befe6df08204c488336cbc883df77c7051033fbacf5d939306f",
+      "aae62a47d7edd59d3b36e591122c0aa8aeef50612a5048bf342236be32da9cea"
+    ],
+    "2014": [
+      "806b1670fd5951d5b2cfd469ac51debf32de116aa06f597d64268c6cd6cc3352",
+      "61fdcddcce49b4f2de100d7605262a877873ce33d2c8fcf28595892d4b788979",
+      "48bcf148675d6c912afaf31146630620961e0715c8ddf92e7d5ac002555c0529",
+      "f769f7bbffb6c684a8a049b2f296d8282e22398794fe1acc6eb7f8167918b7bf"
+    ],
+    "2015": [
+      "aafc318359330a7fe2272c837d4b77cce221245baf44770949099c3fd2dd53d1",
+      "aab37a66919c2e491a12e693160c6fcc1938cc610da19eabad17f135723034a4",
+      "ea4c874b2e5102f3107034cebc7cd9a962a7b1c64f8e775e94de3b27ad431495"
+    ],
+    "2016": [
+      "1b348325352e0f59f939f125dd812eec089e6a7818436ff98f32561fcafa537b",
+      "0776e5ad64378dbc71ef087edce0d7d20b3f7bb63e4783dcc31ca2b62e0e436d",
+      "b11c58702873b92b24a745237091f4ff06d0257d926cc1212cf7b8517c19f98d",
+      "3aab94c94fd214694e93904c2b9b7d3ad6a76a626c2cc0b22e0d2e2535921396"
+    ],
+    "2017": [
+      "c5c076cf0bfed12ae9239b98e031f145deb22fec6f94585a3db41540b57896d8"
+    ],
+    "2020": [
+      "bcf82a8f6eeb4f4a47929b543201180ed18a4a47243f5d586dd04d6e14381809",
+      "d346869f97462d84fac1ca26de17279407c726a3613cb1f41d4e2fc00baefa96",
+      "0b149bace8bff6322c18ee7d9fa0e6a4b0be6e002fcb82912f40c5ebe58a1f4e",
+      "0a6759ada10d074bd77e7f36ee70075d4e6c588b8d8d818bd6fc62a54cc8f9f8",
+      "230958cfd61b6b1ee9a8e9aefdfe968f222caff266217728664bb398bf98e4ce"
+    ],
+    "2021": [
+      "d3bf3281c77231ddb9eab8e79451234a30671029163a735e73ac037e23c436a9",
+      "6fb43fcec442b0a6f0b043dc3cae5c077510edf621d4ae8d3ed566b18ef3c6dc"
+    ],
+    "2022": [
+      "a79de27e25228a1ae136b241ccbbc1becfcccb85baa17f3b875c33f5f9917dbf",
+      "7573f556245edfc1c1cac9b0cbd843332ccc8c160486e9fd2459b6844daa72cf"
+    ],
+    "2023": [
+      "b674ada3212b39c73ef33fc0baeae72683e7fae941f36d363e4a12823222b5b2",
+      "9aa63aa09b1c5bede61de10795c73cc1779a150386e2740da5ad573e5b2e3cf9",
+      "b6568e1be7722b185c2a23c61a315278841657002a2195bf80578b261018d1f2",
+      "625be56043fbd6ccdaf4def186550045dac22ab5447e54eaededa705b8bbc57c",
+      "c92f0e69f2e568b6adda391a492dea2a59c88191c885f710757ee6c429d52108",
+      "38840f4c1419ef8a1a932031080b99e1045733d2e1fc594a45a7b319042d1c0b"
+    ],
+    "2024": [
+      "ce76cf1a9f9ef685b1af0f552c67c931addb3f58cfe35e9fe566fa59fbeba6a8",
+      "b9e217db8b9affbd8e3e8b364a937c105185e6cda50fee24767e1e36ffb7ccc7"
+    ]
+  }
+}
